@@ -36,7 +36,7 @@ apt-get install tig
 ```
 
 Szervertelepítés Linuxra: [git szerver](./git-szerver.md).  
-Telepítés Windowsra: [Git Windowsra](git-windows.md).
+Telepítés Windowsra: [Git Windowsra](./git-windows.md).
 
 Commit nézegető:
 ```bash

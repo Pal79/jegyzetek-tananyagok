@@ -51,7 +51,7 @@ Tároló, ahol a fájlok tárolásra kerülnek. A helyi gépen a tároló valój
 ### Helyi tároló
 A helyi tároló a munkakönyvtár, a stage hely és a repository helyek együttese.
 
-![mukodes-001.png](../../.pictures/mukodes-001.png)
+![mukodes-001.png](../pictures/git/mukodes-001.png)
 
 ### upstream
 A távoli tároló, ahova mindenki feltölt.
@@ -62,7 +62,7 @@ A helye tároló ahol dolgozol.
 ### Kliens-szerver felépítés
 A git szerver-kliens alapú, de használható szerver nélkül is, mivel kliens oldalon is tárolódik az összes állomány. Alapvetően egy helyi tárolóban dolgozunk, a szerverre egy push művelettel töltjük fel az adatainkat.
 
-![mukodes-002.png](../../.pictures/mukodes-002.png)
+![mukodes-002.png](../pictures/git/mukodes-002.png)
 
 A letöltés, clone, pull és fecth műveletekkel lehetséges.
 
@@ -77,7 +77,7 @@ A fájlok a munkakönyvtárunkban alapvetően két állapota lehet:
 ## Pillanatképek
 A git segítségével a munkánkról pillanatfelvételeket készítünk. Minden felvétel kap egy azonosítót.
 
-![mukodes-003.png](../../.pictures/mukodes-003.png)
+![mukodes-003.png](../pictures/git/mukodes-003.png)
 
 Amikor elindítjuk a fejlesztések pillanatfelvételeit egy úgynevezett master ágat, vagy angolosan branch-et hozunk létre. Később más ágakat is fogunk használni, és mindig a HEAD mondja meg éppen melyik ággal dolgozunk.
 

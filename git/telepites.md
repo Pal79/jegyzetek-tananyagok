@@ -10,7 +10,7 @@
 
 ---
 
-[Vissza](../index.md)
+[Vissza](./main.md)
 
 ---
 
@@ -45,6 +45,6 @@ apt install gitk
 
 ---
 
-[Vissza](../index.md)
+[Vissza](./main.md)
 
 ---

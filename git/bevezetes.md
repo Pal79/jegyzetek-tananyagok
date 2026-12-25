@@ -10,7 +10,7 @@
 
 ---
 
-[Vissza](../index.md)
+[Vissza](./main.md)
 
 ---
 
@@ -34,6 +34,6 @@ Vannak rendszerek, amelyek az állományok egy részéről készítenek csak má
 
 ---
 
-[Vissza](../index.md)
+[Vissza](./main.md)
 
 ---

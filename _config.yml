@@ -1,6 +1,5 @@
 theme: jekyll-theme-cayman
 title: Jegyzetek / Tananyagok
-baseurl: "/jegyzetek-tananyagok"
 
 kramdown:
   math_engine: mathjax

@@ -41,7 +41,7 @@ git status
 ```
 A git add paranccsal a stage helyre tesszük a fájlokat, majd a commit paranccsal elkészítjük a pillanatképet.
 
-![helyi-munka-001.png](../.pictures/git/helyi-munka-001.png)
+![helyi-munka-001.png](../pictures/git/helyi-munka-001.png)
 
 Tegyük követett állapotba a readme.txt fájlt:
 ```bash

@@ -16,7 +16,7 @@
 
 # Munka a távoli szerverrel
 
-![munka-tavoli-szerverrel.png](../../.pictures/munka-tavoli-szerverrel.png)
+![munka-tavoli-szerverrel.png](../pictures/git/munka-tavoli-szerverrel.png)
 
 **TIPP**: Ha [https://github.com](https://github.com) szerverrel szeretnénk dolgozni, nézzük meg a következőt: [GitHub](github.md)
 

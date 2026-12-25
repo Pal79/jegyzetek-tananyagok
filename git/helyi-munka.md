@@ -41,7 +41,7 @@ git status
 ```
 A git add paranccsal a stage helyre tesszük a fájlokat, majd a commit paranccsal elkészítjük a pillanatképet.
 
-![helyi-munka-001.png](../../.pictures/helyi-munka-001.png)
+![helyi-munka-001.png](../.pictures/git/helyi-munka-001.png)
 
 Tegyük követett állapotba a readme.txt fájlt:
 ```bash
@@ -363,7 +363,7 @@ git blame -C  # szöveg mozgatása másik fájlba elutasítva
 
 ## Visszaállítás
 
-![helyi-munka-002.png](../../.pictures/helyi-munka-002.png)
+![helyi-munka-002.png](../pictures/git/helyi-munka-002.png)
 
 Unstaged local changes (before you commit)
 
@@ -405,7 +405,7 @@ git reset --hard aa761
 ```
 Ezt megtehetjük ha már változtattunk, de megtehetjük, ha éppen egy commit után vagyunk.
 
-![helyi-munka-003.png](../../.pictures/helyi-munka-003.png)
+![helyi-munka-003.png](../pictures/git/helyi-munka-003.png)
 
 A --no-pager és a --reflog alkalmazása együtt:
 ```bash

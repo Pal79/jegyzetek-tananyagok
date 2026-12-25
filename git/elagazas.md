@@ -27,7 +27,7 @@ git branch devel1
 ```
 Ezek után egy külön ágon is fejleszhetünk: 
 
-![elagazas-001.png](../../.pictures/elagazas-001.png)
+![elagazas-001.png](../pictures/git/elagazas-001.png)
 
 A parancs, csak létrehozza a branch-et, de a HEAD nem áll át. Ha szeretnénk átállni a devel1 ágra, használjuk git checkout parancsot:
 ```bash
@@ -35,7 +35,7 @@ git checkout devel1
 ```
 Egy másik példa kedvéért legyen egy projekt, amely három állományból áll, A1, B1 és C1. Lásd az ábrán: 
 
-![elagazas-002.png](../../.pictures/elagazas-002.png)
+![elagazas-002.png](../pictures/git/elagazas-002.png)
 
 A továbbfejlesztés eredményeként, létrejön a A2, B2 és C2, megint továbbfejlesztve A3, B3 és C3. Ha létrehozok egy branchet, akkor egy külön ágon másolat jön létre a három állományból. A képen az első commit után egy branchet is készítettünk, amely egy külön ágat alkot.
 
@@ -94,23 +94,23 @@ git checkout -b devel-2
 ## Branch példa ábrákkal
 Tegyük fel, hogy van egy master águnk, ahol már volt 3 commit, vagyis van három pillanatképünk. Készítünk egy devel1 nevű ágat, a git branch devel1 paranccsal. A HEAD ettől nem áll át automatikusan. 
 
-![elagazas-003.png](../../.pictures/elagazas-003.png)
+![elagazas-003.png](../pictures/git/elagazas-003.png)
 
 Ha átállunk a git checkout devel1 utasítással a devel1 ágra, akkor a HEAD át áll, vagyis innentől kezdve a devel1 ágra mutat. 
 
-![elagazas-004.png](../../.pictures/elagazas-004.png)
+![elagazas-004.png](../pictures/git/elagazas-004.png)
 
 Fejlesztünk a devel1 ágon, majd a commit paranccsal elkészítjük a pillanatképet.
 
-![elagazas-005.png](../../.pictures/elagazas-005.png)
+![elagazas-005.png](../pictures/git/elagazas-005.png)
 
 Most visszaállunk a master ágra.
 
-![elagazas-006.png](../../.pictures/elagazas-006.png)
+![elagazas-006.png](../pictures/git/elagazas-006.png)
 
 A master ágon is fejlesztünk, majd a commit paranccsal elkészítjük a pillanatképet.
 
-![elagazas-007.png](../../.pictures/elagazas-007.png)
+![elagazas-007.png](../pictures/git/elagazas-007.png)
 
 ## Branch törlése
 Töröljük a branchet:

@@ -30,16 +30,22 @@ első lépése, hogy létrehozzuk az első normál formát (1NF). Ahhoz, hogy a 
 normál formában legyen, a következő kritériumoknak kell megfelelni:
 - Az oszlopok száma és sorrendje minden sorban azonos. Egy ellenpélda:
 
-![sql-001.png](../../.pictures/sql-001.png)
+![sql-001.png](../pictures/sql/sql-001.png)
 
 - Minden oszlop csak meghatározott értéket vehet fel az attribútum értéktartományából. Például valakinek a neve Kiss Béla lehet, de MZ/X nem. Egy egész szám nem lehet 7.5, stb.
 - Minden attribútum csak egyetlen értéket vehet fel a megengedett tartományból. Egy ellenpélda többértékű tulajdonságokkal:
 
-| Név | Szakma | Hobbi |
-| :-- | :----- | :---- |
-| Kiss István | lakatos | számítógép<br/>telefonálás |
-| Nagy Gábor | kovács<br/>asztalos<br/>kőműves | angol nyelv<br/>olvasás |
-
+$$
+\begin{array}{|l|l|l|}
+\hline
+Név & Szakma & Hobbi \\
+\hline
+Kiss István & lakatos & számítógép, telefonálás \\
+\hline
+Nagy Gábor & kovács, asztalos, kőműves & angol nyelv, olvasás \\
+\hline
+\end{array}
+$$
 
 - Minden sorhoz egy egyedi kulcs tartozik, amitől az összes többi attribútum funkcionálisan függ (nincs két egyforma sor). Egy ellenpélda:
 

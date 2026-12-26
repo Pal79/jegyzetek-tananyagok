@@ -36,8 +36,15 @@
       - `SELECT FORMAT(12332.1,4);` $\rightarrow$ `'12,332.1000'`
       - `SELECT FORMAT(12332.2,0);` $\rightarrow$ `’12,332'`
       - `SELECT FORMAT(12332.1,4);` $\rightarrow$ `'12,332.1000'`
-| INSERT(str, pos, len, newstr) | szöveggel tér vissza, melyik pozíciótól, milyen hosszan és mit szúrok be<br/>&nbsp;&nbsp;&nbsp;SELECT INSERT('Quadratic', 3, 4, 'What'); -> 'QuWhattic' |
-| SUBSTRING vagy SUBSTR() | részString képzés<br/>&nbsp;&nbsp;&nbsp;SELECT SUBSTRING('Quadratically',5);  'ratically'<br/>&nbsp;&nbsp;&nbsp;SELECT SUBSTRING('foobarbar' FROM 4);  'barbar'<br/>&nbsp;&nbsp;&nbsp;SELECT SUBSTRING('Quadratically',5,6);  'ratica'<br/>&nbsp;&nbsp;&nbsp;SELECT SUBSTRING('Sakila', -3);  'ila' |
+- `INSERT(str, pos, len, newstr)`:
+   - szöveggel tér vissza, melyik pozíciótól, milyen hosszan és mit szúrok be:
+      - `SELECT INSERT('Quadratic', 3, 4, 'What');` $\rightarrow$ `'QuWhattic'`
+- `SUBSTRING vagy SUBSTR()`:
+   - részString képzés:
+      - `SELECT SUBSTRING('Quadratically',5);` $\rightarrow$ `'ratically'`
+      - `SELECT SUBSTRING('foobarbar' FROM 4);` $\rightarrow$ `'barbar'`
+      - `SELECT SUBSTRING('Quadratically',5,6);` $\rightarrow$ `'ratica'`
+      - `SELECT SUBSTRING('Sakila', -3);` $\rightarrow$ `'ila'`
 | LENGTH(str) | szöveg hosszával tér vissza<br/>&nbsp;&nbsp;&nbsp;SELECT LENGTH('text'); -> 4 |
 | LEFT(str,len) | balról, adott hosszúságú stringgel tér vissza (párja RIGHT)<br/>&nbsp;&nbsp;&nbsp;SELECT LEFT('foobarbar', 5); -> 'fooba' |
 | UPPER vagy UCASE() | a kapott szöveget nagybetűssé alakítja<br/>&nbsp;&nbsp;&nbsp;SELECT UPPER('foobar'); -> 'FOOBAR' |

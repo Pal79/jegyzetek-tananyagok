@@ -30,7 +30,7 @@ Az átlagnál többet keresők neve, fizetése:
 SELECT nev,fizetes FROM dolgozo WHERE fizetes>( SELECT avg(fizetes) FROM dolgozo);
 ```
 
-## Korrelált allekérdezések
+## Korrelált allekérdezések
 A beágyazott SELECT önmagában nem értékelhető ki, mert hivatkozik valamely külső SELECT utasításban szereplő attribútumra (kifejezésre). Korrelált vagy más néven kapcsolt alszelekt esetén a külső selectnél kezdődik a kiértékelés, átadja a hivatkozott értéket a belső selectnek, mely előállítja az értékekhez tartozó eredményt. Ezután a belső select által előállított értékkel folytatódik a külső select kiértékelése. Az alszelekt tehát újra, és újra lefut, minden átadott értéknél. Ha a külső és a belső select azonos táblára vonatkozik, akkor az egyik táblát át kell nevezni, hogy a minősített nevek különbözzenek egymástól.
 
 **Alselectek kezelése**: Az alszelektet mindig zárójelek közt kell szerepeltetni. A lekérdezések során minden alszelektet eredményét kezelhetjük táblaként, vagyis bárhol szerepelhet, ahol korábban a táblakifejezés szót láthattuk a szintaktikában.

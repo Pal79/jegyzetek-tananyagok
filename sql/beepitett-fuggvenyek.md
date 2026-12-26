@@ -34,7 +34,7 @@ $$
 \hline
 \textbf{FORMAT(X,D[,locale])} & \text{formázott kiírás: SELECT FORMAT(12332.1,4); -> '12,332.1000' SELECT FORMAT(12332.2,0); -> ’12,332' SELECT FORMAT(12332.1,4); -> '12,332.1000'} \\
 \hline
-\textbf{INSERT(str, pos, len, newstr)} & \text{szöveggel tér vissza, melyik pozíciótól, milyen hosszan és mit szúrok be: SELECT INSERT('Quadratic', 3, 4, 'What'); -> 'QuWhattic'} |
+\textbf{INSERT(str, pos, len, newstr)} & \text{szöveggel tér vissza, melyik pozíciótól, milyen hosszan és mit szúrok be: SELECT INSERT('Quadratic', 3, 4, 'What'); -> 'QuWhattic'} \\
 \hline
 \textbf{SUBSTRING vagy SUBSTR()} & \text{részString képzés: SELECT SUBSTRING('Quadratically',5); -> 'ratically' SELECT SUBSTRING('foobarbar' FROM 4); -> 'barbar' SELECT SUBSTRING('Quadratically',5,6); -> 'ratica' SELECT SUBSTRING('Sakila', -3); -> 'ila'} \\
 \hline

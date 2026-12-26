@@ -26,7 +26,7 @@ $$
 \hline
 \textbf{CONCAT(str1, str2,...)} & \text{szövegek összefűzése: SELECT CONCAT('My', 'S', 'QL'); -> 'MySQL' SELECT CONCAT('My', NULL, 'QL'); -> NULL: amennyiben egyik NULL az egész NULL} \\
 \hline
-\texbf{CONCAT_WS(separator, str1, str2,...)} & \text{szöveg összefűzése határolóval: SELECT CONCAT_WS(',','First name',NULL,'Last Name');  -> 'First name,Last Name' -> üres stringeket nem hagy ki, csak NULL értékűeket} \\
+\textbf{CONCAT_WS(separator, str1, str2,...)} & \text{szöveg összefűzése határolóval: SELECT CONCAT_WS(',','First name',NULL,'Last Name');  -> 'First name,Last Name' -> üres stringeket nem hagy ki, csak NULL értékűeket} \\
 \hline
 \textbf{ELT(N,str1, str2, str3,...)} & \text{a string lista N-edik elemével tér vissza: SELECT ELT(1, 'Aa', 'Bb', 'Cc', 'Dd'); -> 'Aa'} \\
 \hline

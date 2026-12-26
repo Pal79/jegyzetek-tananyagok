@@ -184,17 +184,17 @@ $$
 $$
 \begin{array}{|l|l|}
 \hline
-Típus & Leírás \\
+\textbf{Típus} & \textbf{Leírás} \\
 \hline
-DATE() & "Dátum Formátuma: YYYY-MM-DD Értéktartomány: '1000-01-01'-től '9999-12-31'-ig" \\
+\textbf{DATE()} & \text{"Dátum Formátuma: YYYY-MM-DD Értéktartomány: '1000-01-01'-től '9999-12-31'-ig"} \\
 \hline
-DATETIME() & "Dátum és idó Formátuma:YYYY-MM-DD HH:MM:SS Értéktartomány: '1000-01-01 00:00:00'-tól '9999-12-31 23:59:59'-ig" \\
+\textbf{DATETIME()} & \text{"Dátum és idó Formátuma:YYYY-MM-DD HH:MM:SS Értéktartomány: '1000-01-01 00:00:00'-tól '9999-12-31 23:59:59'-ig"} \\
 \hline
-TIMESTAMP() & "Időbélyeg Formátuma: YYYY-MM-DD HH:MM:SS Értéktartomány: '1970-01-01 00:00:01' UTC től '2038-01-09 03:14:07' UTC-ig." \\
+\textbf{TIMESTAMP()} & \text{"Időbélyeg Formátuma: YYYY-MM-DD HH:MM:SS Értéktartomány: '1970-01-01 00:00:01' UTC től '2038-01-09 03:14:07' UTC-ig."} \\
 \hline
-TIME() & "Idő: Formátuma: HH:MM:SS Értéktartomány: '-838:59:59' -től '838:59:59'-ig" \\
+\textbf{TIME()} & \text{"Idő: Formátuma: HH:MM:SS Értéktartomány: '-838:59:59' -től '838:59:59'-ig"} \\
 \hline
-YEAR() & "Év Formátuma: YYYY Értéktartomány: 1901 től 2155-ig. Értéktartomány : 70 től 69-ig, (1970 - 2069)" \\
+\textbf{YEAR()} & \text{"Év Formátuma: YYYY Értéktartomány: 1901 től 2155-ig. Értéktartomány : 70 től 69-ig, (1970 - 2069)"} \\
 \hline
 \end{array}
 $$

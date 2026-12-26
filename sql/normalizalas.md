@@ -38,11 +38,11 @@ normál formában legyen, a következő kritériumoknak kell megfelelni:
 $$
 \begin{array}{|l|l|l|}
 \hline
-Név & Szakma & Hobbi \\
+\textbf{Név} & \textbf{Szakma} & \textbf{Hobbi} \\
 \hline
-Kiss István & lakatos & számítógép, telefonálás \\
+\text{Kiss István} & \text{lakatos} & \text{számítógép, telefonálás} \\
 \hline
-Nagy Gábor & kovács, asztalos, kőműves & angol nyelv, olvasás \\
+\text{Nagy Gábor} & \text{kovács, asztalos, kőműves} & \text{angol nyelv, olvasás} \\
 \hline
 \end{array}
 $$

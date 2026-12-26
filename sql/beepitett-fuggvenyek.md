@@ -39,7 +39,7 @@
 - `INSERT(str, pos, len, newstr)`:
    - szöveggel tér vissza, melyik pozíciótól, milyen hosszan és mit szúrok be:
       - `SELECT INSERT('Quadratic', 3, 4, 'What');` $\rightarrow$ `'QuWhattic'`
-- `SUBSTRING vagy SUBSTR()`:
+- `SUBSTRING` vagy `SUBSTR()`:
    - részString képzés:
       - `SELECT SUBSTRING('Quadratically',5);` $\rightarrow$ `'ratically'`
       - `SELECT SUBSTRING('foobarbar' FROM 4);` $\rightarrow$ `'barbar'`
@@ -51,19 +51,39 @@
 - `LEFT(str,len)`:
    - balról, adott hosszúságú stringgel tér vissza (párja: `RIGHT`):
       - `SELECT LEFT('foobarbar', 5);` $\rightarrow$ `'fooba'`
-| UPPER vagy UCASE() | a kapott szöveget nagybetűssé alakítja<br/>&nbsp;&nbsp;&nbsp;SELECT UPPER('foobar'); -> 'FOOBAR' |
-| LOWER vagy LCASE() | a kapott szöveget kisbetűssé alakítja<br/>&nbsp;&nbsp;&nbsp;SELECT LOWER('FOOBAR'); -> 'foobar' |
-| TRIM([{BOTH | LEADING | TRAILING} [remstr] FROM] str) -> a szöveg elejéről, végéről vagy mindkét helyről kiszedi a megadott karaktert (ha nem adunk meg, akkor a szóközöket szedi ki)<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(' bar '); -> 'bar'<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(LEADING 'x' FROM 'xxxbarxxx'); -> 'barxxx'<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(BOTH 'x' FROM 'xxxbarxxx'); -> 'bar'<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(TRAILING 'xyz' FROM 'barxxyz'); -> 'barx' |
-| RTRIM(str) és LTRIM(str) | jobbról vagy balról kiszedi a szóközöket<br/>&nbsp;&nbsp;&nbsp;SELECT RTRIM('barbar'); -> 'barbar' |
-| LOCATE(substr, str), LOCATE(substr,str,pos) vagy POSITION(substr IN str) -> A szövegben keresi a szövegrész első előfordulását. A 3. paraméterrel megadhatjuk, honnan kezdje a keresést. Amennyiben nem találja 0-al tér vissza.<br/>&nbsp;&nbsp;&nbsp;SELECT LOCATE('bar', 'foobarbar'); -> 4<br/>&nbsp;&nbsp;&nbsp;SELECT LOCATE('xbar', 'foobar'); -> 0<br/>&nbsp;&nbsp;&nbsp;SELECT LOCATE('bar', 'foobarbar', 5); -> 7 |
-| STRCMP(expr1, expr2) | összehasonlít 2 szöveget<br/>&nbsp;&nbsp;&nbsp;SELECT STRCMP('text', 'text2'); -> -1<br/>&nbsp;&nbsp;&nbsp;SELECT STRCMP('text2', 'text'); -> 1<br/>&nbsp;&nbsp;&nbsp;SELECT STRCMP('text', 'text'); -> 0 |
-| REVERSE(str) | megfordítja a szöveget<br/>&nbsp;&nbsp;&nbsp;SELECT REVERSE('abc'); -> 'cba' |
-| REPLACE(str, from_str, to_str) -> az első paraméterben kapott szövegben minden előfordulását kicseréli a második paraméternek a harmadik paraméterre (szoveg, mit, mire)<br/>&nbsp;&nbsp;&nbsp;SELECT REPLACE(’ecet', 'c', 's'); -> ’eset’ |
+- `UPPER` vagy `UCASE()`:
+   - a kapott szöveget nagybetűssé alakítja:
+      - `SELECT UPPER('foobar');` $\rightarrow$ `'FOOBAR'`
+- `LOWER` vagy `LCASE()`:
+   - a kapott szöveget kisbetűssé alakítja:
+      - `SELECT LOWER('FOOBAR');` $\rightarrow$ `'foobar'`
+- `TRIM([{BOTH | LEADING | TRAILING} [remstr] FROM] str)`:
+   - a szöveg elejéről, végéről vagy mindkét helyről kiszedi a megadott karaktert (ha nem adunk meg, akkor a szóközöket szedi ki):
+      - `SELECT TRIM(' bar ');` $\rightarrow$ `'bar'`
+      - `SELECT TRIM(LEADING 'x' FROM 'xxxbarxxx');` $\rightarrow$ `'barxxx'`
+      - `SELECT TRIM(BOTH 'x' FROM 'xxxbarxxx');` $\rightarrow$ `'bar'`
+      - `SELECT TRIM(TRAILING 'xyz' FROM 'barxxyz');` $\rightarrow$ `'barx'`
+- `RTRIM(str)` és `LTRIM(str)`:
+   - jobbról vagy balról kiszedi a szóközöket:
+      - `SELECT RTRIM('barbar');` $\rightarrow$ `'barbar'`
+- `LOCATE(substr, str)`, `LOCATE(substr,str,pos)` vagy `POSITION(substr IN str)`:
+   - A szövegben keresi a szövegrész első előfordulását. A 3. paraméterrel megadhatjuk, honnan kezdje a keresést. Amennyiben nem találja 0-al tér vissza:
+      - `SELECT LOCATE('bar', 'foobarbar');` $\rightarrow$ `4`
+      - `SELECT LOCATE('xbar', 'foobar');` $\rightarrow$ `0`
+      - `SELECT LOCATE('bar', 'foobarbar', 5);` $\rightarrow$ `7`
+- `STRCMP(expr1, expr2)`:
+   - összehasonlít 2 szöveget
+      - `SELECT STRCMP('text', 'text2');` $\rightarrow$ `-1`
+      - `SELECT STRCMP('text2', 'text');` $\rightarrow$ `1`
+      - `SELECT STRCMP('text', 'text');` $\rightarrow$ `0`
+- `REVERSE(str)`:
+   - megfordítja a szöveget:
+      - `SELECT REVERSE('abc');` $\rightarrow$ `'cba'`
+- `REPLACE(str, from_str, to_str)`:
+   - az első paraméterben kapott szövegben minden előfordulását kicseréli a második paraméternek a harmadik paraméterre (szoveg, mit, mire):
+      - `SELECT REPLACE(’ecet', 'c', 's');` $\rightarrow$ `’eset’`
 
-</details>
-
-<details>
-<summary>Matematikai függvények</summary>
+## Matematikai függvények</summary>
 
 ---
 

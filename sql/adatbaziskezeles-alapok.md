@@ -161,21 +161,21 @@ $$
 \hline
 \textbf{Típus} & \textbf{Leírás} \\
 \hline
-TINYINT(size) & "Egész típus. Értéktartomány: -128 tól 127-ig. Előjel nélkül (UNSIGNED): 0-tól 255-ig. " \\
+\textbf{TINYINT(size)} & \text{"Egész típus. Értéktartomány: -128 tól 127-ig. Előjel nélkül (UNSIGNED): 0-tól 255-ig. "} \\
 \hline
-SMALLINT(size) & "Egész típus. Értéktartomány: -32768 tól 32767-ig. Előjel nélkül (UNSIGNED): 0-tól 65535 -ig. " \\
+\textbf{SMALLINT(size)} & \text{"Egész típus. Értéktartomány: -32768 tól 32767-ig. Előjel nélkül (UNSIGNED): 0-tól 65535 -ig. "} \\
 \hline
-MEDIUMINT(size) & "Egész típus. Értéktartomány: -8388608-tól 8388607-ig. Előjel nélkül (UNSIGNED): 0-tól 16777215-ig. " \\
+\textbf{MEDIUMINT(size)} & \text{"Egész típus. Értéktartomány: -8388608-tól 8388607-ig. Előjel nélkül (UNSIGNED): 0-tól 16777215-ig. "} \\
 \hline
-INT(size) & "Egész típus. Értéktartomány: -2147483648-tól 2147483647-ig. Előjel nélkül (UNSIGNED): 0-tól 4294967295. " \\
+\textbf{INT(size)} & "\text{Egész típus. Értéktartomány: -2147483648-tól 2147483647-ig. Előjel nélkül (UNSIGNED): 0-tól 4294967295. "} \\
 \hline
-BIGINT(size) & "Egész típus. Értéktartomány: -9223372036854775808-tól - 9223372036854775807-ig. Előjel nélkül (UNSIGNED): 0 -tól 18446744073709551615-ig. " \\
+\textbf{BIGINT(size)} & \text{"Egész típus. Értéktartomány: -9223372036854775808-tól - 9223372036854775807-ig. Előjel nélkül (UNSIGNED): 0 -tól 18446744073709551615-ig. "} \\
 \hline
-FLOAT(size,d) & "Előjeles lebegőpontos szám. A size az ábrázolási hosszúság, A d a tizedes jegyek száma, amely megadása kötelező. Pontossága 24 tizedes jegy." \\
+\textbf{FLOAT(size,d)} & \text{"Előjeles lebegőpontos szám. A size az ábrázolási hosszúság, A d a tizedes jegyek száma, amely megadása kötelező. Pontossága 24 tizedes jegy."} \\
 \hline
-DOUBLE(size,d) & "Előjeles lebegőpontos szám. A size az ábrázolási hosszúság, A d a tizedes jegyek száma, amely megadása kötelező. Pontossága 53 tizedes jegy." \\
+\textbf{DOUBLE(size,d)} & "\text{Előjeles lebegőpontos szám. A size az ábrázolási hosszúság, A d a tizedes jegyek száma, amely megadása kötelező. Pontossága 53 tizedes jegy."} \\
 \hline
-DECIMAL(size,d) & "Előjeles tömörítetlen lebegőpontos szám. A size az ábrázolási hosszúság, A d a tizedes jegyek száma. Mindkét érték megadása kötelező. Pontossága 53 tizedes jegy." \\
+\textbf{DECIMAL(size,d)} & \text{"Előjeles tömörítetlen lebegőpontos szám. A size az ábrázolási hosszúság, A d a tizedes jegyek száma. Mindkét érték megadása kötelező. Pontossága 53 tizedes jegy."} \\
 \hline
 \end{array}
 $$

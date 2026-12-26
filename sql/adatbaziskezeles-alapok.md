@@ -30,7 +30,7 @@ Az adatelemek véges halmaza, melyben az adatelemek között szerkezeti összef�
 - b. Az adatbázis (DB: Database) számítógépen (általában háttértárakon) tárolt adatok összessége. Az adatbázist egy adatbázis kezelő rendszer (DBMS : Database Management System) segítségével használhatjuk. Nem minden (számítógépen tárolt) adathalmazt tekintünk adatbázisnak.
 - c. logikailag összefüggő információ vagy adatgyűjtemény.
 
-## Milyen elvárásaink vannak egy modern adatbázis-kezelő rendszerrel kapcsolatban?
+## Milyen elvárásaink vannak egy modern adatbázis-kezelő rendszerrel kapcsolatban?
 - az adatok valamilyen rendszer szerint vannak tárolva
 - a rendszer képes (nagyon) sok adat tárolására
 - az adatfelvitel, adatmódosítás és adatlekérdezés gyorsan elvégezhető
@@ -43,7 +43,7 @@ Az adatelemek véges halmaza, melyben az adatelemek között szerkezeti összef�
 ## Mi az adatbázisok célja, miért hozzuk létre?
 Az adatbázisok célja adatok megbízható, hosszú távon tartós (idegen szóval: perzisztens) tárolása, és viszonylag gyors visszakereshetőségének biztosítása.
 
-## Soroljunk fel néhány példát adatbázisok használatára!
+## Soroljunk fel néhány példát adatbázisok használatára!
 - bankok, folyószámlák, tőzsde, elektronikus kereskedelem
 - menetrendek
 - digitális térképek
@@ -51,7 +51,7 @@ Az adatbázisok célja adatok megbízható, hosszú távon tartós (idegen szóv
 - alkalmazás boltok
 - közösségi hálózatok
 
-## Mire való az adatmodell?
+## Mire való az adatmodell?
 Az adatmodell a logikai adatbázis szerkezeti leírását foglalja magába, nevezetesen azonos
 jellemzőjű információk logikai modellezését a rajtuk végezhető logikai műveletek meghatározását tartalmazza. Az adatmodell tehát mindig szerkezeti és műveleti részből tevődik össze. Az adatmodell feladata, hogy a világban található dolgokról, individuumokról számítógéppel könnyen feldolgozható formálisan leírható adatok tárolásához megfelelő szerkezetet, keretet adjon, illetve ezek lekérdezhetőségét, visszakeresését is biztosítani tudja zárt matematikai alakban. Fontos megemlíteni, hogy az adatmodell műveletei kizárólag a logikai értelmű lekérdezésre koncentrálnak; a beszúrás, törlés, módosítás, illetve az információ háttértárról való betöltése, visszakeresése nem az adatmodell, hanem az adatbázis, ezen belül is a fizikai adatbázis feladata, illetve művelete.
 
@@ -60,7 +60,7 @@ jellemzőjű információk logikai modellezését a rajtuk végezhető logikai m
 - tulajdonság: Az attribútum vagyis tulajdonság az egyed valamely jellemzője. Az egyed az attribútumok összességével jellemezhető. Egy személy egy jellemzője lehet például a neve. Az egyedre vonatkozóan megadott tulajdonságok összességét egyedtípusnak nevezzük. Egy személy leírható például a nevével, életkorával, testmagasságával, a szeme és haja színével együttesen. Az egyedre vonatkozóan megadott konkrét tulajdonságokat egyed előfordulásnak nevezzük. Egy egyed-előfordulás például Kis Ede, aki 29 éves, 183 cm magas, kék szemű, barna hajú
 - kapcsolat: az egyedek egymáshoz való viszonyát írja le, két vagy több egyed között határoz meg relációt
 
-## Mit nevezünk elsődleges kulcsnak PK (Primary Key)?
+## Mit nevezünk elsődleges kulcsnak PK (Primary Key)?
 A táblázat rekordjainak egyértelmű azonosítója, értéke egyedi. A relációs adatmodell szerint készült táblákban kell, hogy legyen olyan mező, amelynek értéke minden rekordban más és más, két rekordban sohasem egyforma, így alkalmas arra, hogy a rekordokat egyértelműen megkülönböztesse egymástól.
 
 ## Mit nevezünk idegen kulcsnak FK (Foreign Key)? Szemléltesd példával
@@ -69,19 +69,19 @@ Olyan azonosító, amelynek segítségével egy másik tábla elsődleges kulcs�
 ## Mit nevezünk relációnak?
 Az adatelemek megnevezett, összetartozó csoportjából kialakított olyan kétdimenziós táblázat, amelyik sorokból és oszlopokból áll, és az oszlopok egy-egy tulajdonságot írnak le Ahhoz, hogy egy táblázat reláció legyen: - nem lehet két egyforma sora - minden oszlopnak egyedi neve van - sorok és oszlopok sorrendje tetszőleges.
 
-## Mit nevezünk táblának?
+## Mit nevezünk táblának?
 A táblák az adatbázis legfontosabb szerkezetei, minden tábla egyetlen, jól meghatározott tárgyat ír le. A rekordok és a mezők sorrendje lényegtelen, minden tábla tartalmaz legalább egy olyan mezőt, amely egyedi módon azonosítja a tábla rekordjait, ezt elsődleges kulcsnak nevezzük. Azokat a táblákat, amelyek a tárolt adatok alapján információt szolgáltatnak, adattábláknak nevezik. Az ilyen táblákban tárolt adatok általában dinamikusak, mivel módosíthatók és többféle módon feldolgozhatók.
 
-## Mit nevezünk rekordnak?
+## Mit nevezünk rekordnak?
 Az adatbázis egy sora, amelyet rekordnak is neveznek, a tábla egy egyedi példányát írja le. A rekord a teljes mezőkészletet magában foglalja, függetlenül attól, hogy az adott mezők tartalmaznak-e értékeket. Az elsődleges kulcsként használt mező azonosítja a tábla sorait, vagyis a rekordokat.
 
-## Mit nevezünk mezőnek?
+## Mit nevezünk mezőnek?
 Az adatbázis egy oszlopa, amelyben az egyedek tulajdonságértékeit tároljuk.
 
-## Mit nevezünk sémának?
+## Mit nevezünk sémának?
 Az adatmodellnek és a leírásnak további számítógépes feldolgozásra is alkalmas tartalmi és formai megfogalmazása. Egy adatbázishoz egy séma tartozik, amely pontosan meghatározza az adatszerkezetet, a tárolási struktúrát, valamint az egyes adatelemek között fennálló logikai kapcsolatokat.
 
-## Mi a redundancia?
+## Mi a redundancia?
 Az ismétlődő adatot, amelynek értelmezésével már nem jutunk új információhoz redundáns adatnak nevezzük. Az adatok fölösleges ismétlését redundanciának hívjuk. Az adatbázis-kezelésben a redundancia jelensége káros, hiszen növeli az adatbázis méretét, ráadásul további kezelési nehézségeket, úgynevezett anomáliákat okoz. Az anomáliák lehetetlenné, vagy nehézzé tesznek valamilyen egyszerű rekordkezelő műveletet. Új rekord felvételét nehezíti meg a bővítési anomália. A rekordok törlését a törlési anomália, a rekordokban tárolt mezőértékek átírását a módosítási anomália nehezíti meg.
 
 ### Módosítási anomália
@@ -93,7 +93,7 @@ Az ismétlődő adatot, amelynek értelmezésével már nem jutunk új informác
 ### Beszúrási anomália
 - Beszúrási anomáliáról beszélünk abban az esetben, amikor egy adatrekord beszúrása egy másik, hozzá logikailag nem kapcsolódó adatcsoport beszúrását kívánja meg.
 
-## Mi a normalizálás?
+## Mi a normalizálás?
 A normalizálás folyamata során az adatbázisból kiküszöböljük a különféle anomáliákat, a redundanciát (adattöbbszörözést), így csökken az adatbázisfájl mérete, és az adatbázis tartalma logikailag áttekinthetőbb lesz.
 
 A tervezés során olyan adatstruktúrákat alakítsunk ki, amelyek segítik a hatékony adatkezelést. Fontos hogy egy-egy táblába csak a valóban logikailag összetartozó adatok kerüljenek, és hogy minél kevesebb ismétlődés legyen az adatok között. A relációs modellben külön eljárást fejlesztettek ki arra vonatkozóan, hogy az adatok megfelelő strukturálását, a redundancia csökkentését elősegítsék. Ez a normalizálás folyamata.
@@ -122,7 +122,7 @@ Egy R reláció harmadik normálformában van, ha második normálformájú és 
 
 (Megjegyzés: 4NF és 5NF-t csak speciális esetekben szükséges alkalmazni, általában elég a 3NF)
 
-## Milyen adattípusok vannak MySQL-ben?
+## Milyen adattípusok vannak MySQL-ben?
 
 ### Szöveges és bináris adattípusok
 $$
@@ -132,7 +132,7 @@ Típus & Leírás \\
 \hline
 CHAR(size) & Fix hosszúságú karakterlánc. 0-255 karaktert tartalmazhat. Minden karaktersorozatot a megadott hosszúságon tárol. Ha kevesebb karaktert írunk bele, akkor jobbról a megadott szélességhez szükséges számú szóközzel töltődik fel.Gyors keresést tesz lehetővé, de nem igazán helytakarékos. \\
 \hline
-VARCHAR(size) & Változó hosszúságú karakterlánc.0-255 karaktert tartalmazhat. Csak a maximális hosszt kell megadni. Ha a tárolt karakterlánc, akkor nem lesz kiegészítve, így kevesebb helyet foglal. Keresésnél viszont a változó hosszúság miatt idő és erőforrás- igényesebb mint a CHAR. \\
+\textb{VARCHAR(size)} & Változó hosszúságú karakterlánc.0-255 karaktert tartalmazhat. Csak a maximális hosszt kell megadni. Ha a tárolt karakterlánc, akkor nem lesz kiegészítve, így kevesebb helyet foglal. Keresésnél viszont a változó hosszúság miatt idő és erőforrás- igényesebb mint a CHAR. \\
 \hline
 TINYTEXT & Max 255 karakter hosszúságú szöveg. \\
 \hline
@@ -199,7 +199,7 @@ YEAR() & "Év Formátuma: YYYY Értéktartomány: 1901 től 2155-ig. Értéktart
 \end{array}
 $$
 
-## Írjuk fel a SELECT általános alakját!
+## Írjuk fel a SELECT általános alakját!
 ```sql
 SELECT mezőnév, function(), function(), ...
 	FROM tabla1
@@ -228,10 +228,10 @@ GROUP BY mezőnév
 - UPDATE
 - DELETE
 
-## Milyen DQL utasításokat ismersz?
+## Milyen DQL utasításokat ismersz?
 lsd. 20. megoldás
 
-## Milyen DCL utasításokat ismersz?
+## Milyen DCL utasításokat ismersz?
 - GRANT
 - REVOKE
 

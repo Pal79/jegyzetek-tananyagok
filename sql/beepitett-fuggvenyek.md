@@ -14,44 +14,28 @@
 
 ---
 
----
-
 # Beépített függvények
 
 ## Szövegkezelő függvények
-$$
-\begin{array}{|l|l|}
-\hline
-\textbf{Parancs} & \textbf{Leírás} \\
-\hline
-\textbf{CONCAT(str1, str2,...)} & \text{szövegek összefűzése:} \\ \text{SELECT CONCAT('My', 'S', 'QL');} \\ \text{'MySQL' SELECT CONCAT('My', NULL, 'QL'); -> NULL: amennyiben egyik NULL az egész NULL} \\
-\hline
-\textbf{CONCAT_WS(separator, str1, str2,...)} & \text{szöveg összefűzése határolóval: SELECT CONCAT_WS(',','First name',NULL,'Last Name');  -> 'First name,Last Name' -> üres stringeket nem hagy ki, csak NULL értékűeket} \\
-\hline
-\textbf{ELT(N,str1, str2, str3,...)} & \text{a string lista N-edik elemével tér vissza: SELECT ELT(1, 'Aa', 'Bb', 'Cc', 'Dd'); -> 'Aa'} \\
-\hline
-\textbf{FIELD(str, str1, str2, str3,...)} & \text{megkeresi hányadik a listában: SELECT FIELD('Bb', 'Aa', 'Bb', 'Cc', 'Dd', 'Ff'); -> 2} \\
-\hline
-\textbf{FORMAT(X,D[,locale])} & \text{formázott kiírás: SELECT FORMAT(12332.1,4); -> '12,332.1000' SELECT FORMAT(12332.2,0); -> ’12,332' SELECT FORMAT(12332.1,4); -> '12,332.1000'} \\
-\hline
-\textbf{INSERT(str, pos, len, newstr)} & \text{szöveggel tér vissza, melyik pozíciótól, milyen hosszan és mit szúrok be: SELECT INSERT('Quadratic', 3, 4, 'What'); -> 'QuWhattic'} \\
-\hline
-\textbf{SUBSTRING vagy SUBSTR()} & \text{részString képzés: SELECT SUBSTRING('Quadratically',5); -> 'ratically' SELECT SUBSTRING('foobarbar' FROM 4); -> 'barbar' SELECT SUBSTRING('Quadratically',5,6); -> 'ratica' SELECT SUBSTRING('Sakila', -3); -> 'ila'} \\
-\hline
-\textbf{LENGTH(str)} & \text{szöveg hosszával tér vissza: SELECT LENGTH('text'); -> 4} \\
-\hline
-\textbf{LEFT(str,len)} & \text{balról, adott hosszúságú stringgel tér vissza (párja: RIGHT): SELECT LEFT('foobarbar', 5); -> 'fooba'} \\
-\hline
-\textbf{UPPER vagy UCASE()} & \text{a kapott szöveget nagybetűssé alakítja: SELECT UPPER('foobar'); -> 'FOOBAR'} \\
-\hline
-\textbf{LOWER vagy LCASE()} & \text{a kapott szöveget kisbetűssé alakítja: SELECT LOWER('FOOBAR'); -> 'foobar'} \\
-\hline
-\end{array}
-$$
 
-| Leírás | Kód |
-| :-: | :-: |
-TRIM([{BOTH | LEADING | TRAILING} [remstr] FROM] str) -> a szöveg elejéről, végéről vagy mindkét helyről kiszedi a megadott karaktert (ha nem adunk meg, akkor a szóközöket szedi ki)<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(' bar '); -> 'bar'<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(LEADING 'x' FROM 'xxxbarxxx'); -> 'barxxx'<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(BOTH 'x' FROM 'xxxbarxxx'); -> 'bar'<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(TRAILING 'xyz' FROM 'barxxyz'); -> 'barx' |
+- `CONCAT(str1, str2,...)`:
+   - szövegek összefűzése
+      - `SELECT CONCAT('My', 'S', 'QL');` \rightarrow `'MySQL'`
+      - `SELECT CONCAT('My', NULL, 'QL');` \rightarrow `NULL`: amennyiben egyik `NULL` az egész `NULL`
+- `CONCAT_WS(separator, str1, str2,...)`:
+   - szöveg összefűzése határolóval:
+      - `SELECT CONCAT_WS(',','First name',NULL,'Last Name');` \rightarrow `'First name,Last Name'` \rightarrow üres stringeket nem hagy ki, csak `NULL` értékűeket
+    
+| ELT(N,str1, str2, str3,...) | a string lista N-edik elemével tér vissza<br/>&nbsp;&nbsp;&nbsp;SELECT ELT(1, 'Aa', 'Bb', 'Cc', 'Dd'); -> 'Aa' |
+| FIELD(str, str1, str2, str3,...) | megkeresi hányadik a listában<br/>&nbsp;&nbsp;&nbsp;SELECT FIELD('Bb', 'Aa', 'Bb', 'Cc', 'Dd', 'Ff'); -> 2 |
+| FORMAT(X,D[,locale]) | formázott kiírás<br/>&nbsp;&nbsp;&nbsp;SELECT FORMAT(12332.1,4); -> '12,332.1000'<br/>&nbsp;&nbsp;&nbsp;SELECT FORMAT(12332.2,0); -> ’12,332'<br/>&nbsp;&nbsp;&nbsp;SELECT FORMAT(12332.1,4); -> '12,332.1000' |
+| INSERT(str, pos, len, newstr) | szöveggel tér vissza, melyik pozíciótól, milyen hosszan és mit szúrok be<br/>&nbsp;&nbsp;&nbsp;SELECT INSERT('Quadratic', 3, 4, 'What'); -> 'QuWhattic' |
+| SUBSTRING vagy SUBSTR() | részString képzés<br/>&nbsp;&nbsp;&nbsp;SELECT SUBSTRING('Quadratically',5);  'ratically'<br/>&nbsp;&nbsp;&nbsp;SELECT SUBSTRING('foobarbar' FROM 4);  'barbar'<br/>&nbsp;&nbsp;&nbsp;SELECT SUBSTRING('Quadratically',5,6);  'ratica'<br/>&nbsp;&nbsp;&nbsp;SELECT SUBSTRING('Sakila', -3);  'ila' |
+| LENGTH(str) | szöveg hosszával tér vissza<br/>&nbsp;&nbsp;&nbsp;SELECT LENGTH('text'); -> 4 |
+| LEFT(str,len) | balról, adott hosszúságú stringgel tér vissza (párja RIGHT)<br/>&nbsp;&nbsp;&nbsp;SELECT LEFT('foobarbar', 5); -> 'fooba' |
+| UPPER vagy UCASE() | a kapott szöveget nagybetűssé alakítja<br/>&nbsp;&nbsp;&nbsp;SELECT UPPER('foobar'); -> 'FOOBAR' |
+| LOWER vagy LCASE() | a kapott szöveget kisbetűssé alakítja<br/>&nbsp;&nbsp;&nbsp;SELECT LOWER('FOOBAR'); -> 'foobar' |
+| TRIM([{BOTH | LEADING | TRAILING} [remstr] FROM] str) -> a szöveg elejéről, végéről vagy mindkét helyről kiszedi a megadott karaktert (ha nem adunk meg, akkor a szóközöket szedi ki)<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(' bar '); -> 'bar'<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(LEADING 'x' FROM 'xxxbarxxx'); -> 'barxxx'<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(BOTH 'x' FROM 'xxxbarxxx'); -> 'bar'<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(TRAILING 'xyz' FROM 'barxxyz'); -> 'barx' |
 | RTRIM(str) és LTRIM(str) | jobbról vagy balról kiszedi a szóközöket<br/>&nbsp;&nbsp;&nbsp;SELECT RTRIM('barbar'); -> 'barbar' |
 | LOCATE(substr, str), LOCATE(substr,str,pos) vagy POSITION(substr IN str) -> A szövegben keresi a szövegrész első előfordulását. A 3. paraméterrel megadhatjuk, honnan kezdje a keresést. Amennyiben nem találja 0-al tér vissza.<br/>&nbsp;&nbsp;&nbsp;SELECT LOCATE('bar', 'foobarbar'); -> 4<br/>&nbsp;&nbsp;&nbsp;SELECT LOCATE('xbar', 'foobar'); -> 0<br/>&nbsp;&nbsp;&nbsp;SELECT LOCATE('bar', 'foobarbar', 5); -> 7 |
 | STRCMP(expr1, expr2) | összehasonlít 2 szöveget<br/>&nbsp;&nbsp;&nbsp;SELECT STRCMP('text', 'text2'); -> -1<br/>&nbsp;&nbsp;&nbsp;SELECT STRCMP('text2', 'text'); -> 1<br/>&nbsp;&nbsp;&nbsp;SELECT STRCMP('text', 'text'); -> 0 |

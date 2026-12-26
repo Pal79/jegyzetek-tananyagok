@@ -136,21 +136,21 @@ Típus & Leírás \\
 \hline
 \textbf{TINYTEXT} & \text{Max 255 karakter hosszúságú szöveg.} \\
 \hline
-TEXT & Max. 65,535 karakter hosszúságú szöveg. \\
+\textbf{TEXT} & \text{Max. 65,535 karakter hosszúságú szöveg.} \\
 \hline
-BLOB & Max. 65,535 bájt méretű bináris adat. \\
+\textbf{BLOB} & \text{Max. 65,535 bájt méretű bináris adat.} \\
 \hline
-MEDIUMTEXT & Max.16,777,215 karakter hosszúságú szöveg. \\
+\textbf{MEDIUMTEXT} & \text{Max.16,777,215 karakter hosszúságú szöveg.} \\
 \hline
-MEDIUMBLOB & Max. 16,777,215 bájt méretű bináris adat. \\
+\textbf{MEDIUMBLOB} & \text{Max. 16,777,215 bájt méretű bináris adat.} \\
 \hline
-LONGTEXT & Max. 4,294,967,295 karakter hosszúságú szöveg. \\
+\textbf{LONGTEXT} & \text{Max. 4,294,967,295 karakter hosszúságú szöveg.} \\
 \hline
-LONGBLOB & Max. 4,294,967,295 bájt méretű bináris adat. \\
+\textbf{LONGBLOB} & \text{Max. 4,294,967,295 bájt méretű bináris adat.} \\
 \hline
-ENUM(x,y,z,stb.) & Felsorolás. Az oszlopértékek csupán az adott halmaz egy-egy értékét vehetik fel. A halmaz elemeinek max. száma 65,535. \\
+\textbf{ENUM(x,y,z,stb.)} & \text{Felsorolás. Az oszlopértékek csupán az adott halmaz egy-egy értékét vehetik fel. A halmaz elemeinek max. száma 65,535.} \\
 \hline
-SET & Felsorolás. Az oszlopértékek csupán az adott halmaz egy vagy több értékét vehetik fel. A halmaz elemeinek max. száma 64. \\
+\textbf{SET} & \text{Felsorolás. Az oszlopértékek csupán az adott halmaz egy vagy több értékét vehetik fel. A halmaz elemeinek max. száma 64.} \\
 \hline
 \end{array}
 $$

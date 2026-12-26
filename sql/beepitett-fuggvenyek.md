@@ -24,7 +24,7 @@ $$
 \hline
 \textbf{Parancs} & \textbf{Leírás} \\
 \hline
-\textbf{CONCAT(str1, str2,...)} & \text{szövegek összefűzése: SELECT CONCAT('My', 'S', 'QL'); -> 'MySQL' SELECT CONCAT('My', NULL, 'QL'); -> NULL: amennyiben egyik NULL az egész NULL} \\
+\textbf{CONCAT(str1, str2,...)} & \text{szövegek összefűzése: \n SELECT CONCAT('My', 'S', 'QL'); \n 'MySQL' SELECT CONCAT('My', NULL, 'QL'); -> NULL: amennyiben egyik NULL az egész NULL} \\
 \hline
 \textbf{CONCAT_WS(separator, str1, str2,...)} & \text{szöveg összefűzése határolóval: SELECT CONCAT_WS(',','First name',NULL,'Last Name');  -> 'First name,Last Name' -> üres stringeket nem hagy ki, csak NULL értékűeket} \\
 \hline

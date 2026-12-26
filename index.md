@@ -14,3 +14,4 @@
 
 - [Bash / Shell](./bash_shell/main.md)
 - [Docker](./docker/main.md)
+- [SQL](./sql/main.md)

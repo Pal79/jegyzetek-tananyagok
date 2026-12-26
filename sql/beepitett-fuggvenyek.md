@@ -18,99 +18,73 @@
 
 ## Szövegkezelő függvények
 
-- `CONCAT(str1, str2,...)`:
-   - szövegek összefűzése
-      - `SELECT CONCAT('My', 'S', 'QL');` $\rightarrow$ `'MySQL'`
-      - `SELECT CONCAT('My', NULL, 'QL');` $\rightarrow$ `NULL`: amennyiben egyik `NULL` az egész `NULL`
-- `CONCAT_WS(separator, str1, str2,...)`:
-   - szöveg összefűzése határolóval:
-      - `SELECT CONCAT_WS(',','First name',NULL,'Last Name');` $\rightarrow$ `'First name,Last Name'` $\rightarrow$ üres stringeket nem hagy ki, csak `NULL` értékűeket
-- `ELT(N,str1, str2, str3,...)`:
-   - a string lista N-edik elemével tér vissza:
-      - `SELECT ELT(1, 'Aa', 'Bb', 'Cc', 'Dd');` $\rightarrow$ `'Aa'`
-- `FIELD(str, str1, str2, str3,...)`:
-   - megkeresi hányadik a listában:
-      - `SELECT FIELD('Bb', 'Aa', 'Bb', 'Cc', 'Dd', 'Ff');` $\rightarrow$ `2`
-- `FORMAT(X,D[,locale])`:
-   - formázott kiírás:
-      - `SELECT FORMAT(12332.1,4);` $\rightarrow$ `'12,332.1000'`
-      - `SELECT FORMAT(12332.2,0);` $\rightarrow$ `’12,332'`
-      - `SELECT FORMAT(12332.1,4);` $\rightarrow$ `'12,332.1000'`
-- `INSERT(str, pos, len, newstr)`:
-   - szöveggel tér vissza, melyik pozíciótól, milyen hosszan és mit szúrok be:
-      - `SELECT INSERT('Quadratic', 3, 4, 'What');` $\rightarrow$ `'QuWhattic'`
-- `SUBSTRING` vagy `SUBSTR()`:
-   - részString képzés:
-      - `SELECT SUBSTRING('Quadratically',5);` $\rightarrow$ `'ratically'`
-      - `SELECT SUBSTRING('foobarbar' FROM 4);` $\rightarrow$ `'barbar'`
-      - `SELECT SUBSTRING('Quadratically',5,6);` $\rightarrow$ `'ratica'`
-      - `SELECT SUBSTRING('Sakila', -3);` $\rightarrow$ `'ila'`
-- `LENGTH(str)`:
-   - szöveg hosszával tér vissza:
-      - `SELECT LENGTH('text');` $\rightarrow$ `4`
-- `LEFT(str,len)`:
-   - balról, adott hosszúságú stringgel tér vissza (párja: `RIGHT`):
-      - `SELECT LEFT('foobarbar', 5);` $\rightarrow$ `'fooba'`
-- `UPPER` vagy `UCASE()`:
-   - a kapott szöveget nagybetűssé alakítja:
-      - `SELECT UPPER('foobar');` $\rightarrow$ `'FOOBAR'`
-- `LOWER` vagy `LCASE()`:
-   - a kapott szöveget kisbetűssé alakítja:
-      - `SELECT LOWER('FOOBAR');` $\rightarrow$ `'foobar'`
-- `TRIM([{BOTH | LEADING | TRAILING} [remstr] FROM] str)`:
-   - a szöveg elejéről, végéről vagy mindkét helyről kiszedi a megadott karaktert (ha nem adunk meg, akkor a szóközöket szedi ki):
-      - `SELECT TRIM(' bar ');` $\rightarrow$ `'bar'`
-      - `SELECT TRIM(LEADING 'x' FROM 'xxxbarxxx');` $\rightarrow$ `'barxxx'`
-      - `SELECT TRIM(BOTH 'x' FROM 'xxxbarxxx');` $\rightarrow$ `'bar'`
-      - `SELECT TRIM(TRAILING 'xyz' FROM 'barxxyz');` $\rightarrow$ `'barx'`
-- `RTRIM(str)` és `LTRIM(str)`:
-   - jobbról vagy balról kiszedi a szóközöket:
-      - `SELECT RTRIM('barbar');` $\rightarrow$ `'barbar'`
-- `LOCATE(substr, str)`, `LOCATE(substr,str,pos)` vagy `POSITION(substr IN str)`:
-   - A szövegben keresi a szövegrész első előfordulását. A 3. paraméterrel megadhatjuk, honnan kezdje a keresést. Amennyiben nem találja 0-al tér vissza:
-      - `SELECT LOCATE('bar', 'foobarbar');` $\rightarrow$ `4`
-      - `SELECT LOCATE('xbar', 'foobar');` $\rightarrow$ `0`
-      - `SELECT LOCATE('bar', 'foobarbar', 5);` $\rightarrow$ `7`
-- `STRCMP(expr1, expr2)`:
-   - összehasonlít 2 szöveget
-      - `SELECT STRCMP('text', 'text2');` $\rightarrow$ `-1`
-      - `SELECT STRCMP('text2', 'text');` $\rightarrow$ `1`
-      - `SELECT STRCMP('text', 'text');` $\rightarrow$ `0`
-- `REVERSE(str)`:
-   - megfordítja a szöveget:
-      - `SELECT REVERSE('abc');` $\rightarrow$ `'cba'`
-- `REPLACE(str, from_str, to_str)`:
-   - az első paraméterben kapott szövegben minden előfordulását kicseréli a második paraméternek a harmadik paraméterre (szoveg, mit, mire):
-      - `SELECT REPLACE(’ecet', 'c', 's');` $\rightarrow$ `’eset’`
+- `CONCAT(str1, str2,...)` - szövegek összefűzése:
+   - `SELECT CONCAT('My', 'S', 'QL');` $\rightarrow$ `'MySQL'`
+   - `SELECT CONCAT('My', NULL, 'QL');` $\rightarrow$ `NULL`: amennyiben egyik `NULL` az egész `NULL`
+- `CONCAT_WS(separator, str1, str2,...)` - szöveg összefűzése határolóval:
+   - `SELECT CONCAT_WS(',','First name',NULL,'Last Name');` $\rightarrow$ `'First name,Last Name'` $\rightarrow$ üres stringeket nem hagy ki, csak `NULL` értékűeket
+- `ELT(N,str1, str2, str3,...)` - a string lista N-edik elemével tér vissza:
+   - `SELECT ELT(1, 'Aa', 'Bb', 'Cc', 'Dd');` $\rightarrow$ `'Aa'`
+- `FIELD(str, str1, str2, str3,...)` - megkeresi hányadik a listában:
+   - `SELECT FIELD('Bb', 'Aa', 'Bb', 'Cc', 'Dd', 'Ff');` $\rightarrow$ `2`
+- `FORMAT(X,D[,locale])` - formázott kiírás:
+   - `SELECT FORMAT(12332.1,4);` $\rightarrow$ `'12,332.1000'`
+   - `SELECT FORMAT(12332.2,0);` $\rightarrow$ `’12,332'`
+   - `SELECT FORMAT(12332.1,4);` $\rightarrow$ `'12,332.1000'`
+- `INSERT(str, pos, len, newstr)` - szöveggel tér vissza, melyik pozíciótól, milyen hosszan és mit szúrok be:
+   - `SELECT INSERT('Quadratic', 3, 4, 'What');` $\rightarrow$ `'QuWhattic'`
+- `SUBSTRING` vagy `SUBSTR()` - részString képzés:
+   - `SELECT SUBSTRING('Quadratically',5);` $\rightarrow$ `'ratically'`
+   - `SELECT SUBSTRING('foobarbar' FROM 4);` $\rightarrow$ `'barbar'`
+   - `SELECT SUBSTRING('Quadratically',5,6);` $\rightarrow$ `'ratica'`
+   - `SELECT SUBSTRING('Sakila', -3);` $\rightarrow$ `'ila'`
+- `LENGTH(str)` - szöveg hosszával tér vissza:
+   - `SELECT LENGTH('text');` $\rightarrow$ `4`
+- `LEFT(str,len)` - balról, adott hosszúságú stringgel tér vissza (párja: `RIGHT`):
+   - `SELECT LEFT('foobarbar', 5);` $\rightarrow$ `'fooba'`
+- `UPPER` vagy `UCASE()` - a kapott szöveget nagybetűssé alakítja:
+   - `SELECT UPPER('foobar');` $\rightarrow$ `'FOOBAR'`
+- `LOWER` vagy `LCASE()` - a kapott szöveget kisbetűssé alakítja:
+   - `SELECT LOWER('FOOBAR');` $\rightarrow$ `'foobar'`
+- `TRIM([{BOTH | LEADING | TRAILING} [remstr] FROM] str)` - a szöveg elejéről, végéről vagy mindkét helyről kiszedi a megadott karaktert (ha nem adunk meg, akkor a szóközöket szedi ki):
+   - `SELECT TRIM(' bar ');` $\rightarrow$ `'bar'`
+   - `SELECT TRIM(LEADING 'x' FROM 'xxxbarxxx');` $\rightarrow$ `'barxxx'`
+   - `SELECT TRIM(BOTH 'x' FROM 'xxxbarxxx');` $\rightarrow$ `'bar'`
+   - `SELECT TRIM(TRAILING 'xyz' FROM 'barxxyz');` $\rightarrow$ `'barx'`
+- `RTRIM(str)` és `LTRIM(str)` - jobbról vagy balról kiszedi a szóközöket:
+   - `SELECT RTRIM('barbar');` $\rightarrow$ `'barbar'`
+- `LOCATE(substr, str)`, `LOCATE(substr,str,pos)` vagy `POSITION(substr IN str)` - A szövegben keresi a szövegrész első előfordulását. A 3. paraméterrel megadhatjuk, honnan kezdje a keresést. Amennyiben nem találja 0-al tér vissza:
+   - `SELECT LOCATE('bar', 'foobarbar');` $\rightarrow$ `4`
+   - `SELECT LOCATE('xbar', 'foobar');` $\rightarrow$ `0`
+   - `SELECT LOCATE('bar', 'foobarbar', 5);` $\rightarrow$ `7`
+- `STRCMP(expr1, expr2)` - összehasonlít 2 szöveget
+   - `SELECT STRCMP('text', 'text2');` $\rightarrow$ `-1`
+   - `SELECT STRCMP('text2', 'text');` $\rightarrow$ `1`
+   - `SELECT STRCMP('text', 'text');` $\rightarrow$ `0`
+- `REVERSE(str)` - megfordítja a szöveget:
+   - `SELECT REVERSE('abc');` $\rightarrow$ `'cba'`
+- `REPLACE(str, from_str, to_str)` - az első paraméterben kapott szövegben minden előfordulását kicseréli a második paraméternek a harmadik paraméterre (szoveg, mit, mire):
+   - `SELECT REPLACE(’ecet', 'c', 's');` $\rightarrow$ `’eset’`
 
 ## Matematikai függvények
 
-- `ABS(X)`:
-   - a paraméter abszolút értékével tér vissza
-- `CEIL(X)` vagy `CEILING(x)`:
-   - kerekít a legközelebbi egészhez
-      - `SELECT CEIL(25.75);` $\rightarrow$ `26`
-- `FLOOR(X)`:
-   - lefelé kerekít:
-      - `SELECT FLOOR(25.75);` $\rightarrow$ `25`
-- `ROUND(X)`, `ROUND(X,D)`:
-   - valahány tizedesjegyre kerekít:
-      - `SELECT ROUND(135.375, 2);` $\rightarrow$ `135.38`
-- `TRUNCATE(X,D)`:
-   - levágja a végét:
-      - `SELECT TRUNCATE(1.999, 1);` $\rightarrow$ `1.9`
-      - `SELECT TRUNCATE(1.999,0);` $\rightarrow$ `1`
-- `PI()`:
-   - pi értékével tér vissza
-- `POW(X,Y)` vagy `POWER(X,Y)`:
-   - hatványozás
-- `SQRT(X)`:
-   - gyökvonás
-- `RAND([N])`:
-   - véletlen törtszámmal tér vissza 0 és 1.0 között (mindkettő benne a tartományban)
+- `ABS(X)` - a paraméter abszolút értékével tér vissza
+- `CEIL(X)` vagy `CEILING(x)` - kerekít a legközelebbi egészhez
+   - `SELECT CEIL(25.75);` $\rightarrow$ `26`
+- `FLOOR(X)` - lefelé kerekít:
+   - `SELECT FLOOR(25.75);` $\rightarrow$ `25`
+- `ROUND(X)`, `ROUND(X,D)` - valahány tizedesjegyre kerekít:
+   - `SELECT ROUND(135.375, 2);` $\rightarrow$ `135.38`
+- `TRUNCATE(X,D)` - levágja a végét:
+   - `SELECT TRUNCATE(1.999, 1);` $\rightarrow$ `1.9`
+   - `SELECT TRUNCATE(1.999,0);` $\rightarrow$ `1`
+- `PI()` - pi értékével tér vissza
+- `POW(X,Y)` vagy `POWER(X,Y)` - hatványozás
+- `SQRT(X)` - gyökvonás
+- `RAND([N])` - véletlen törtszámmal tér vissza 0 és 1.0 között (mindkettő benne a tartományban)
    - általános alak: `i <= R < j` $\rightarrow$ `FLOOR(i + RAND() * (j − i))`
-      - `SELECT FLOOR(7 + (RAND() * 5));` $\rightarrow$ `7` és `12` közötti véletlen szám (`12`-öt nem tartalmazza)
-      - `SELECT FLOOR(RAND()*(10-5+1)+5);` $\rightarrow$ `5` és `10` közötti véletlen szám (mindkettő benne) |
+   - `SELECT FLOOR(7 + (RAND() * 5));` $\rightarrow$ `7` és `12` közötti véletlen szám (`12`-öt nem tartalmazza)
+   - `SELECT FLOOR(RAND()*(10-5+1)+5);` $\rightarrow$ `5` és `10` közötti véletlen szám (mindkettő benne) |
 
 ## Idő és dátumkezelő függvények
 - `ADDDATE(expr, days)`, `ADDDATE(date, INTERVAL expr unit)` vagy `DATE_ADD()` - napok hozzáadása egy dátumhoz

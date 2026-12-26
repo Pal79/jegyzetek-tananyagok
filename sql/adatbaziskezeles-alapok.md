@@ -128,7 +128,7 @@ Egy R reláció harmadik normálformában van, ha második normálformájú és 
 $$
 \begin{array}{|l|l|}
 \hline
-Típus & Leírás \\
+\textbf{Típus} & \textbf{Leírás} \\
 \hline
 \textbf{CHAR(size)} & \text{Fix hosszúságú karakterlánc. 0-255 karaktert tartalmazhat. Minden karaktersorozatot a megadott hosszúságon tárol. Ha kevesebb karaktert írunk bele, akkor jobbról a megadott szélességhez szükséges számú szóközzel töltődik fel.Gyors keresést tesz lehetővé, de nem igazán helytakarékos.} \\
 \hline
@@ -159,7 +159,7 @@ $$
 $$
 \begin{array}{|l|l|}
 \hline
-Típus & Leírás \\
+\textbf{Típus} & \textbf{Leírás} \\
 \hline
 TINYINT(size) & "Egész típus. Értéktartomány: -128 tól 127-ig. Előjel nélkül (UNSIGNED): 0-tól 255-ig. " \\
 \hline

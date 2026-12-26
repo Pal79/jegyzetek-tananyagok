@@ -20,18 +20,22 @@
 
 - `CONCAT(str1, str2,...)`:
    - szövegek összefűzése
-      - `SELECT CONCAT('My', 'S', 'QL');` \to `'MySQL'`
-      - `SELECT CONCAT('My', NULL, 'QL');` \to `NULL`: amennyiben egyik `NULL` az egész `NULL`
+      - `SELECT CONCAT('My', 'S', 'QL');` $\rightarrow$ `'MySQL'`
+      - `SELECT CONCAT('My', NULL, 'QL');` $\rightarrow$ `NULL`: amennyiben egyik `NULL` az egész `NULL`
 - `CONCAT_WS(separator, str1, str2,...)`:
    - szöveg összefűzése határolóval:
-      - `SELECT CONCAT_WS(',','First name',NULL,'Last Name');` \to `'First name,Last Name'` \to üres stringeket nem hagy ki, csak `NULL` értékűeket
+      - `SELECT CONCAT_WS(',','First name',NULL,'Last Name');` $\rightarrow$ `'First name,Last Name'` $\rightarrow$ üres stringeket nem hagy ki, csak `NULL` értékűeket
 - `ELT(N,str1, str2, str3,...)`:
    - a string lista N-edik elemével tér vissza:
-      - `SELECT ELT(1, 'Aa', 'Bb', 'Cc', 'Dd');` \to `'Aa'`
+      - `SELECT ELT(1, 'Aa', 'Bb', 'Cc', 'Dd');` $\rightarrow$ `'Aa'`
 - `FIELD(str, str1, str2, str3,...)`:
    - megkeresi hányadik a listában:
-      - `SELECT FIELD('Bb', 'Aa', 'Bb', 'Cc', 'Dd', 'Ff');` \to `2`
-| FORMAT(X,D[,locale]) | formázott kiírás<br/>&nbsp;&nbsp;&nbsp;SELECT FORMAT(12332.1,4); -> '12,332.1000'<br/>&nbsp;&nbsp;&nbsp;SELECT FORMAT(12332.2,0); -> ’12,332'<br/>&nbsp;&nbsp;&nbsp;SELECT FORMAT(12332.1,4); -> '12,332.1000' |
+      - `SELECT FIELD('Bb', 'Aa', 'Bb', 'Cc', 'Dd', 'Ff');` $\rightarrow$ `2`
+- `FORMAT(X,D[,locale])`:
+   - formázott kiírás:
+      - `SELECT FORMAT(12332.1,4);` $\rightarrow$ `'12,332.1000'`
+      - `SELECT FORMAT(12332.2,0);` $\rightarrow$ `’12,332'`
+      - `SELECT FORMAT(12332.1,4);` $\rightarrow$ `'12,332.1000'`
 | INSERT(str, pos, len, newstr) | szöveggel tér vissza, melyik pozíciótól, milyen hosszan és mit szúrok be<br/>&nbsp;&nbsp;&nbsp;SELECT INSERT('Quadratic', 3, 4, 'What'); -> 'QuWhattic' |
 | SUBSTRING vagy SUBSTR() | részString képzés<br/>&nbsp;&nbsp;&nbsp;SELECT SUBSTRING('Quadratically',5);  'ratically'<br/>&nbsp;&nbsp;&nbsp;SELECT SUBSTRING('foobarbar' FROM 4);  'barbar'<br/>&nbsp;&nbsp;&nbsp;SELECT SUBSTRING('Quadratically',5,6);  'ratica'<br/>&nbsp;&nbsp;&nbsp;SELECT SUBSTRING('Sakila', -3);  'ila' |
 | LENGTH(str) | szöveg hosszával tér vissza<br/>&nbsp;&nbsp;&nbsp;SELECT LENGTH('text'); -> 4 |

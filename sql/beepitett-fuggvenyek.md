@@ -45,8 +45,12 @@
       - `SELECT SUBSTRING('foobarbar' FROM 4);` $\rightarrow$ `'barbar'`
       - `SELECT SUBSTRING('Quadratically',5,6);` $\rightarrow$ `'ratica'`
       - `SELECT SUBSTRING('Sakila', -3);` $\rightarrow$ `'ila'`
-| LENGTH(str) | szöveg hosszával tér vissza<br/>&nbsp;&nbsp;&nbsp;SELECT LENGTH('text'); -> 4 |
-| LEFT(str,len) | balról, adott hosszúságú stringgel tér vissza (párja RIGHT)<br/>&nbsp;&nbsp;&nbsp;SELECT LEFT('foobarbar', 5); -> 'fooba' |
+- `LENGTH(str)`:
+   - szöveg hosszával tér vissza:
+      - `SELECT LENGTH('text');` $\rightarrow$ `4`
+- `LEFT(str,len)`:
+   - balról, adott hosszúságú stringgel tér vissza (párja: `RIGHT`):
+      - `SELECT LEFT('foobarbar', 5);` $\rightarrow$ `'fooba'`
 | UPPER vagy UCASE() | a kapott szöveget nagybetűssé alakítja<br/>&nbsp;&nbsp;&nbsp;SELECT UPPER('foobar'); -> 'FOOBAR' |
 | LOWER vagy LCASE() | a kapott szöveget kisbetűssé alakítja<br/>&nbsp;&nbsp;&nbsp;SELECT LOWER('FOOBAR'); -> 'foobar' |
 | TRIM([{BOTH | LEADING | TRAILING} [remstr] FROM] str) -> a szöveg elejéről, végéről vagy mindkét helyről kiszedi a megadott karaktert (ha nem adunk meg, akkor a szóközöket szedi ki)<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(' bar '); -> 'bar'<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(LEADING 'x' FROM 'xxxbarxxx'); -> 'barxxx'<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(BOTH 'x' FROM 'xxxbarxxx'); -> 'bar'<br/>&nbsp;&nbsp;&nbsp;SELECT TRIM(TRAILING 'xyz' FROM 'barxxyz'); -> 'barx' |

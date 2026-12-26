@@ -130,9 +130,9 @@ $$
 \hline
 Típus & Leírás \\
 \hline
-CHAR(size) & Fix hosszúságú karakterlánc. 0-255 karaktert tartalmazhat. Minden karaktersorozatot a megadott hosszúságon tárol. Ha kevesebb karaktert írunk bele, akkor jobbról a megadott szélességhez szükséges számú szóközzel töltődik fel.Gyors keresést tesz lehetővé, de nem igazán helytakarékos. \\
+\textbf{CHAR(size)} & \text{Fix hosszúságú karakterlánc. 0-255 karaktert tartalmazhat. Minden karaktersorozatot a megadott hosszúságon tárol. Ha kevesebb karaktert írunk bele, akkor jobbról a megadott szélességhez szükséges számú szóközzel töltődik fel.Gyors keresést tesz lehetővé, de nem igazán helytakarékos.} \\
 \hline
-\textb{VARCHAR(size)} & Változó hosszúságú karakterlánc.0-255 karaktert tartalmazhat. Csak a maximális hosszt kell megadni. Ha a tárolt karakterlánc, akkor nem lesz kiegészítve, így kevesebb helyet foglal. Keresésnél viszont a változó hosszúság miatt idő és erőforrás- igényesebb mint a CHAR. \\
+\textbf{VARCHAR(size)} \text{& Változó hosszúságú karakterlánc.0-255 karaktert tartalmazhat. Csak a maximális hosszt kell megadni. Ha a tárolt karakterlánc, akkor nem lesz kiegészítve, így kevesebb helyet foglal. Keresésnél viszont a változó hosszúság miatt idő és erőforrás- igényesebb mint a CHAR.} \\
 \hline
 TINYTEXT & Max 255 karakter hosszúságú szöveg. \\
 \hline

@@ -135,18 +135,27 @@ $$
 
 Mivel a relációban azonos sorok nem fordulhatnak elő, a sorismétlés összetett kulcsot fog eredményezni. Látható, hogy a B_azon önmagában nem elég a rekordok azonosítására. Szükség van a Betegség, sőt a Gyógyszer mezőre is. A három érték együttesen már egyértelműen azonosítja a táblázat sorait. Feltételezzük, hogy egy beteg egy bizonyos betegséget csak egyszer kap meg, valamint egy időben csak egy betegséggel kezelik.
 
-| *B_azon* | B_név | B_cím | *Betegség* | Oszt_az | Oszt_név | Főorvos | *Gyógyszer* |
-| :----- | :---- | :---- | :------- | :------ | :------- | :------ | :-------- |
-| 444 | Kiss Cili | Ajka | sérv | 01 | sebészet | Dr. Doktor | Algopyrin |
-| 444 | Kiss Cili | Ajka | sérv | 01 | sebészet | Dr. Doktor | Semicillin |
-| 444 | Kiss Cili | Ajka | tyúkszem | 02 | szemészet | Dr. Joó | Semicillin |
-| 333 | Nagy Pál | Veszprém | tyúkszem | 02 | szemészet | Dr. Joó | Sumetrolim |
-| 333 | Nagy Pál | Veszprém | tyúkszem | 02 | szemészet | Dr. Joó | Demalgon |
+$$
+\begin{array}{|l|l|l|l|l|l|l|l|}
+\hline
+\textit{B_azon} & \text{B_név} & \text{B_cím} & \textit{Betegség} & \text{Oszt_az} & \text{Oszt_név} & \text{Főorvos} & \textit{Gyógyszer} \\
+\hline
+\text{444} & \text{Kiss Cili} & \text{Ajka} & \text{sérv} & \text{01} & \text{sebészet} & \text{Dr. Doktor} & \text{Algopyrin} \\
+\hline
+\text{444} & \text{Kiss Cili} & \text{Ajka} & \text{sérv} & \text{01} & \text{sebészet} & \text{Dr. Doktor} & \text{Semicillin} \\
+\hline
+\text{444} & \text{Kiss Cili} & \text{Ajka} & \text{tyúkszem} & \text{02} & \text{szemészet} & \text{Dr. Joó} & \text{Semicillin} \\
+\hline
+\text{333} & \text{Nagy Pál} & \text{Veszprém} & \text{tyúkszem} & \text{02} & \text{szemészet} & \text{Dr. Joó} & \text{Sumetrolim} \\
+\hline
+\text{333} & \text{Nagy Pál} & \text{Veszprém} & \text{tyúkszem} & \text{02} & \text{szemészet} & \text{Dr. Joó} & \text{Demalgon} \\
+\hline
+\end{array}
+$$
 
+Felületes szemlélődés után esetleg a B_azon és a Gyógyszer értékeket is alkalmasnak találnánk az azonosításra. A táblázat második és harmadik sorában azonban az elsődleges kulcs megegyezne (444, Semicillin), ami nem engedhető meg egy 1NF-ban lévő relációban. Ha a Betegséget komponensként bevonjuk a kulcsba, akkor az azonosítás már egyértelműnek látszik (ha az előfordulási adatok általánosíthatók).
 
-> Felületes szemlélődés után esetleg a B_azon és a Gyógyszer értékeket is alkalmasnak találnánk az azonosításra. A táblázat második és harmadik sorában azonban az elsődleges kulcs megegyezne (444, Semicillin), ami nem engedhető meg egy 1NF-ban lévő relációban. Ha a Betegséget komponensként bevonjuk a kulcsba, akkor az azonosítás már egyértelműnek látszik (ha az előfordulási adatok általánosíthatók).
-
-> Ez a táblázat már első normál formában (1NF) van, mert:
+Ez a táblázat már első normál formában (1NF) van, mert:
 - minden sora különböző
 - az oszlopok száma és sorrendje minden sorban azonos
 - minden oszlop csak egy attribútum értéket vesz fel
@@ -348,16 +357,6 @@ adatot tartalmazott, míg itt a 2NF három relációja összesen 29 adatot tarta
 3. Egy vállalat dolgozóit különféle tanfolyamokra küldi. Egy nyilvántartó rendszer segítségével követhető nyomon, hogy ki milyen tanfolyamot, milyen eredménnyel végzett el. A tárolási igények: az alkalmazottak igazolványszáma, neve, születési dátuma, lakcíme, a tanfolyam kódja, neve, összóraszáma, a vizsga típusa (szóbeli, írásbeli) és a vizsga eredménye. Egy ember több tanfolyamon is részt vehet, egy tanfolyamra pedig több ember is beiratkozhat.
 
 4. Egy vállalat szolgálati autóit szeretné nyilvántartani. Tárolni kell az autók rendszámát, motor- és alvázszámát, típusát, gyártási évét, fajtakódját, fajtáját (teher, személy, pótkocsi, ...), a fajta maximális össztömegét, a járművet használó dolgozó igazolványszámát, nevét, címét és telefonszámát. Egy ember több autót is használhat, de egy autónak csak egy gazdája van. Az adatbázisban minden dolgozót tárolunk függetlenül attól, hogy van e szolgálati autója vagy sem.
-
-</details>
-
----
-
-- [SQL Menü](../sql.md)
-- [Főoldal](../../README.md)
-
----
-
 
 ---
 

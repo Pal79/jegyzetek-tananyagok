@@ -50,6 +50,7 @@ echo 'Szia, $nev!' # Kimenet: Szia, $nev!
 
 ## Változó értékének elérése
 - Egy változó értékének eléréséhez (hivatkozásához) a neve elé egy `$` jelet kell tenni.
+
 ```Bash
 #!/bin/bash
 
@@ -71,6 +72,7 @@ echo $koszonto_uzenet
 mai_datum=$(date +%Y-%m-%d) # A `date` parancs kimenetét mentjük el.
 echo "A mai dátum: $mai_datum"
 ```
+
 - `$(parancs)` vagy `'parancs'` (Parancshelyettesítés): Ez egy nagyon hasznos technika, amivel egy parancs kimenetét (standard outputját) mentheted el egy változóba. A modernebb `$(parancs)` forma az ajánlott, mert jobban olvasható és beágyazható. Például:
 ```Bash
 JELENLEGI_KONYVTAR=$(pwd)

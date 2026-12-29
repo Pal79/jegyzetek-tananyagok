@@ -49,28 +49,43 @@ $$
 
 - Minden sorhoz egy egyedi kulcs tartozik, amitől az összes többi attribútum funkcionálisan függ (nincs két egyforma sor). Egy ellenpélda:
 
-| Név | Város | Foglalkozás |
-| :-- | :---- | :---------- |
-| Arany I. | Veszprém | nyelvtanár |
-| Arany I. | Veszprém | nyelvtanár |
-| Hálós T. | Veszprém | kémikus |
-
+$$
+\begin{array}{|l|l|l|}
+\hline
+\text{Név} & \text{Város} & \text{Foglalkozás} \\
+\hline
+\text{Arany I.} & \text{Veszprém} & \text{nyelvtanár} \\
+\hline
+\text{Arany I.} & \text{Veszprém} & \text{nyelvtanár} \\
+\hline
+\text{Hálós T.} & \text{Veszprém} & \text{kémikus} \\
+\hline
+\end{array}
+$$
 
 Személyi számmal (kulcs) kiegészítve, a kritérium teljesül:
-| **Személyiszám** | Név | Város | Foglalkozás |
-| :----------- | :-- | :---- | :---------- |
-| 17504084569 | Arany I. | Veszprém | nyelvtanár |
-| 28111234567 | Arany I. | Veszprém | nyelvtanár |
-| 27710241273 | Hálós T. | Veszprém | kémikus |
+$$
+\begin{array}{|l|l|l|l|}
+\hline
+\textbf{Személyiszám} & \text{Név} & \text{Város} & \text{Foglalkozás} \\
+\hline
+\text{17504084569} & \text{Arany I.} & \text{Veszprém} & \text{nyelvtanár} \\
+\hline
+\text{28111234567} & \text{Arany I.} & \text{Veszprém} & \text{nyelvtanár} \\
+\hline
+\text{27710241273} & \text{Hálós T.} & \text{Veszprém} & \text{kémikus} \\
+\hline
+\end{array}
+$$
 
 
-> Ha egy táblázat megfelel a felsorolt feltételeknek, akkor már relációnak nevezhető, éspedig olyan relációnak, amelyik legalább első normál formában (1NF) van. Minden relációs adatbázis-kezelő rendszer előírja az 1NF kritériumot. A normalizálás első lépése (ha erre szükség van) 1NF táblázat(ok) létrehozása. Ezt követi a 2NF, majd a 3NF elérése. Esetleg szükség lehet negyedik normál formára (4NF) is.
+Ha egy táblázat megfelel a felsorolt feltételeknek, akkor már relációnak nevezhető, éspedig olyan relációnak, amelyik legalább első normál formában (1NF) van. Minden relációs adatbázis-kezelő rendszer előírja az 1NF kritériumot. A normalizálás első lépése (ha erre szükség van) 1NF táblázat(ok) létrehozása. Ezt követi a 2NF, majd a 3NF elérése. Esetleg szükség lehet negyedik normál formára (4NF) is.
 
-> A könnyebb érthetőség kedvéért egy példa segítségével nézzük végig a normalizálás folyamatát!
+A könnyebb érthetőség kedvéért egy példa segítségével nézzük végig a normalizálás folyamatát!
 
-> Egy kórházban a betegeknek kartonjuk van. Ezen a kartonon szerepel a nevük, címük, más személyi adataik, továbbá betegségeik. A betegségükből következik hogy melyik osztályon fekszenek, valamint az, hogy milyen gyógyszereket kapnak. Képzeljük el, hogy ezek a kartonok mind a kórház adminisztrációs irodájában vannak. Tegyük fel, hogy valakinek kimutatást kell készítenie arról, hogy egy bizonyos gyógyszert hány beteg szed. Az illetőnek az összes kartont végig kell lapoznia, a rengeteg adatból ki kell keresnie a gyógyszerek nevét. Ki kell választania a kartonok közül azoknak a kartonjait, akik az adott gyógyszert szedik. Akár több napot is el lehetne ezzel a munkával tölteni. De az sem lenne kisebb munka, ha főorvos váltás miatt az adott osztályon fekvő betegek kartonját kellene egyenként kijavítani. Az „elrettentő” példákat még hosszan lehetne sorolni, de nem ez a célunk. Én azt szeretném bemutatni, hogy a normalizáció eredményeként kapott relációs modell segítségével ez mennyivel egyszerűbb feladat lesz.
+Egy kórházban a betegeknek kartonjuk van. Ezen a kartonon szerepel a nevük, címük, más személyi adataik, továbbá betegségeik. A betegségükből következik hogy melyik osztályon fekszenek, valamint az, hogy milyen gyógyszereket kapnak. Képzeljük el, hogy ezek a kartonok mind a kórház adminisztrációs irodájában vannak. Tegyük fel, hogy valakinek kimutatást kell készítenie arról, hogy egy bizonyos gyógyszert hány beteg szed. Az illetőnek az összes kartont végig kell lapoznia, a rengeteg adatból ki kell keresnie a gyógyszerek nevét. Ki kell választania a kartonok közül azoknak a kartonjait, akik az adott gyógyszert szedik. Akár több napot is el lehetne ezzel a munkával tölteni. De az sem lenne kisebb munka, ha főorvos váltás miatt az adott osztályon fekvő betegek kartonját kellene egyenként kijavítani. Az „elrettentő” példákat még hosszan lehetne sorolni, de nem ez a célunk. Én azt szeretném bemutatni, hogy a normalizáció eredményeként kapott relációs modell segítségével ez mennyivel egyszerűbb feladat lesz.
 
-> Tegyük fel, hogy a kartonon a következő adatok szerepelnek a betegekről:
+Tegyük fel, hogy a kartonon a következő adatok szerepelnek a betegekről:
 - Beteg azonosító (B_azon)
 - Beteg neve (B_név)
 - Beteg címe (B_cím)
@@ -80,7 +95,7 @@ Személyi számmal (kulcs) kiegészítve, a kritérium teljesül:
 - Főorvos
 - Gyógyszer
 
-> Képzeljünk el néhány rekord előfordulást, ami segít az elsődleges kulcs kiválasztásában is (célszerű elképzelésünket táblázatba is foglalni, nehogy elkerülje figyelmünket valami lényeges összefüggés):
+Képzeljünk el néhány rekord előfordulást, ami segít az elsődleges kulcs kiválasztásában is (célszerű elképzelésünket táblázatba is foglalni, nehogy elkerülje figyelmünket valami lényeges összefüggés):
 
 | B_azon | B_név | B_cím | Betegség | Oszt_az | Oszt_név | Főorvos | Gyógyszer |
 | :----- | :---- | :---- | :------- | :------ | :------- | :------ | :-------- |

@@ -31,7 +31,7 @@
 - [Hibakezelés és Robusztus Szkriptek Írása](./intermediate/hibakezeles_es_robusztus_szkriptek_irasa.md)
 
 ## haladó (Advanced)
-- [Reguláris Kifejezések (Regex) a Bashben](./advanced/regularis_kifejezesek_(regex)_a_bashben.md)
+- [Reguláris Kifejezések (Regex) a Bashben](./advanced/regularis_kifejezesek_regex_a_bashben.md)
 - [Szkriptek Futtatása a Háttérben (`&`)](./intermediate/szkriptek_futtatasa_a_hatterben.md)
 - [Gyakori Buktatók és Hogyan Kerüld El Őket](./intermediate/gyakori_buktatok_es_hogyan_keruld_el_oket.md)
 

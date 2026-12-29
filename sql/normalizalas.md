@@ -174,11 +174,17 @@ A leírt összefüggéseket rajzzal is ábrázolhatjuk:
 A rajz alapján a józan ész azt diktálja, hogy három táblázatra célszerű bontani 1NF táblázatunkat.
 
 ### Beteg
-
-| B_azon | B_név | B_cím |
-| :----- | :---- | :---- |
-| 444 | Kiss Cili | Ajka |
-| 333 | Nagy Pál | Veszprém |
+$$
+\begin{array}{|l|l|l|}
+\hline
+\text{B_azon} & \text{B_név} & \text{B_cím} \\
+\hline
+\text{444} & \text{Kiss Cili} & \text{Ajka} \\
+\hline
+\text{333} & \text{Nagy Pál} & \text{Veszprém} \\
+\hline
+\end{array}
+$$
 
 
 ### Ki_Mire_Mit_Szed

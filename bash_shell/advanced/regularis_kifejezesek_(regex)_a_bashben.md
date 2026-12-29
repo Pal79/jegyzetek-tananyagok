@@ -63,10 +63,12 @@ Keres egy mintát fájlokban vagy a standard bemeneten, és kiírja az illeszked
 grep "alma" gyumolcsok.txt # Keresi az "alma" szót a gyumolcsok.txt-ben
 ```
 1. ```-E``` (Extended Regular Expressions - ERE): Engedélyezi a modernebb regex szintaxist, pl. +, ?, |, (). Ezt érdemes használni!
-```Bash
+
+```bash
 grep -E "alma|körte" gyumolcsok.txt # Keresi az "alma" VAGY "körte" szót
 grep -E "^[0-9]{3}$" telefonszamok.txt # 3 jegyű számok sor elején és végén
 ```
+
 - ```{n}```: pontosan n alkalommal. {n,}: legalább n alkalommal. {n,m}: n és m között.
 - ```-i```: Kis- és nagybetű figyelmen kívül hagyása.
 - ```-v```: Azok a sorok, amelyek NEM illeszkednek a mintára.
@@ -75,7 +77,8 @@ grep -E "^[0-9]{3}$" telefonszamok.txt # 3 jegyű számok sor elején és végé
 - ```-o```: Csak az illeszkedő részt írja ki, minden találatot külön sorba.
 
 Példa grep-pel:
-```Bash
+
+```bash
 echo "apple" > fruits.txt
 echo "banana" >> fruits.txt
 echo "Pineapple" >> fruits.txt
@@ -97,11 +100,13 @@ Szöveg átalakítására és szűrésére szolgál. Gyakran használják szöve
     - ```g```: globális (globally) - az összes előfordulást helyettesíti a sorban. Ha elhagyod, csak az elsőt.
 
 Példa sed-del:
-```Bash
+
+```bash
 echo "Hello World, hello Bash!" | sed 's/hello/HI/g' # HI World, HI Bash!
 echo "The quick brown fox." | sed 's/fox/cat/' # The quick brown cat. (csak az elsőt cseréli)
 echo "file_01.txt" | sed -E 's/([0-9]+)/NUM_\1/' # file_NUM_01.txt (a zárójelek tartalmára \1-gyel lehet hivatkozni)
 ```
+
 - \1, \2 stb.: Hivatkozás a () csoportok tartalmára.
 
 3. ```awk``` (Pattern Scanning and Processing Language)
@@ -111,7 +116,8 @@ Egy erőteljes szövegfeldolgozó nyelv, ami mintákra illeszt sorokat, majd azo
     - { akció }: A végrehajtandó parancsok.
 
 Példa awk-val:
-```Bash
+
+```bash
 echo "Nev: Bela, Kor: 30, Varos: Budapest" | awk -F', ' '{print $1}' # Nev: Bela
 # -F', ' : a mezőelválasztó itt vessző és szóköz
 # $1, $2, ...: az egyes oszlopok
@@ -119,7 +125,8 @@ echo "Nev: Bela, Kor: 30, Varos: Budapest" | awk -F', ' '{print $1}' # Nev: Bela
 
 ## Regex használata a [[ ... =~ ... ]] Bash operátorral
 A bash saját, beépített =~ operátorával is tudsz reguláris kifejezéseket használni a feltételekben. Ez akkor jó, ha egy stringet szeretnél ellenőrizni, és nem kell egy egész sort szűrni, mint a grep esetén.
-```Bash
+
+```bash
 #!/bin/bash
 
 # Ellenőrizzük, hogy egy string tartalmaz-e számot
@@ -146,6 +153,7 @@ else
     echo "'$EMAIL' nem tűnik érvényes email címnek."
 fi
 ```
+
 Fontos: A jobb oldalon lévő regex-et nem szabad idézőjelek közé tenni, ha azt akarod, hogy regexként értelmezze a bash. Ha idézőjelbe teszed, literális stringként kezeli.
 
 ## Gyakorlati Feladatok

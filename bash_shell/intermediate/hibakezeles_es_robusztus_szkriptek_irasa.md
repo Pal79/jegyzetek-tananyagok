@@ -26,7 +26,8 @@ A shell szkriptek néha trükkösek lehetnek, mert alapértelmezés szerint nem 
 - Ezt a $? speciális változóval érheted el. Ezt felhasználva tudsz if feltételeket írni a parancsok sikerességének ellenőrzésére.
 
 Példa:
-```Bash
+
+```bash
 #!/bin/bash
 
 # Próbáljuk meg lemásolni egy nem létező fájlt
@@ -46,14 +47,17 @@ exit 0 # Kilépés sikerrel
 ## set -e (Exit on Error)
 
 - Ez a leggyakoribb és talán a legfontosabb módja a hibakezelésnek egy bash szkriptben. A szkript elejére írva:
-```Bash
+
+```bash
 set -e
 ```
+
 - Ez azt jelenti: "Ha bármelyik parancs hibával tér vissza (nem nulla kilépési státusszal), azonnal állítsa le a szkriptet."
 - Ez drámaian növeli a szkriptek robusztusságát, mert megakadályozza, hogy hibás állapotban tovább fusson a kód, potenciálisan nagyobb problémákat okozva.
 
 Példa set -e-vel:
-```Bash
+
+```bash
 #!/bin/bash
 set -e # Ha valami elromlik, azonnal állj le!
 
@@ -68,17 +72,21 @@ echo "Ez a sor soha nem fog megjelenni, ha a cp hibázott."
 rmdir ideiglenes_konyvtar # Ez sem fog lefutni, ha a cp hibázott
 echo "Szkript befejezve."
 ```
+
 - Futtasd le ezt a szkriptet, és látni fogod, hogy a cp hibája után azonnal leáll, és a későbbi echo vagy rmdir parancsok már nem futnak le.
 
 ## set -u (Treat Unset Variables as Error)
-```Bash
+
+```bash
 set -u
 ```
+
 - Ez a beállítás azt mondja a shellnek: "Ha egy nem definiált változót próbálsz használni, az hibának számít, és állítsd le a szkriptet."
 - Ez segít elkapni a gépelési hibákat vagy a logikai hibákat, ahol egy változó értéke nem került beállításra.
 
 Példa set -u-val:
-```Bash
+
+```bash
 #!/bin/bash
 set -u # Hibát jelez, ha nem definiált változót használsz
 
@@ -87,16 +95,20 @@ echo "Hello, $nev"
 
 # echo "Hello, $ismeretlen_valtozo" # Ez hibát fog dobni, mert a változó nincs definiálva!
 ```
+
 Próbáld ki ezt a szkriptet set -u nélkül és azzal. Látni fogod a különbséget.
 
 ## set -x (Debug Mode)
-```Bash
+
+```bash
 set -x
 ```
+
 - Ez a beállítás nem hibakezelésre, hanem hibakeresésre (debugging) szolgál. Amikor bekapcsolod, a shell minden egyes parancsot kiír a standard hiba kimenetre, mielőtt végrehajtaná azt. Ez rendkívül hasznos, ha meg akarod érteni, pontosan mi történik a szkriptben, vagy hol tér el a várt viselkedéstől.
 
 Példa set -x-el:
-```Bash
+
+```bash
 #!/bin/bash
 set -x # Minden parancsot kiír, mielőtt végrehajtaná
 
@@ -112,10 +124,12 @@ fi
 
 echo "Szkript vége."
 ```
+
 - Futtasd ezt a szkriptet, és figyeld meg a kimenetet. Látni fogod, hogy minden egyes parancsot megismétel a shell a + jellel.
 
 - Tipp: Ezeket a set opciókat gyakran együtt használják a robusztus szkriptek elején:
-```Bash
+
+```bash
 #!/bin/bash
 set -euo pipefail # A "pipefail" opciót lásd lentebb
 
@@ -125,14 +139,17 @@ set -euo pipefail # A "pipefail" opciót lásd lentebb
 
 ## Hibakeresés a Szkript Futtatásakor (bash -x)
 - A set -x parancs bekapcsolása helyett futtathatod a szkriptet is debug módban közvetlenül a bash paranccsal:
-```Bash
+
+```bash
 bash -x my_script.sh
 ```
+
 - Ez a megközelítés gyakran jobb, mert nem kell módosítanod magát a szkriptet.
 
 ## Hibakezelés trap paranccsal (Haladóbb)
 - A trap parancs lehetővé teszi, hogy a szkript reagáljon bizonyos eseményekre, például megszakításra (Ctrl+C) vagy a szkript befejezésére. Ez különösen hasznos tisztítási feladatokhoz (cleanup), pl. ideiglenes fájlok törléséhez.
-```Bash
+
+```bash
 #!/bin/bash
 
 # Függvény, ami lefut, ha a szkript kilép
@@ -160,7 +177,8 @@ echo "Munka befejezve."
 
 ## set -o pipefail
 - Ez az opció megakadályozza, hogy a pipe-ok (|) lánca akkor is sikeresnek tűnjön, ha valamelyik közbülső parancs hibával tért vissza. Normális esetben, ha parancs1 | parancs2 van, és a parancs1 hibázik, de a parancs2 sikeresen lefut, a pipe kilépési státusza 0 (sikeres) lesz. A set -o pipefail esetén a pipe kilépési státusza az első hibázó parancs kilépési státusza lesz.
-```Bash
+
+```bash
 #!/bin/bash
 set -euo pipefail # Mindig használjuk együtt!
 

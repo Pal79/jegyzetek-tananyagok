@@ -176,7 +176,7 @@ echo "Munka befejezve."
 ```
 
 ## set -o pipefail
-- Ez az opció megakadályozza, hogy a pipe-ok (|) lánca akkor is sikeresnek tűnjön, ha valamelyik közbülső parancs hibával tért vissza. Normális esetben, ha parancs1 | parancs2 van, és a parancs1 hibázik, de a parancs2 sikeresen lefut, a pipe kilépési státusza 0 (sikeres) lesz. A set -o pipefail esetén a pipe kilépési státusza az első hibázó parancs kilépési státusza lesz.
+- Ez az opció megakadályozza, hogy a pipe-ok (`|`) lánca akkor is sikeresnek tűnjön, ha valamelyik közbülső parancs hibával tért vissza. Normális esetben, ha parancs1 `|` parancs2 van, és a parancs1 hibázik, de a parancs2 sikeresen lefut, a pipe kilépési státusza 0 (sikeres) lesz. A `set -o` pipefail esetén a pipe kilépési státusza az első hibázó parancs kilépési státusza lesz.
 
 ```bash
 #!/bin/bash

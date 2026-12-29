@@ -102,11 +102,11 @@ $$
 \hline
 \text{B_azon} & \text{B_név} & \text{B_cím} & \text{Betegség} & \text{Oszt_az} & \text{Oszt_név} & \text{Főorvos} & \text{Gyógyszer} \\
 \hline
-\text{444 & \text{Kiss Cili} & \text{Ajka} & \text{sérv} & \text{01} & \text{sebészet} & \text{Dr.Doktor} & \text{Algopyrin<br/>Semicillin} \\
+\text{444 & \text{Kiss Cili} & \text{Ajka} & \text{sérv} & \text{01} & \text{sebészet} & \text{Dr.Doktor} & \text{Algopyrin, Semicillin} \\
 \hline
 \text{444} & \text{Kiss Cili} & \text{Ajka} & \text{tyúkszem} & \text{02} & \text{szemészet} & \text{Dr.Joó} & \text{Semicillin} \\
 \hline
-\text{333} & \text{Nagy Pál} & \text{Veszprém} & \text{tyúkszem} & \text{02} & \text{szemészet} & \text{Dr.Joó} & \text{Sumetrolim<br/>Demalgon} \\
+\text{333} & \text{Nagy Pál} & \text{Veszprém} & \text{tyúkszem} & \text{02} & \text{szemészet} & \text{Dr.Joó} & \text{Sumetrolim, Demalgon} \\
 \hline
 \end{array}
 $$

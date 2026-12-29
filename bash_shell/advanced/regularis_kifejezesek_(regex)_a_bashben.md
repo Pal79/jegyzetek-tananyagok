@@ -27,7 +27,7 @@ Nézzük meg a leggyakoribb regex elemeket.
 ### Metakarakterek (Speciális Karakterek):
 Ezeknek különleges jelentésük van.
 $$
-\begin{array}{|l|l|l|}
+\begin{array}{|l|l|l|l|}
 \hline
 \textbf{Jelölés} & \textbf{Megnevezés} & \textbf{Leírás} & \textbf{Példa} \\
 \hline

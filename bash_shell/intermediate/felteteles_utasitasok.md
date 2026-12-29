@@ -17,7 +17,8 @@
 # Feltételes utasítások: az `if`
 - Az `if` utasítás a programozásban azt jelenti: "Ha ez a feltétel igaz, akkor tedd ezt; különben (esetleg) tedd azt."
 - A bashben az `if` szintaxisa a következő:
-```Bash
+
+```bash
 if [ feltétel ]; then
     # Parancsok, amik akkor futnak le, ha a feltétel IGAZ
 fi
@@ -28,44 +29,55 @@ fi
 ## Feltételek írása (`[]` és `[[]]`)
 - A feltételeket általában a `[` és `]` (vagy `[[` és `]]`) zárójelek közé tesszük. Fontos, hogy szóközök legyenek a zárójelek és a feltétel között!
 - `[ és ] (teszt parancs)`: Ez egy hagyományos parancs a bashben.
-```Bash
+
+```bash
 if [ "$nev" = "Béla" ]; then
     echo "Szia, Béla!"
 fi
 ```
+
 - `[[ és ]] (kiterjesztett teszt)`: Ez egy bash specifikus kiterjesztés, és általában ez az ajánlott forma, mert rugalmasabb és biztonságosabb a stringek és minták kezelésében.
- ```Bash
+
+ ```bash
 if [[ "$nev" == "Béla" ]]; then # A '==' itt preferált, de az '=' is működik
 echo "Szia, Béla!"
 fi
 ```
+
 - Ezen a szinten mindkettővel találkozni fogsz, de próbáljuk meg a `[[ ... ]]` formát használni, ahol lehet.
 
 ## Gyakori feltétel operátorok
 ### String összehasonlítás
 - `=` vagy `==`: Egyenlő
-```Bash
+
+```bash
 nev="Péter"
 if [[ "$nev" == "Péter" ]]; then
     echo "A név Péter."
 fi
 ```
+
 - `!=`: Nem egyenlő
-```Bash
+
+```bash
 szin="piros"
 if [[ "$szin" != "kék" ]]; then
     echo "A szín nem kék."
 fi
 ```
+
 - `-z` string: Igaz, ha a string üres (`zero length`).
-```Bash
+
+```bash
 valtozo=""
 if [[ -z "$valtozo" ]]; then
     echo "A változó üres."
 fi
 ```
+
 - `-n` string: Igaz, ha a string nem üres (`non-zero length`).
-```Bash
+
+```bash
 valtozo="valami"
 if [[ -n "$valtozo" ]]; then
     echo "A változó nem üres."
@@ -75,12 +87,14 @@ fi
 ### Számszerű összehasonlítás (integer comparison)
 Számok összehasonlításakor nem az `=`, `!=` jeleket használjuk, hanem speciális operátorokat!
 - `-eq`: Egyenlő (`equal`)
-```Bash
+
+```bash
 szam=10
 if [[ "$szam" -eq 10 ]]; then
     echo "A szám 10."
 fi
 ```
+
 - `-ne`: Nem egyenlő (`not equal`)
 - `-gt`: Nagyobb, mint (`greater than`)
 - `-ge`: Nagyobb vagy egyenlő, mint (`greater than or equal`)
@@ -88,7 +102,8 @@ fi
 - `-le`: Kisebb vagy egyenlő, mint (`less than or equal`)
 
 - Példa:
-```Bash
+
+```bash
 #!/bin/bash
 
 # Parancssori argumentumként kapott szám
@@ -107,6 +122,7 @@ else
     echo "$szam nulla."
 fi
 ```
+
 - Futtatás: `./szam_ellenorzo.sh 5`, `./szam_ellenorzo.sh -3`, `./szam_ellenorzo.sh 0`
 
 ### Fájl és könyvtár feltételek
@@ -119,7 +135,8 @@ Nagyon gyakran használjuk ezeket a szkriptekben:
 - `-x` fájl: Igaz, ha a fájl végrehajtható.
 
 - Példa:
-```Bash
+
+```bash
 #!/bin/bash
 
 FAJLNEV="teszt_fajl.txt"
@@ -140,7 +157,8 @@ fi
 
 ### `if-else` és `elif`
 - `if-else`: Ha van egy alternatív cselekvés, amit akkor kell végrehajtani, ha a feltétel hamis.
-```Bash
+
+```bash
 if [ feltétel ]; then
     # Ha igaz
 else
@@ -149,7 +167,8 @@ fi
 ```
 
 ### `elif` (`else if`): Ha több feltételt is ellenőrizni szeretnél egymás után. A `shell` az első igaz feltétel blokkját hajtja végre, majd kilép az `if` struktúrából.
-```Bash
+
+```bash
 if [ feltétel1 ]; then
     # Ha az 1. igaz
 elif [ feltétel2 ]; then
@@ -164,19 +183,24 @@ fi
 ## Logikai Operátorok
 Több feltételt is összevonhatsz logikai operátorokkal.
 - `&&` (AND): Igaz, ha mindkét feltétel igaz.
-```Bash
+
+```bash
 if [[ -f "config.txt" && -r "config.txt" ]]; then
     echo "A config.txt fájl létezik és olvasható."
 fi
 ```
+
 - `||` (OR): Igaz, ha legalább az egyik feltétel igaz.
-```Bash
+
+```bash
 if [[ "$nap" == "szombat" || "$nap" == "vasarnap" ]]; then
     echo "Hétvége van!"
 fi
 ```
+
 - `!` (NOT): Negálja a feltételt (igazból hamisat, hamisból igazat csinál).
-```Bash
+
+```bash
 if [[ ! -d "backup" ]]; then
     echo "A backup könyvtár nem létezik, létrehozom..."
     mkdir backup

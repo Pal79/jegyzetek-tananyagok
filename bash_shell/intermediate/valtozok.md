@@ -66,7 +66,7 @@ echo "A lakhelyem: $varos"
 
 # Stringek összefűzése változókkal
 koszonto_uzenet="Szia, $nev! Üdvözöllek $varos városában."
-echo $koszonto_uzenet
+echo "$koszonto_uzenet"
 
 # A mai dátum változóba mentése
 mai_datum=$(date +%Y-%m-%d) # A `date` parancs kimenetét mentjük el.

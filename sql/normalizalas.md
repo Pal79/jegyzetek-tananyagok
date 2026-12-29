@@ -97,25 +97,43 @@ Tegyük fel, hogy a kartonon a következő adatok szerepelnek a betegekről:
 
 Képzeljünk el néhány rekord előfordulást, ami segít az elsődleges kulcs kiválasztásában is (célszerű elképzelésünket táblázatba is foglalni, nehogy elkerülje figyelmünket valami lényeges összefüggés):
 
-| B_azon | B_név | B_cím | Betegség | Oszt_az | Oszt_név | Főorvos | Gyógyszer |
-| :----- | :---- | :---- | :------- | :------ | :------- | :------ | :-------- |
-| 444 | Kiss Cili | Ajka | sérv | 01 | sebészet | Dr.Doktor | Algopyrin<br/>Semicillin |
-| 444 | Kiss Cili | Ajka | tyúkszem | 02 | szemészet | Dr.Joó | Semicillin |
-| 333 | Nagy Pál | Veszprém | tyúkszem | 02 | szemészet | Dr.Joó | Sumetrolim<br/>Demalgon |
+$$
+\begin{array}{|l|l|l|l|l|l|l|l|}
+\hline
+\text{B_azon} & \text{B_név} & \text{B_cím} & \text{Betegség} & \text{Oszt_az} & \text{Oszt_név} & \text{Főorvos} & \text{Gyógyszer} \\
+\hline
+\text{444 & \text{Kiss Cili} & \text{Ajka} & \text{sérv} & \text{01} & \text{sebészet} & \text{Dr.Doktor} & \text{Algopyrin<br/>Semicillin} \\
+\hline
+\text{444} & \text{Kiss Cili} & \text{Ajka} & \text{tyúkszem} & \text{02} & \text{szemészet} & \text{Dr.Joó} & \text{Semicillin} \\
+\hline
+\text{333} & \text{Nagy Pál} & \text{Veszprém} & \text{tyúkszem} & \text{02} & \text{szemészet} & \text{Dr.Joó} & \text{Sumetrolim<br/>Demalgon} \\
+\hline
+\end{array}
+$$
 
 
-> Ezzel a táblázattal még nem könnyítettünk sokat a munkánkon, mert az ismétlődések (tárolási redundancia) és az ebből származó anomáliák miatt nehéz karbantartani. Ráadásul első normál formában (1NF) sincs, hiszen vannak benne többértékű mezők (Betegség és Gyógyszer), amit a relációs modell nem visel el. Továbbá hiányzik még az elsődleges kulcs is! A normalizálás első lépése az 1NF kialakítása. Mindenekelőtt a többértékű mezőket kell megszüntetni. A sorok ismételt leírásával elérhetjük ezt a célt.
+Ezzel a táblázattal még nem könnyítettünk sokat a munkánkon, mert az ismétlődések (tárolási redundancia) és az ebből származó anomáliák miatt nehéz karbantartani. Ráadásul első normál formában (1NF) sincs, hiszen vannak benne többértékű mezők (Betegség és Gyógyszer), amit a relációs modell nem visel el. Továbbá hiányzik még az elsődleges kulcs is! A normalizálás első lépése az 1NF kialakítása. Mindenekelőtt a többértékű mezőket kell megszüntetni. A sorok ismételt leírásával elérhetjük ezt a célt.
 
-| B_azon | B_név | B_cím | Betegség | Oszt_az | Oszt_név | Főorvos | Gyógyszer |
-| :----- | :---- | :---- | :------- | :------ | :------- | :------ | :-------- |
-| 444 | Kiss Cili | Ajka | sérv | 01 | sebészet | Dr. Doktor | Algopyrin |
-| 444 | Kiss Cili | Ajka | sérv | 01 | sebészet | Dr. Doktor | Semicillin |
-| 444 | Kiss Cili | Ajka | tyúkszem | 02 | szemészet | Dr. Joó | Semicillin |
-| 333 | Nagy Pál | Veszprém | tyúkszem | 02 | szemészet | Dr. Joó | Sumetrolim |
-| 333 | Nagy Pál | Veszprém | tyúkszem | 02 | szemészet | Dr. Joó | Demalgon |
+$$
+\begin{array}{|l|l|l|l|l|l|l|l|}
+\hline
+\text{B_azon} & \text{B_név} & \text{B_cím} & \text{Betegség} & \text{Oszt_az} & \text{Oszt_név} & \text{Főorvos} & \text{Gyógyszer} \\
+\hline
+\text{444} & \text{Kiss Cili} & \text{Ajka} & \text{sérv} & \text{01} & \text{sebészet} & \text{Dr. Doktor} & \text{Algopyrin} \\
+\hline
+\text{444} & \text{Kiss Cili} & \text{Ajka} & \text{sérv} & \text{01} & \text{sebészet} & \text{Dr. Doktor} & \text{Semicillin} \\
+\hline
+\text{444} & \text{Kiss Cili} & \text{Ajka} & \text{tyúkszem} & \text{02} & \text{szemészet} & \text{Dr. Joó} & \text{Semicillin} \\
+\hline
+\text{333} & \text{Nagy Pál} & \text{Veszprém} & \text{tyúkszem} & \text{02} & \text{szemészet} & \text{Dr. Joó} & \text{Sumetrolim} \\
+\hline
+\text{333} & \text{Nagy Pál} & \text{Veszprém} & \text{tyúkszem} & \text{02} & \text{szemészet} & \text{Dr. Joó} & \text{Demalgon} \\
+\hline
+\end{array}
+$$
 
 
-> Mivel a relációban azonos sorok nem fordulhatnak elő, a sorismétlés összetett kulcsot fog eredményezni. Látható, hogy a B_azon önmagában nem elég a rekordok azonosítására. Szükség van a Betegség, sőt a Gyógyszer mezőre is. A három érték együttesen már egyértelműen azonosítja a táblázat sorait. Feltételezzük, hogy egy beteg egy bizonyos betegséget csak egyszer kap meg, valamint egy időben csak egy betegséggel kezelik.
+Mivel a relációban azonos sorok nem fordulhatnak elő, a sorismétlés összetett kulcsot fog eredményezni. Látható, hogy a B_azon önmagában nem elég a rekordok azonosítására. Szükség van a Betegség, sőt a Gyógyszer mezőre is. A három érték együttesen már egyértelműen azonosítja a táblázat sorait. Feltételezzük, hogy egy beteg egy bizonyos betegséget csak egyszer kap meg, valamint egy időben csak egy betegséggel kezelik.
 
 | *B_azon* | B_név | B_cím | *Betegség* | Oszt_az | Oszt_név | Főorvos | *Gyógyszer* |
 | :----- | :---- | :---- | :------- | :------ | :------- | :------ | :-------- |

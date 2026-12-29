@@ -24,8 +24,8 @@ Erre a célra a bash (és más shell-ek) beépített parancsot biztosít: a geto
 A getopts egy while ciklusban fut, és minden iterációban feldolgoz egy opciót.
 
 - Szintaxis:
-```Bash
 
+```bash
 while getopts "opciókarakterlánc" VALTOZO; do
     case "$VALTOZO" in
         a)
@@ -45,6 +45,7 @@ while getopts "opciókarakterlánc" VALTOZO; do
     esac
 done
 ```
+
 - Magyarázat:
     - opciókarakterlánc (Option String): Ez a legfontosabb része.
         - Egy listát tartalmaz az összes lehetséges rövid opciókarakterből (pl. a, b, o).
@@ -69,7 +70,7 @@ Példa getopts használatára
 - -o <fájlnév>: Kimeneti fájl megadása
 - -h: Súgó megjelenítése
 
-```Bash
+```bash
 #!/bin/bash
 
 # Alapértelmezett értékek
@@ -158,7 +159,8 @@ A getopts csak a rövid opciókat (-o) tudja közvetlenül kezelni. Ha hosszú o
     - A szkript fő része a megmaradó, nem-opciós argumentumokat ($@ a shift után) vegye figyelembe mint a biztonsági mentendő fájlokat vagy könyvtárakat.
     - Iteráljon végig a mentendő elemeken, és másolja őket a célkönyvtárba. Használd a cp -r parancsot. Ha a -v opció be van kapcsolva, akkor a cp -v -r parancsot használd.
 - Példa futtatás:
-```Bash
+
+```bash
 ./backup_script.sh -d /tmp/backup -v my_document.txt "important folder"
 ./backup_script.sh -h
 ./backup_script.sh my_document.txt # Hiba, mert hiányzik a -d opció

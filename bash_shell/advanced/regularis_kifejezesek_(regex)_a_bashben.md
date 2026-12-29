@@ -15,43 +15,44 @@
 ---
 
 # Reguláris Kifejezések (Regex) a Bashben
-- A reguláris kifejezés egy olyan karakterlánc, ami egy keresési mintát ír le. Ez nem egy bash parancs, hanem egy mintaillesztési nyelv, amit sok parancs és programozási nyelv (pl. grep, sed, awk, Python, Perl) használ a szövegekben való keresésre és manipulálásra.
-- A bash maga is tud alapvető regexet kezelni a [[ ... ]] feltételes utasításban az =~ operátorral, de a legtöbb szövegfeldolgozáshoz külső parancsokat használunk.
+- A reguláris kifejezés egy olyan karakterlánc, ami egy keresési mintát ír le. Ez nem egy `bash` parancs, hanem egy mintaillesztési nyelv, amit sok parancs és programozási nyelv (pl. `grep`, `sed`, `awk`, `Python`, `Perl`) használ a szövegekben való keresésre és manipulálásra.
+- A bash maga is tud alapvető `regex`et kezelni a `[[ ... ]]` feltételes utasításban az `=~` operátorral, de a legtöbb szövegfeldolgozáshoz külső parancsokat használunk.
 
 ## Alapvető Regex Kifejezések és Karakterek
-- Nézzük meg a leggyakoribb regex elemeket.
+Nézzük meg a leggyakoribb regex elemeket.
 
-## Literális Karakterek:
-- Egyszerűen illeszkednek önmagukra.
-    - Példa: cat illeszkedik a "cat" szóra.
+### Literális Karakterek:
+- Egyszerűen illeszkednek önmagukra. - Példa: `cat` illeszkedik a `"cat"` szóra.
 
-## Metakarakterek (Speciális Karakterek):
-- Ezeknek különleges jelentésük van.
-    - ```. (pont)```: Bármilyen egyetlen karakterre illeszkedik (kivéve az új sort).
-        - Példa: c.t illeszkedik a "cat", "cot", "c_t", "c1t" szavakra.
-- ```^ (kalap)```: A sor elejére illeszkedik.
-    - Példa: ^alma illeszkedik a "almafa" kezdetű sorokra, de nem illeszkedik a "Piros alma" sorra.
-- ```$ (dollár jel)```: A sor végére illeszkedik.
-    - Példa: alma$ illeszkedik a "piros alma" végű sorokra, de nem illeszkedik az "almafa" szóra.
-- ```* (csillag)```: Az előtte lévő karakterre illeszkedik nulla vagy több alkalommal.
-    - Példa: ab*c illeszkedik az "ac", "abc", "abbc", "abbbc" szavakra.
-    - Példa: .* illeszkedik bármilyen karakterláncra (nulla vagy több karakter, bármi).
-- ```+ (plusz)```: Az előtte lévő karakterre illeszkedik egy vagy több alkalommal.
-    - Példa: ab+c illeszkedik az "abc", "abbc", "abbbc" szavakra, de nem az "ac" szóra.
-- ```? (kérdőjel)```: Az előtte lévő karakterre illeszkedik nulla vagy egy alkalommal (opcionális).
-    - Példa: colou?r illeszkedik a "color" és "colour" szavakra.
-- ```[] (szögletes zárójel)```: Karakterosztály. Bármely, a zárójelben lévő karakterre illeszkedik.
-    - Példa: [abc] illeszkedik az "a", "b" vagy "c" karakterre.
-    - Példa: [0-9] illeszkedik bármely számjegyre (0-tól 9-ig).
-    - Példa: [a-zA-Z] illeszkedik bármely betűre (kis- vagy nagybetű).
-    - Példa: [^abc] illeszkedik bármely karakterre, ami NEM "a", "b" vagy "c".
-- ```() (zárójel)```: Csoportosítás. Több karaktert kezel egy egységként, és a tartalmát később referálhatod.
-    - Példa: (ab)+ illeszkedik az "ab", "abab", "ababab" szavakra.
-- ```| (függőleges vonal)```: VAGY (OR) operátor. A | két kifejezés közül az egyikre illeszkedik.
-    - Példa: kutya|macska illeszkedik a "kutya" vagy a "macska" szóra.
-- ```\ (backslash)```: Escape karakter. Eltávolítja egy metakarakter speciális jelentését, és literális karakterként kezeli. Vagy speciális karaktereket ad egy literális karakternek.
-    - Példa: ```\.``` illeszkedik a literális pontra, nem pedig bármilyen karakterre.
-    - Példa: ```\d``` (digit) illeszkedik egy számjegyre (egyes rendszerekben [0-9] helyett), ```\s``` (whitespace) illeszkedik egy szóközt jelölő karakterre. (Ezek a "szélesebb" regex dialektusokban gyakoribbak, mint a POSIX Basic/Extended Regex-ben, amiket a grep/sed alapból használnak.)
+### Metakarakterek (Speciális Karakterek):
+Ezeknek különleges jelentésük van.
+$$
+\begin{array}{|l|l|l|}
+\hline
+\textbf{Jelölés} & \textbf{Megnevezés} & \textbf{Leírás} & \textbf{Példa} \\
+\hline
+\text{.} & \text{pont} & \text{Bármilyen egyetlen karakterre illeszkedik (kivéve az új sort).} & \text{c.t illeszkedik a "cat", "cot", "c_t", "c1t",... szavakra.} \\
+\hline
+\text{^} & \text{kalap)} & \text{A sor elejére illeszkedik.} & \text{Példa: ^alma illeszkedik a "almafa" kezdetű sorokra, de nem illeszkedik a "Piros alma" sorra.} \\
+\hline
+\text{$} & \text{dollár jel} & \text{A sor végére illeszkedik.} & \text{alma$ illeszkedik a "piros alma" végű sorokra, de nem illeszkedik az "almafa" szóra.} \\
+\hline
+\text{*} & \text{csillag} & \text{Az előtte lévő karakterre illeszkedik nulla vagy több alkalommal.} & \text{ab*c illeszkedik az "ac", "abc", "abbc", "abbbc" szavakra. | .* illeszkedik bármilyen karakterláncra (nulla vagy több karakter, bármi).} \\
+\hline
+\text{+} & \text{plusz} & \text{Az előtte lévő karakterre illeszkedik egy vagy több alkalommal.} & \text{ab+c illeszkedik az "abc", "abbc", "abbbc" szavakra, de nem az "ac" szóra.} \\
+\hline
+\text{?} & \text{kérdőjel} & \text{Az előtte lévő karakterre illeszkedik nulla vagy egy alkalommal (opcionális).} & \text{Példa: colou?r illeszkedik a "color" és a "colour" szavakra.} \\
+\hline
+\text{[]} & \text{szögletes zárójel} & \text{Karakterosztály. Bármely, a zárójelben lévő karakterre illeszkedik.} & \text{[abc] illeszkedik az "a", "b" vagy "c" karakterre. | [0-9] illeszkedik bármely számjegyre (0-tól 9-ig). | [a-zA-Z] illeszkedik bármely betűre (kis- vagy nagybetű). | [^abc] illeszkedik bármely karakterre, ami NEM "a", "b" vagy "c".} \\
+\hline
+\text{()} & \text{zárójel} & \text{Csoportosítás. Több karaktert kezel egy egységként, és a tartalmát később referálhatod.} & \text{(ab)+ illeszkedik az "ab", "abab", "ababab" szavakra.} \\
+\hline
+\text{|} & \text{függőleges vonal} & \text{VAGY (OR) operátor. A | két kifejezés közül az egyikre illeszkedik.} & \text{kutya|macska illeszkedik a "kutya" vagy a "macska" szóra.} \\
+\hline
+\text{`\`} & \text{backslash} & \text{Escape karakter. Eltávolítja egy metakarakter speciális jelentését, és literális karakterként kezeli. Vagy speciális karaktereket ad egy literális karakternek.} & \text{\. illeszkedik a literális pontra, nem pedig bármilyen karakterre. | \d (digit) illeszkedik egy számjegyre (egyes rendszerekben [0-9] helyett), \s (whitespace) illeszkedik egy szóközt jelölő karakterre. (Ezek a "szélesebb" regex dialektusokban gyakoribbak, mint a POSIX Basic/Extended Regex-ben, amiket a grep/sed alapból használnak.)} \\
+\hline
+\end{array}
+$$
 
 ## Regex használata parancsokkal
 A leggyakrabban használt parancsok a regexhez:

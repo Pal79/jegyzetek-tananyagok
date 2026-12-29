@@ -37,12 +37,12 @@ mappa="/home/user/dokumentumok"
 ```
 - Ha az érték tartalmaz szóközt vagy speciális karaktereket, akkor idézőjelek közé kell tenned (egyes `''` vagy dupla `""` idézőjel).
 - Dupla idézőjel (`""`): Lehetővé teszi a változók kibontását és a parancshelyettesítést a stringen belül. Ez azt jelenti, hogy ha egy változót idézőjelbe teszel, a shell helyettesíti az értékét.
-```Bash
+```bash
 nev="Minta János"
 echo "Szia, $nev!" # Kimenet: Szia, Minta János!
 ```
 - Egyszeres idézőjel (`''`): Nem bontja ki a változókat. A benne lévő tartalom szó szerint értelmeződik.
-```Bash
+```bash
 nev="Minta János"
 echo 'Szia, $nev!' # Kimenet: Szia, $nev!
 ```
@@ -51,7 +51,7 @@ echo 'Szia, $nev!' # Kimenet: Szia, $nev!
 ## Változó értékének elérése
 - Egy változó értékének eléréséhez (hivatkozásához) a neve elé egy `$` jelet kell tenni.
 
-```Bash
+```bash
 #!/bin/bash
 
 # Változók deklarálása
@@ -74,7 +74,8 @@ echo "A mai dátum: $mai_datum"
 ```
 
 - `$(parancs)` vagy `'parancs'` (Parancshelyettesítés): Ez egy nagyon hasznos technika, amivel egy parancs kimenetét (standard outputját) mentheted el egy változóba. A modernebb `$(parancs)` forma az ajánlott, mert jobban olvasható és beágyazható. Például:
-```Bash
+
+```bash
 JELENLEGI_KONYVTAR=$(pwd)
 echo "Jelenlegi könyvtár: $JELENLEGI_KONYVTAR"
 
@@ -94,7 +95,8 @@ echo "Jelenlegi felhasználó: $FELHASZNALO"
     - `$HOME`: A felhasználó saját (`home`) könyvtárának elérési útja.
     - `$PATH`: Az a környezeti változó, ami megadja, hol keressen a `shell` végrehajtható fájlokat.
 - Példa a speciális változókra:
-```Bash
+
+```bash
 #!/bin/bash
 
 echo "A szkript neve: $0"
@@ -114,7 +116,7 @@ echo "A gép neve: $HOSTNAME"
 echo "A saját könyvtáram: $HOME"
 ```
 - Futtasd ezt a szkriptet így:
-```Bash
+```bash
 chmod +x specialis_valtozok.sh
 ./specialis_valtozok.sh elso_arg masodik_arg "Harmadik argumentum"
 ```
@@ -128,7 +130,8 @@ chmod +x specialis_valtozok.sh
 - Írd bele az `UZENET` változó tartalmát a `FILENEV` változó által megadott fájlba (azaz a `log.txt`-be), hozzáfűzve a meglévő tartalomhoz.
 - Hozz létre egy másik szkriptet `welcome_user.sh` néven.
 - Ez a szkript kérje be a felhasználó nevét (a `read` parancsot még nem tanultuk, de megmutatom: `read -p "Kérem a neved: " NEV`), és köszönjön neki a nevén.
-```Bash
+
+```bash
 #!/bin/bash
 echo "Kérlek add meg a neved:"
 read NEV

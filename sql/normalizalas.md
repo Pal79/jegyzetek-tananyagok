@@ -161,20 +161,19 @@ Ez a táblázat már első normál formában (1NF) van, mert:
 - minden oszlop csak egy attribútum értéket vesz fel
 - minden sorhoz egy egyedi kulcs tartozik, amitől az összes többi attribútum funkcionálisan függ
 
-# NORMALIZÁLÁS FOLYTATÁSA
-
-> A második normalizálási lépéshez meg kell vizsgálni, melyek azok az attribútumok, amelyeknek az egyes összetevőktől egyértelműen függenek és melyek azok, amelyeket az összetett kulcs határoz meg. Ezt követően hozzunk létre olyan táblázatokat, amelyekben az összes nem kulcs attribútum teljesen függ az elsődleges kulcstól. A teljesen azt jelenti, hogy az összetevők száma nem csökkenthető, vagyis a kulcs minimális. Ha a kulcs egyszerű, akkor a teljes függés ugyanazt jelenti, mint a funkcionális függés.
+## Normalizálás folytatása
+A második normalizálási lépéshez meg kell vizsgálni, melyek azok az attribútumok, amelyeknek az egyes összetevőktől egyértelműen függenek és melyek azok, amelyeket az összetett kulcs határoz meg. Ezt követően hozzunk létre olyan táblázatokat, amelyekben az összes nem kulcs attribútum teljesen függ az elsődleges kulcstól. A teljesen azt jelenti, hogy az összetevők száma nem csökkenthető, vagyis a kulcs minimális. Ha a kulcs egyszerű, akkor a teljes függés ugyanazt jelenti, mint a funkcionális függés.
 - a beteg azonosítójától teljesen függ a beteg neve és címe
 - a betegségtől függ az osztály azonosítója és neve, valamint a főorvos
 - a harmadik összetevőtől (gyógyszer) nem függ semmi más adat, de szükséges a sorok megkülönböztethetősége céljából.
 
-> A leírt összefüggéseket rajzzal is ábrázolhatjuk:
+A leírt összefüggéseket rajzzal is ábrázolhatjuk:
 
-![sql-002.png](../../.pictures/sql-002.png)
+![sql-002.png](../pictures/sql/sql-002.png)
 
-> A rajz alapján a józan ész azt diktálja, hogy három táblázatra célszerű bontani 1NF táblázatunkat.
+A rajz alapján a józan ész azt diktálja, hogy három táblázatra célszerű bontani 1NF táblázatunkat.
 
-#### Beteg
+### Beteg
 
 | B_azon | B_név | B_cím |
 | :----- | :---- | :---- |
@@ -182,7 +181,7 @@ Ez a táblázat már első normál formában (1NF) van, mert:
 | 333 | Nagy Pál | Veszprém |
 
 
-#### Ki_Mire_Mit_Szed
+### Ki_Mire_Mit_Szed
 
 | B_azon | Betegség | Gyógyszer |
 | :----- | :---- | :---- |
@@ -193,38 +192,40 @@ Ez a táblázat már első normál formában (1NF) van, mert:
 | 333 | tyúkszem | Demalgon |
 
 
-#### Osztály
+### Osztály
 
 | Betegség | Oszt_az | Oszt_név | Főorvos |
 |:-------- | :------ | :------- | :------ |
 | sérv | 01 | sebészet | Dr. Doktor |
 | tyúkszem | 02 | szemészet | Dr Joó |
 
-> A három táblázat (reláció) már második normál formában van, mert
+A három táblázat (reláció) már második normál formában van, mert
 - 1NF-ben van (előfeltétel) és
 - a nem kulcs attribútumok funkcionálisan teljesen függnek az elsődleges kulcstól
 
-> Ebben a lépésben már megjelennek az idegen kulcsok is. A Beteg relációban a B_azon az elsődleges kulcs, mert ez határozza meg a többi tulajdonságot. A Ki_Mire_Mit_Szed relációban elsődleges kulcs a B_azon, a Betegség és a Gyógyszer attribútumok kombinációja, mert ez határozza meg az adott sort. Idegen kulcsok a B_azon és a Betegség mezők, mert a másik két táblázatra ezekkel a kulcsokkal hivatkozhatunk. Az Osztály relációban az elsődleges kulcs a Betegség.
+Ebben a lépésben már megjelennek az idegen kulcsok is. A Beteg relációban a B_azon az elsődleges kulcs, mert ez határozza meg a többi tulajdonságot. A Ki_Mire_Mit_Szed relációban elsődleges kulcs a B_azon, a Betegség és a Gyógyszer attribútumok kombinációja, mert ez határozza meg az adott sort. Idegen kulcsok a B_azon és a Betegség mezők, mert a másik két táblázatra ezekkel a kulcsokkal hivatkozhatunk. Az Osztály relációban az elsődleges kulcs a Betegség.
 
-> A három reláció kapcsolatát a tanult módon ábrázolhatjuk is:
+A három reláció kapcsolatát a tanult módon ábrázolhatjuk is:
 
-![sql-003.png](../../.pictures/sql-003.png)
+![sql-003.png](../pictures/sql/sql-003.png)
 
-> Figyelemre méltó azonban az adatok számának csökkenése. Az 1NF táblázat összesen 40
+Figyelemre méltó azonban az adatok számának csökkenése. Az 1NF táblázat összesen 40
 adatot tartalmazott, míg itt a 2NF három relációja összesen 29 adatot tartalmaz csupán! Itt azonban még nem kell megállnunk. Ha az Osztály táblázatot jól megnézzük, észre lehet venni, hogy vannak mezők, amik közvetve is függenek az elsődleges kulcstól: A Betegség meghatározza az Oszt_az osztályazonosítót és az osztály azonosítója meghatározza az
-> Osz_név osztálynevet és a főorvost. Emiatt még mindig maradtak rendellenességek. Tegyük fel, hogy megjelenik egy új betegség. Ekkor nemcsak a betegség nevét és az osztály azonosítóját kell bevinni, hanem az osztály nevét és főorvosát is. Lássuk, mi történik, ha megjelenik a vakbél(gyulladás), mint új betegség:
 
-#### Osztály
+Osz_név osztálynevet és a főorvost. Emiatt még mindig maradtak rendellenességek. Tegyük fel, hogy megjelenik egy új betegség. Ekkor nemcsak a betegség nevét és az osztály azonosítóját kell bevinni, hanem az osztály nevét és főorvosát is. Lássuk, mi történik, ha megjelenik a vakbél(gyulladás), mint új betegség:
+
+### Osztály
 
 | Betegség | Oszt_az | Oszt_név | Főorvos |
 | sérv | 01 | sebészet | Dr. Doktor |
 | tyúkszem | 02 | szemészet | Dr Joó |
 | vakbél | 01 | sebészet | Dr. Doktor |
 
-> Az első és a harmadik sorban sok a közös adat. Ahhoz, hogy tudjuk, milyen betegséggel melyik osztályon fekszik a beteg, szükségünk van az osztály azonosítójára, de teljesen felesleges újra tárolni az osztály és a főorvos nevét. Ez sok, ugyanazon osztályra tartozó betegség esetén fölösleges tárolást jelentene. Pl. ha 5 új betegség jelenne ugyanazon az osztályon, az 10 db feleslegesen felvitt adatot jelent!
-> Emiatt a táblázatot érdemes két további táblázatra bontani, megszüntetve ezzel a közvetett összefüggéseket:
+Az első és a harmadik sorban sok a közös adat. Ahhoz, hogy tudjuk, milyen betegséggel melyik osztályon fekszik a beteg, szükségünk van az osztály azonosítójára, de teljesen felesleges újra tárolni az osztály és a főorvos nevét. Ez sok, ugyanazon osztályra tartozó betegség esetén fölösleges tárolást jelentene. Pl. ha 5 új betegség jelenne ugyanazon az osztályon, az 10 db feleslegesen felvitt adatot jelent!
 
-#### Betegség
+Emiatt a táblázatot érdemes két további táblázatra bontani, megszüntetve ezzel a közvetett összefüggéseket:
+
+### Betegség
 
 | Betegség | Oszt_az |
 | :------- | :------ |
@@ -232,25 +233,24 @@ adatot tartalmazott, míg itt a 2NF három relációja összesen 29 adatot tarta
 | tyúkszem | 02 |
 | vakbél | 01 |
 
-#### Osztály
+### Osztály
 
 | Oszt_az | Oszt_név | Főorvos |
 | :------ | :------- | :------ |
 01 | sebészet | Dr. Doktor |
 02 | szemészet | Dr. Joó |
 
-> A Betegség reláció elsődleges kulcsa a Betegség, idegen kulcsa az Oszt_az. Ezzel hivatkozhatunk az Osztály reláció megfelelő rekordjára. Az Oszt_az az Osztály elsődleges kulcsa.
-> Ábrázolva a relációk közötti összefüggéseket:
+A Betegség reláció elsődleges kulcsa a Betegség, idegen kulcsa az Oszt_az. Ezzel hivatkozhatunk az Osztály reláció megfelelő rekordjára. Az Oszt_az az Osztály elsődleges kulcsa.
 
-![sql-004.png](../../.pictures/sql-004.png)
+Ábrázolva a relációk közötti összefüggéseket:
 
-> Az így kapott reláció mindegyike harmadik normál formában van, mert
+![sql-004.png](../pictures/sql/sql-004.png)
+
+Az így kapott reláció mindegyike harmadik normál formában van, mert
 - 2NF-ben van
 - funkcionális függés csak az elsődleges kulcsból indul ki; vagyis megszüntettük a közvetett (tranzitív) függéseket.
 
-> Ha most tesszük fel a korábbi kérdéseket, látható mennyivel egyszerűbben és gyorsabban kapható rájuk válasz. A gyógyszerszámláláshoz elegendő egy kisebb táblázatot végignézni, egy esetleges főorvos váltás pedig az Osztály táblázat egyetlen rekordjának módosítását jelenti.
-
-</details>
+Ha most tesszük fel a korábbi kérdéseket, látható mennyivel egyszerűbben és gyorsabban kapható rájuk válasz. A gyógyszerszámláláshoz elegendő egy kisebb táblázatot végignézni, egy esetleges főorvos váltás pedig az Osztály táblázat egyetlen rekordjának módosítását jelenti.
 
 <details>
 <summary>Normalizálás II.</summary>

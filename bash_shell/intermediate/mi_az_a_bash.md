@@ -19,11 +19,13 @@ Egy `bash` szkript egyszerűen egy szöveges fájl, ami `bash` parancsokat tarta
 
 ## A Shebang Sor (#!)
 Minden `bash` szkript első sora nagyon fontos, ez az úgynevezett `shebang` (vagy `hashbang`) sor. Ez mondja meg az operációs rendszernek, hogy milyen értelmezővel kell futtatnia a szkriptet. `Bash` szkriptek esetén ez majdnem mindig a következő:
-```Bash
+
+```bash
 #!/bin/bash
 
 #!: Ez a speciális jelzés mondja meg a kernelnek, hogy egy értelmező programra van szükség a fájl futtatásához.
 ```
+
 `/bin/bash`: Ez pedig az értelmező program teljes elérési útja. A legtöbb Linux rendszeren a bash program itt található.
 
 Miért fontos ez? Ha nem adod meg a `shebang` sort, a rendszer megpróbálja az alapértelmezett `shell`jével futtatni a szkriptet, ami nem biztos, hogy `bash`. Ez furcsa hibákhoz vezethet.

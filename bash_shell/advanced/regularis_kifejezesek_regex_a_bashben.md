@@ -55,29 +55,31 @@ $$
 $$
 
 ## Regex használata parancsokkal
-A leggyakrabban használt parancsok a regexhez:
+A leggyakrabban használt parancsok a `regex`hez:
 
-### grep (Global Regular Expression Print)
+### `grep` (Global Regular Expression Print)
 Keres egy mintát fájlokban vagy a standard bemeneten, és kiírja az illeszkedő sorokat.
 - Alapértelmezett: Basic Regular Expressions (BRE)
-```Bash
+
+```bash
 grep "alma" gyumolcsok.txt # Keresi az "alma" szót a gyumolcsok.txt-ben
 ```
-1. ```-E``` (Extended Regular Expressions - ERE): Engedélyezi a modernebb regex szintaxist, pl. +, ?, |, (). Ezt érdemes használni!
+
+1. `-E` (Extended Regular Expressions - ERE): Engedélyezi a modernebb regex szintaxist, pl. `+`, `?`, `|`, `()`. Ezt érdemes használni!
 
 ```bash
 grep -E "alma|körte" gyumolcsok.txt # Keresi az "alma" VAGY "körte" szót
 grep -E "^[0-9]{3}$" telefonszamok.txt # 3 jegyű számok sor elején és végén
 ```
 
-- ```{n}```: pontosan n alkalommal. {n,}: legalább n alkalommal. {n,m}: n és m között.
-- ```-i```: Kis- és nagybetű figyelmen kívül hagyása.
-- ```-v```: Azok a sorok, amelyek NEM illeszkednek a mintára.
-- ```-c```: Csak az illeszkedő sorok számát írja ki.
-- ```-n```: Az illeszkedő sorok sorszámával együtt írja ki.
-- ```-o```: Csak az illeszkedő részt írja ki, minden találatot külön sorba.
+- `{n}`: pontosan `n` alkalommal. `{n,}`: legalább `n` alkalommal. `{n,m}`: `n` és `m` között.
+- `-i`: Kis- és nagybetű figyelmen kívül hagyása.
+- `-v`: Azok a sorok, amelyek NEM illeszkednek a mintára.
+- `-c`: Csak az illeszkedő sorok számát írja ki.
+- `-n`: Az illeszkedő sorok sorszámával együtt írja ki.
+- `-o`: Csak az illeszkedő részt írja ki, minden találatot külön sorba.
 
-Példa grep-pel:
+Példa `grep`-pel:
 
 ```bash
 echo "apple" > fruits.txt
@@ -94,13 +96,13 @@ grep -E "(apple|banana)" fruits.txt # apple, banana
 grep -i "apple" fruits.txt # apple, Pineapple
 ```
 
-2. ```sed``` (Stream Editor)
-Szöveg átalakítására és szűrésére szolgál. Gyakran használják szövegek helyettesítésére regex segítségével.
-- Alap szintaxis (helyettesítésre): sed 's/keresesi_minta/csere_szoveg/g'
-    - ```s```: helyettesítés (substitute)
-    - ```g```: globális (globally) - az összes előfordulást helyettesíti a sorban. Ha elhagyod, csak az elsőt.
+2. `sed` (Stream Editor)
+Szöveg átalakítására és szűrésére szolgál. Gyakran használják szövegek helyettesítésére `regex` segítségével.
+- Alap szintaxis (helyettesítésre): `sed 's/keresesi_minta/csere_szoveg/g'`
+    - `s`: helyettesítés (substitute)
+    - `g`: globális (globally) - az összes előfordulást helyettesíti a sorban. Ha elhagyod, csak az elsőt.
 
-Példa sed-del:
+Példa `sed`-del:
 
 ```bash
 echo "Hello World, hello Bash!" | sed 's/hello/HI/g' # HI World, HI Bash!
@@ -108,15 +110,15 @@ echo "The quick brown fox." | sed 's/fox/cat/' # The quick brown cat. (csak az e
 echo "file_01.txt" | sed -E 's/([0-9]+)/NUM_\1/' # file_NUM_01.txt (a zárójelek tartalmára \1-gyel lehet hivatkozni)
 ```
 
-- \1, \2 stb.: Hivatkozás a () csoportok tartalmára.
+- `\1`, `\2` stb.: Hivatkozás a `()` csoportok tartalmára.
 
-3. ```awk``` (Pattern Scanning and Processing Language)
+3. `awk` (Pattern Scanning and Processing Language)
 Egy erőteljes szövegfeldolgozó nyelv, ami mintákra illeszt sorokat, majd azokon műveleteket hajt végre. Oszlopokra bontja a sorokat.
-- Alap szintaxis: awk 'minta { akció }'
-    - minta: Egy regex minta, amire illeszkedő sorokon az akció végrehajtódik.
-    - { akció }: A végrehajtandó parancsok.
+- Alap szintaxis: `awk 'minta { akció }'`
+    - `minta`: Egy regex minta, amire illeszkedő sorokon az akció végrehajtódik.
+    - `{ akció }`: A végrehajtandó parancsok.
 
-Példa awk-val:
+Példa `awk`-val:
 
 ```bash
 echo "Nev: Bela, Kor: 30, Varos: Budapest" | awk -F', ' '{print $1}' # Nev: Bela
@@ -124,8 +126,8 @@ echo "Nev: Bela, Kor: 30, Varos: Budapest" | awk -F', ' '{print $1}' # Nev: Bela
 # $1, $2, ...: az egyes oszlopok
 ```
 
-## Regex használata a [[ ... =~ ... ]] Bash operátorral
-A bash saját, beépített =~ operátorával is tudsz reguláris kifejezéseket használni a feltételekben. Ez akkor jó, ha egy stringet szeretnél ellenőrizni, és nem kell egy egész sort szűrni, mint a grep esetén.
+## Regex használata a `[[ ... =~ ... ]]` Bash operátorral
+A `bash` saját, beépített `=~` `operátor`ával is tudsz `reguláris` kifejezéseket használni a feltételekben. Ez akkor jó, ha egy `string`et szeretnél ellenőrizni, és nem kell egy egész sort szűrni, mint a `grep` esetén.
 
 ```bash
 #!/bin/bash
@@ -155,34 +157,34 @@ else
 fi
 ```
 
-Fontos: A jobb oldalon lévő regex-et nem szabad idézőjelek közé tenni, ha azt akarod, hogy regexként értelmezze a bash. Ha idézőjelbe teszed, literális stringként kezeli.
+**Fontos**: A jobb oldalon lévő regex-et nem szabad idézőjelek közé tenni, ha azt akarod, hogy regexként értelmezze a bash. Ha idézőjelbe teszed, literális stringként kezeli.
 
 ## Gyakorlati Feladatok
 - log_analyzer.sh:
-    - Készíts egy egyszerű logfájlt app.log néven, például a következő tartalommal:
+    - Készíts egy egyszerű logfájlt `app.log` néven, például a következő tartalommal:
 
-    - INFO: User logged in from 192.168.1.10
-    - ERROR: Database connection failed.
-    - INFO: User logged out from 10.0.0.5
-    - WARNING: Disk space low.
-    - ERROR: File not found: /var/log/missing.log
+    - **INFO**: `User logged in from 192.168.1.10`
+    - **ERROR**: `Database connection failed.`
+    - **INFO**: `User logged out from 10.0.0.5`
+    - **WARNING**: `Disk space low.`
+    - **ERROR**: `File not found: /var/log/missing.log`
 
     - Írj egy szkriptet, ami:
-        - Kilistázza az összes "ERROR" sort a grep segítségével.
-        - Kilistázza az összes "INFO" sort, amely IP címet is tartalmaz (az IP cím formátuma: számjegy.számjegy.számjegy.számjegy). Használj regexet és grep -E-t.
-        - Megszámolja, hány "WARNING" sor van a logban (grep -c).
-        - Kicseréli az összes "INFO" szót "NOTIFICATION"-re a sed segítségével, és kiírja az eredményt a terminálra.
+        - Kilistázza az összes `"ERROR"` sort a `grep` segítségével.
+        - Kilistázza az összes `"INFO"` sort, amely `IP` címet is tartalmaz (az `IP` cím formátuma: `számjegy.számjegy.számjegy.számjegy`). Használj `regex`et és `grep -E`-t.
+        - Megszámolja, hány `"WARNING"` sor van a `log`ban (`grep -c`).
+        - Kicseréli az összes `"INFO"` szót `"NOTIFICATION"`-re a `sed` segítségével, és kiírja az eredményt a terminálra.
 
-- rename_files.sh:
-    - Hozz létre néhány fájlt a touch paranccsal: image_001.jpg, image_002.png, document_report.txt, image_003.jpeg.
+- `rename_files.sh`:
+    - Hozz létre néhány fájlt a `touch` paranccsal: `image_001.jpg`, `image_002.png`, `document_report.txt`, `image_003.jpeg`.
     - Írj egy szkriptet, ami:
-        - Végigiterál (for ciklussal) a jelenlegi könyvtárban található összes image_xxx.jpg, image_xxx.png vagy image_xxx.jpeg fájlon.
-        - A fájlneveket alakítsa át úgy, hogy az image_ előtag helyett photo_ előtagot kapjanak. (Pl. image_001.jpg -> photo_001.jpg).
-        - Használd a mv parancsot a fájl átnevezéséhez, és a sed parancsot a fájlnévben lévő "image" rész lecserélésére, vagy a bash saját string manipulációs képességeit.
-        - Tipp: ```mv "$fajl" "$(echo "$fajl" | sed 's/^image_/photo_/')" vagy mv "$fajl" "${fajl/image_/photo_}"``` (utóbbi a bash Parameter Expansion, de a sed regex-hez jobb).
-- validate_email.sh:
+        - Végigiterál (`for` ciklussal) a jelenlegi könyvtárban található összes `image_xxx.jpg`, `image_xxx.png` vagy `image_xxx.jpeg` fájlon.
+        - A fájlneveket alakítsa át úgy, hogy az `image_` előtag helyett `photo_` előtagot kapjanak. (Pl. `image_001.jpg` $\leftarrow$ `photo_001.jpg`).
+        - Használd a `mv` parancsot a fájl átnevezéséhez, és a sed parancsot a fájlnévben lévő `"image"` rész lecserélésére, vagy a `bash` saját `string` manipulációs képességeit.
+        - Tipp: `mv "$fajl" "$(echo "$fajl" | sed 's/^image_/photo_/')" vagy mv "$fajl" "${fajl/image_/photo_}"` (utóbbi a `bash` Parameter Expansion, de a `sed` `regex`-hez jobb).
+- `validate_email.sh`:
     - Írj egy szkriptet, ami kér be egy email címet a felhasználótól.
-    - A ```[[ ... =~ ... ]]``` operátor és az előző példában szereplő regex segítségével ellenőrizd, hogy az email cím nagy valószínűséggel érvényes formátumú-e.
+    - A `[[ ... =~ ... ]]` operátor és az előző példában szereplő `regex` segítségével ellenőrizd, hogy az email cím nagy valószínűséggel érvényes formátumú-e.
     - Írjon ki megfelelő üzenetet a felhasználónak.
 
 ---

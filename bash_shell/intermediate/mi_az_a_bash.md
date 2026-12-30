@@ -44,35 +44,44 @@ ls -l elso_script.sh         # Nézd meg újra: -rwxr-xr-x (látszik az 'x' a jo
 Most írjuk meg az első szkriptünket!
 - Hozd létre a szkript fájlt:
 - Nyisd meg a kedvenc terminálos szövegszerkesztődet (pl. `nano`):
-```Bash
+
+```bash
 nano hello_world.sh
 ```
+
 Írd be a következő sorokat:
-```Bash
+
+```bash
 #!/bin/bash
 # Ez az első bash szkriptem.
 # Kiírja a "Hello, World!" szöveget a képernyőre.
 
 echo "Hello, World!"
 ```
+
 - A `#` karakterrel kezdődő sorok megjegyzések. A shell figyelmen kívül hagyja őket a futtatás során. Nagyon fontosak a szkriptek olvashatóságának és karbantartásának szempontjából!
 - Az `echo` parancs egyszerűen kiírja a paraméterként megadott szöveget a standard kimenetre (azaz a terminálra).
 - Mentsd el és lépj ki a szerkesztőből (`nano` esetén `Ctrl+O` majd `Enter` a mentéshez, `Ctrl+X` a kilépéshez).
 - Adj végrehajtási engedélyt:
-```Bash
+
+```bash
 chmod +x hello_world.sh
 ```
 - Futtasd a szkriptet:
 
 ### Két fő módja van a futtatásnak:
 - Relatív elérési úttal (`./`): Ha a szkript a jelenlegi könyvtáradban van, a `.` jelöli a jelenlegi könyvtárat. Ez a leggyakoribb és ajánlott módszer:    
-```Bash
+
+```bash
 ./hello_world.sh
 ```
+
 - Abszolút elérési úttal: Ha tudod a szkript teljes elérési útját, azt is használhatod:
-```Bash
+
+```bash
 /home/felhasználónév/hello_world.sh # Cseréld le a felhasználónevedre!
 ```
+
 A kimenetnek a következőnek kell lennie: `Hello, World!`
 
 ## A `PATH` környezeti változó (röviden)
@@ -83,9 +92,11 @@ Ennek oka a `PATH` környezeti változó. Ez egy speciális változó, ami tarta
 - A te szkripted a saját könyvtáradban van, ami általában nincs benne a `PATH`-ban a biztonság kedvéért. Ezért kell explicit módon megmondanod a shellnek, hogy "a jelenlegi könyvtárban (`.`) keresd a `hello_world.sh` nevű fájlt".
 
 Megtekintheted a `PATH` változót:
-```Bash
+
+```bash
 echo $PATH
 ```
+
 Ezt később, haladóbb szinten részletesebben is megnézzük, de most elég annyit tudni, hogy ezért kell a `./`.
 
 ## Gyakorlati Feladatok

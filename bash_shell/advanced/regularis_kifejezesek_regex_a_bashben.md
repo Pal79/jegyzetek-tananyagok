@@ -27,33 +27,18 @@ Nézzük meg a leggyakoribb regex elemeket.
 ### Metakarakterek (Speciális Karakterek):
 Ezeknek különleges jelentésük van.
 
-$$
-\begin{array}{|l|l|l|l|}
-\hline
-\textbf{Jelölés} & \textbf{Megnevezés} & \textbf{Leírás} & \textbf{Példa} \\
-\hline
-\text{.} & \text{pont} & \text{Bármilyen egyetlen karakterre illeszkedik (kivéve az új sort).} & \text{c.t illeszkedik a "cat", "cot", "c_t", "c1t",... szavakra.} \\
-\hline
-\text{^} & \text{kalap} & \text{A sor elejére illeszkedik.} & \text{^alma illeszkedik a "almafa" kezdetű sorokra, de nem illeszkedik a "Piros alma" sorra.} \\
-\hline
-\text{\$} & \text{dollár jel} & \text{A sor végére illeszkedik.} & \text{alma\$ illeszkedik a "piros alma" végű sorokra, de nem illeszkedik az "almafa" szóra.} \\
-\hline
-\text{*} & \text{csillag} & \text{Az előtte lévő karakterre illeszkedik nulla vagy több alkalommal.} & \text{ab*c illeszkedik az "ac", "abc", "abbc", "abbbc" szavakra.} \vert \text{.\* illeszkedik bármilyen karakterláncra (nulla vagy több karakter, bármi).} \\
-\hline
-\text{+} & \text{plusz} & \text{Az előtte lévő karakterre illeszkedik egy vagy több alkalommal.} & \text{ab+c illeszkedik az "abc", "abbc", "abbbc" szavakra, de nem az "ac" szóra.} \\
-\hline
-\text{?} & \text{kérdőjel} & \text{Az előtte lévő karakterre illeszkedik nulla vagy egy alkalommal (opcionális).} & \text{colou?r illeszkedik a "color" és a "colour" szavakra.} \\
-\hline
-\text{[]} & \text{szögletes zárójel} & \text{Karakterosztály. Bármely, a zárójelben lévő karakterre illeszkedik.} & \text{[abc] illeszkedik az "a", "b" vagy "c" karakterre. \vert [0-9] illeszkedik bármely számjegyre (0-tól 9-ig). \vert [a-zA-Z] illeszkedik bármely betűre (kis- vagy nagybetű). \vert [^abc] illeszkedik bármely karakterre, ami NEM "a", "b" vagy "c".} \\
-\hline
-\text{()} & \text{zárójel} & \text{Csoportosítás. Több karaktert kezel egy egységként, és a tartalmát később referálhatod.} & \text{(ab)+ illeszkedik az "ab", "abab", "ababab" szavakra.} \\
-\hline
-\vert & \text{függőleges vonal} & \text{VAGY (OR) operátor. A \vert két kifejezés közül az egyikre illeszkedik.} & \text{kutya \vert macska illeszkedik a "kutya" vagy a "macska" szóra.} \\
-\hline
-\setminus & \text{backslash} & \text{Escape karakter. Eltávolítja egy metakarakter speciális jelentését, és literális karakterként kezeli. Vagy speciális karaktereket ad egy literális karakternek.} & \text{\setminus. illeszkedik a literális pontra, nem pedig bármilyen karakterre. \vert \setminus d (digit) illeszkedik egy számjegyre (egyes rendszerekben [0-9] helyett), \setminus s (whitespace) illeszkedik egy szóközt jelölő karakterre. (Ezek a "szélesebb" regex dialektusokban gyakoribbak, mint a POSIX Basic/Extended Regex-ben, amiket a grep/sed alapból használnak.)} \\
-\hline
-\end{array}
-$$
+| Jelölés | Leírás | Példa |
+| :-: | :-: | :-: |
+| . (pont) | Bármilyen egyetlen karakterre illeszkedik (kivéve az új sort). | c.t illeszkedik a "cat", "cot", "c_t", "c1t",... szavakra. |
+| ^ (kalap) | A sor elejére illeszkedik. | ^alma illeszkedik a "almafa" kezdetű sorokra, de nem illeszkedik a "Piros alma" sorra. |
+| $ (dollár jel) | A sor végére illeszkedik. | alma$ illeszkedik a "piros alma" végű sorokra, de nem illeszkedik az "almafa" szóra. |
+| * (csillag) | Az előtte lévő karakterre illeszkedik nulla vagy több alkalommal. | ab*c illeszkedik az "ac", "abc", "abbc", "abbbc" szavakra.<br>.* illeszkedik bármilyen karakterláncra (nulla vagy több karakter, bármi). |
+| + (plusz) | Az előtte lévő karakterre illeszkedik egy vagy több alkalommal. | ab+c illeszkedik az "abc", "abbc", "abbbc" szavakra, de nem az "ac" szóra. |
+| ? (kérdőjel) | Az előtte lévő karakterre illeszkedik nulla vagy egy alkalommal (opcionális). | colou?r illeszkedik a "color" és a "colour" szavakra. |
+| [] (szögletes zárójel) | Karakterosztály. Bármely, a zárójelben lévő karakterre illeszkedik. | [abc] illeszkedik az "a", "b" vagy "c" karakterre.<br>[0-9] illeszkedik bármely számjegyre (0-tól 9-ig).<br>[a-zA-Z] illeszkedik bármely betűre (kis- vagy nagybetű).<br>[^abc] illeszkedik bármely karakterre, ami NEM "a", "b" vagy "c". |
+| () (zárójel) | Csoportosítás. Több karaktert kezel egy egységként, és a tartalmát később referálhatod. | (ab)+ illeszkedik az "ab", "abab", "ababab" szavakra. |
+| \| (függőleges vonal) | VAGY (OR) operátor. A \| két kifejezés közül az egyikre illeszkedik. | kutya\|macska illeszkedik a "kutya" vagy a "macska" szóra. |
+| \ (backslash) | Escape karakter. Eltávolítja egy metakarakter speciális jelentését, és literális karakterként kezeli. Vagy speciális karaktereket ad egy literális karakternek. | \. illeszkedik a literális pontra, nem pedig bármilyen karakterre.<br>\d (digit) illeszkedik egy számjegyre (egyes rendszerekben [0-9] helyett), \s (whitespace) illeszkedik egy szóközt jelölő karakterre. (Ezek a "szélesebb" regex dialektusokban gyakoribbak, mint a POSIX Basic/Extended Regex-ben, amiket a grep/sed alapból használnak.) |
 
 ## Regex használata parancsokkal
 A leggyakrabban használt parancsok a `regex`hez:

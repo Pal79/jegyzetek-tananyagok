@@ -44,13 +44,13 @@ $$
 \hline
 \text{?} & \text{kérdőjel} & \text{Az előtte lévő karakterre illeszkedik nulla vagy egy alkalommal (opcionális).} & \text{colou?r illeszkedik a "color" és a "colour" szavakra.} \\
 \hline
-\text{\[\]} & \text{szögletes zárójel} & \text{Karakterosztály. Bármely, a zárójelben lévő karakterre illeszkedik.} & \text{\[abc\] illeszkedik az "a", "b" vagy "c" karakterre. \textbar \[0-9\] illeszkedik bármely számjegyre (0-tól 9-ig). \textbar \[a-zA-Z\] illeszkedik bármely betűre (kis- vagy nagybetű). \textbar \[^abc\] illeszkedik bármely karakterre, ami NEM "a", "b" vagy "c".} \\
+\text{[]} & \text{szögletes zárójel} & \text{Karakterosztály. Bármely, a zárójelben lévő karakterre illeszkedik.} & \text{[abc] illeszkedik az "a", "b" vagy "c" karakterre. \textbar [0-9] illeszkedik bármely számjegyre (0-tól 9-ig). \textbar [a-zA-Z] illeszkedik bármely betűre (kis- vagy nagybetű). \textbar [^abc] illeszkedik bármely karakterre, ami NEM "a", "b" vagy "c".} \\
 \hline
 \text{()} & \text{zárójel} & \text{Csoportosítás. Több karaktert kezel egy egységként, és a tartalmát később referálhatod.} & \text{(ab)+ illeszkedik az "ab", "abab", "ababab" szavakra.} \\
 \hline
 \text{\textbar} & \text{függőleges vonal} & \text{VAGY (OR) operátor. A \textbar két kifejezés közül az egyikre illeszkedik.} & \text{kutya \textbar macska illeszkedik a "kutya" vagy a "macska" szóra.} \\
 \hline
-\text{\textbackslash} & \text{backslash} & \text{Escape karakter. Eltávolítja egy metakarakter speciális jelentését, és literális karakterként kezeli. Vagy speciális karaktereket ad egy literális karakternek.} & \text{\textbackslash. illeszkedik a literális pontra, nem pedig bármilyen karakterre. \textbar \textbackslash d (digit) illeszkedik egy számjegyre (egyes rendszerekben \[0-9\] helyett), \textbackslash s (whitespace) illeszkedik egy szóközt jelölő karakterre. (Ezek a "szélesebb" regex dialektusokban gyakoribbak, mint a POSIX Basic/Extended Regex-ben, amiket a grep/sed alapból használnak.)} \\
+\text{\textbackslash} & \text{backslash} & \text{Escape karakter. Eltávolítja egy metakarakter speciális jelentését, és literális karakterként kezeli. Vagy speciális karaktereket ad egy literális karakternek.} & \text{\textbackslash. illeszkedik a literális pontra, nem pedig bármilyen karakterre. \textbar \textbackslash d (digit) illeszkedik egy számjegyre (egyes rendszerekben [0-9] helyett), \textbackslash s (whitespace) illeszkedik egy szóközt jelölő karakterre. (Ezek a "szélesebb" regex dialektusokban gyakoribbak, mint a POSIX Basic/Extended Regex-ben, amiket a grep/sed alapból használnak.)} \\
 \hline
 \end{array}
 $$

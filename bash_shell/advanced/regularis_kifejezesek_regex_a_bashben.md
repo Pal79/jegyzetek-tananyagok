@@ -34,11 +34,11 @@ $$
 \hline
 \text{.} & \text{pont} & \text{Bármilyen egyetlen karakterre illeszkedik (kivéve az új sort).} & \text{c.t illeszkedik a "cat", "cot", "c_t", "c1t",... szavakra.} \\
 \hline
-\text{^} & \text{kalap} & \text{A sor elejére illeszkedik.} & \text{\^alma illeszkedik a "almafa" kezdetű sorokra, de nem illeszkedik a "Piros alma" sorra.} \\
+\text{^} & \text{kalap} & \text{A sor elejére illeszkedik.} & \text{^alma illeszkedik a "almafa" kezdetű sorokra, de nem illeszkedik a "Piros alma" sorra.} \\
 \hline
 \text{\$} & \text{dollár jel} & \text{A sor végére illeszkedik.} & \text{alma\$ illeszkedik a "piros alma" végű sorokra, de nem illeszkedik az "almafa" szóra.} \\
 \hline
-\text{\*} & \text{csillag} & \text{Az előtte lévő karakterre illeszkedik nulla vagy több alkalommal.} & \text{ab*c illeszkedik az "ac", "abc", "abbc", "abbbc" szavakra.} $\textbar$ \text{.\* illeszkedik bármilyen karakterláncra (nulla vagy több karakter, bármi).} \\
+\text{*} & \text{csillag} & \text{Az előtte lévő karakterre illeszkedik nulla vagy több alkalommal.} & \text{ab*c illeszkedik az "ac", "abc", "abbc", "abbbc" szavakra.} \textbar \text{.\* illeszkedik bármilyen karakterláncra (nulla vagy több karakter, bármi).} \\
 \hline
 \text{+} & \text{plusz} & \text{Az előtte lévő karakterre illeszkedik egy vagy több alkalommal.} & \text{ab+c illeszkedik az "abc", "abbc", "abbbc" szavakra, de nem az "ac" szóra.} \\
 \hline
@@ -48,9 +48,9 @@ $$
 \hline
 \text{()} & \text{zárójel} & \text{Csoportosítás. Több karaktert kezel egy egységként, és a tartalmát később referálhatod.} & \text{(ab)+ illeszkedik az "ab", "abab", "ababab" szavakra.} \\
 \hline
-\text{\textbar} & \text{függőleges vonal} & \text{VAGY (OR) operátor. A \textbar két kifejezés közül az egyikre illeszkedik.} & \text{kutya \textbar macska illeszkedik a "kutya" vagy a "macska" szóra.} \\
+\textbar & \text{függőleges vonal} & \text{VAGY (OR) operátor. A \textbar két kifejezés közül az egyikre illeszkedik.} & \text{kutya \textbar macska illeszkedik a "kutya" vagy a "macska" szóra.} \\
 \hline
-\text{\textbackslash} & \text{backslash} & \text{Escape karakter. Eltávolítja egy metakarakter speciális jelentését, és literális karakterként kezeli. Vagy speciális karaktereket ad egy literális karakternek.} & \text{\textbackslash. illeszkedik a literális pontra, nem pedig bármilyen karakterre. \textbar \textbackslash d (digit) illeszkedik egy számjegyre (egyes rendszerekben [0-9] helyett), \textbackslash s (whitespace) illeszkedik egy szóközt jelölő karakterre. (Ezek a "szélesebb" regex dialektusokban gyakoribbak, mint a POSIX Basic/Extended Regex-ben, amiket a grep/sed alapból használnak.)} \\
+\textbackslash & \text{backslash} & \text{Escape karakter. Eltávolítja egy metakarakter speciális jelentését, és literális karakterként kezeli. Vagy speciális karaktereket ad egy literális karakternek.} & \text{\textbackslash. illeszkedik a literális pontra, nem pedig bármilyen karakterre. \textbar \textbackslash d (digit) illeszkedik egy számjegyre (egyes rendszerekben [0-9] helyett), \textbackslash s (whitespace) illeszkedik egy szóközt jelölő karakterre. (Ezek a "szélesebb" regex dialektusokban gyakoribbak, mint a POSIX Basic/Extended Regex-ben, amiket a grep/sed alapból használnak.)} \\
 \hline
 \end{array}
 $$

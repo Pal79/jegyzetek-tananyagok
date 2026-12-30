@@ -48,9 +48,9 @@ $$
 \hline
 \text{()} & \text{zárójel} & \text{Csoportosítás. Több karaktert kezel egy egységként, és a tartalmát később referálhatod.} & \text{(ab)+ illeszkedik az "ab", "abab", "ababab" szavakra.} \\
 \hline
-\textbar & \text{függőleges vonal} & \text{VAGY (OR) operátor. A \textbar két kifejezés közül az egyikre illeszkedik.} & \text{kutya \textbar macska illeszkedik a "kutya" vagy a "macska" szóra.} \\
+\vert & \text{függőleges vonal} & \text{VAGY (OR) operátor. A \textbar két kifejezés közül az egyikre illeszkedik.} & \text{kutya \textbar macska illeszkedik a "kutya" vagy a "macska" szóra.} \\
 \hline
-\textbackslash & \text{backslash} & \text{Escape karakter. Eltávolítja egy metakarakter speciális jelentését, és literális karakterként kezeli. Vagy speciális karaktereket ad egy literális karakternek.} & \text{\textbackslash. illeszkedik a literális pontra, nem pedig bármilyen karakterre. \textbar \textbackslash d (digit) illeszkedik egy számjegyre (egyes rendszerekben [0-9] helyett), \textbackslash s (whitespace) illeszkedik egy szóközt jelölő karakterre. (Ezek a "szélesebb" regex dialektusokban gyakoribbak, mint a POSIX Basic/Extended Regex-ben, amiket a grep/sed alapból használnak.)} \\
+\setminus & \text{backslash} & \text{Escape karakter. Eltávolítja egy metakarakter speciális jelentését, és literális karakterként kezeli. Vagy speciális karaktereket ad egy literális karakternek.} & \text{\textbackslash. illeszkedik a literális pontra, nem pedig bármilyen karakterre. \textbar \textbackslash d (digit) illeszkedik egy számjegyre (egyes rendszerekben [0-9] helyett), \textbackslash s (whitespace) illeszkedik egy szóközt jelölő karakterre. (Ezek a "szélesebb" regex dialektusokban gyakoribbak, mint a POSIX Basic/Extended Regex-ben, amiket a grep/sed alapból használnak.)} \\
 \hline
 \end{array}
 $$

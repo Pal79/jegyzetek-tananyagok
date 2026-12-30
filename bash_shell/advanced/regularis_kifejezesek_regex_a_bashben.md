@@ -38,7 +38,7 @@ $$
 \hline
 \text{\$} & \text{dollár jel} & \text{A sor végére illeszkedik.} & \text{alma\$ illeszkedik a "piros alma" végű sorokra, de nem illeszkedik az "almafa" szóra.} \\
 \hline
-\text{\*} & \text{csillag} & \text{Az előtte lévő karakterre illeszkedik nulla vagy több alkalommal.} & \text{ab*c illeszkedik az "ac", "abc", "abbc", "abbbc" szavakra. \textbar .\* illeszkedik bármilyen karakterláncra (nulla vagy több karakter, bármi).} \\
+\text{\*} & \text{csillag} & \text{Az előtte lévő karakterre illeszkedik nulla vagy több alkalommal.} & \text{ab*c illeszkedik az "ac", "abc", "abbc", "abbbc" szavakra.} $\textbar$ \text{.\* illeszkedik bármilyen karakterláncra (nulla vagy több karakter, bármi).} \\
 \hline
 \text{+} & \text{plusz} & \text{Az előtte lévő karakterre illeszkedik egy vagy több alkalommal.} & \text{ab+c illeszkedik az "abc", "abbc", "abbbc" szavakra, de nem az "ac" szóra.} \\
 \hline

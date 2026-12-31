@@ -25,7 +25,8 @@ A függvények olyan kódrészletek, amiket egy névvel azonosíthatsz, és amik
 ## Függvény deklarálása (létrehozása)
 Két fő szintaxisa van egy függvény létrehozásának bashben:
 - Szintaxis 1 (ajánlott, hagyományos):
-```Bash
+
+```bash
 function fuggveny_neve() {
     # Itt jönnek a parancsok, amiket a függvény végrehajt
     echo "Ez egy függvény belsejéből fut."
@@ -33,23 +34,28 @@ function fuggveny_neve() {
 ```
 
 ## Szintaxis 2 (kompaktabb, de kevésbé olvasható function nélkül):
-```Bash
+
+```bash
 fuggveny_neve() {
     # Itt jönnek a parancsok
     echo "Ez is egy függvény."
 }
 ```
+
 A function kulcsszó használata egyértelműbbé teszi, hogy függvényről van szó, de mindkettő működik.
 
 **Fontos**: A függvényt definiálni kell, mielőtt meghívnád. Általában a szkript elején definiáljuk az összes függvényt.
 
 ## Függvény meghívása
 Egy függvényt a nevének beírásával hívhatsz meg, mintha egy parancsot futtatnál:
-```Bash
+
+```bash
 fuggveny_neve
 ```
+
 - Példa:
-```Bash
+
+```bash
 #!/bin/bash
 
 # Függvény definíciója
@@ -71,7 +77,8 @@ A függvényeknek is átadhatsz paramétereket (vagy argumentumokat), akárcsak 
 - `$@` vagy `$*`: Az összes átadott paraméter.
 
 Példa paraméterekkel:
-```Bash
+
+```bash
 #!/bin/bash
 
 # Függvény, ami üdvözöl egy nevet
@@ -92,6 +99,7 @@ koszont_nevvel "Anna"
 echo "---"
 koszont_nevvel # Nincs paraméter, hibát fog jelezni
 ```
+
 - return [szám]: Egy függvényből a return paranccsal tudsz kilépni, és egy kilépési státuszt (egy számot) visszaadni. Ez a szám `$?` változóban lesz elérhető a függvény meghívása után, akárcsak egy parancs esetén. A 0 általában a sikeres futtatást jelöli, míg más számok a hibát.
 
 ## Lokális változók (local)
@@ -100,7 +108,8 @@ Egy függvényen belül deklarált változók alapértelmezés szerint globális
 A local kulcsszóval deklarált változók lokálisak lesznek a függvényre nézve, azaz csak a függvényen belül léteznek és érhetők el. Ez a javasolt gyakorlat a függvényeken belüli változókhoz, mert elkerüli a névütközéseket és tisztábbá teszi a kódot.
 
 Példa lokális változóra:
-```Bash
+
+```bash
 #!/bin/bash
 
 globalis_valtozo="Ez egy globális változó"
@@ -123,6 +132,7 @@ echo "Függvény után:"
 echo "  Globális változó: $globalis_valtozo"
 # echo "  Lokális változó: $lokal_valtozo" # Hiba: ez nem létezik itt
 ```
+
 Figyeld meg a különbséget, ha a local kulcsszót elhagyod a lokal_valtozo deklarálásánál! Próbáld ki!
 
 ## Gyakorlati Feladatok
@@ -131,11 +141,13 @@ Figyeld meg a különbséget, ha a local kulcsszót elhagyod a lokal_valtozo dek
         - `create_file_with_content()`: Ez a függvény két paramétert fogad: egy fájlnevet és egy szöveget. Hozza létre a fájlt a megadott névvel, és írja bele a megadott szöveget. Ha a fájl már létezik, írjon ki figyelmeztetést.
         - `read_file_content()`: Ez a függvény egy paramétert fogad: egy fájlnevet. Ha a fájl létezik és olvasható, írja ki a tartalmát. Ha nem létezik vagy nem olvasható, írjon ki hibaüzenetet.
         A szkript fő része hívja meg ezeket a függvényeket. Például:
-```Bash
+
+```bash
 create_file_with_content "hello.txt" "Hello, ez az első fájl."
 read_file_content "hello.txt"
 read_file_content "nem_letezo.txt"
 ```
+
 - `validate_input.sh`:
     - Írj egy függvényt `is_valid_number()` néven, ami egy paramétert fogad (egy stringet).
     A függvény ellenőrizze, hogy a string egy érvényes, pozitív egész szám-e.
@@ -143,7 +155,8 @@ read_file_content "nem_letezo.txt"
     - A függvény `return 0` (siker) értéket adjon vissza, ha érvényes szám, és `return 1` (hiba) értéket, ha nem.
     - A szkript fő része kérjen be egy számot a felhasználótól, majd hívja meg az `is_valid_number()` függvényt. A függvény visszatérési értéke alapján írjon ki megfelelő üzenetet.
 - Példa:
-```Bash
+
+```bash
 read -p "Kérek egy számot: " INPUT
 if is_valid_number "$INPUT"; then
     echo "Ez egy érvényes szám!"

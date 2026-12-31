@@ -46,9 +46,9 @@
 - [Melléklet](./szerkezet/melleklet.md)
 
 ## Objektumok
-- [Objektumok](./objektumok/)
-- [Objektumok létrehozása](./objektumok/)
-- [Az objektumok változói és metódusai](./objektumok/)
+- [Objektumok](./objektumok/objektumok.md)
+- [Objektumok létrehozása](./objektumok/objektumok-letrehozasa.md)
+- [Az objektumok változói és metódusai](./objektumok/objektum-valtozoi-metodusai.md)
 
 ## Változók
 - [Szövegek](./valtozok/)

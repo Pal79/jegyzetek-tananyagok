@@ -21,7 +21,7 @@
 # Java
 
 ## Bevezetés
-- [A java programok fordítása](./bevezetes/)
+- [A java programok fordítása](./bevezetes/programok-forditasa.md)
 - [Helló Világ](./bevezetes/)
 - [További fontos tudnivalók](./bevezetes/)
 - [A Java osztálykönyvtár (API)](./bevezetes/)

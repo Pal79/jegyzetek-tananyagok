@@ -23,12 +23,12 @@
 ## Bevezetés
 - [A java programok fordítása](./bevezetes/programok-forditasa.md)
 - [Helló Világ](./bevezetes/hello-vilag.md)
-- [További fontos tudnivalók](./bevezetes/)
-- [A Java osztálykönyvtár (API)](./bevezetes/)
-- [A csomagok használata](./bevezetes/)
-- [A nyelvről pár szóban...](./bevezetes/)
-- [Történet dióhéjban](./bevezetes/)
-- [Implicit konverzió az operátorok használata során](./bevezetes/)
+- [További fontos tudnivalók](./bevezetes/tovabbi-fontos-tudnivalok.md)
+- [A Java osztálykönyvtár (API)](./bevezetes/java-osztalykonyvtar-API.md)
+- [A csomagok használata](./bevezetes/csomagok-hasznalata.md)
+- [A nyelvről pár szóban...](./bevezetes/nyelv-par-szoban.md)
+- [Történet dióhéjban](./bevezetes/tortenet-diohejban.md)
+- [Implicit konverzió az operátorok használata során](./bevezetes/implicit-konverzio-az-operatorok-hasznalata-soran.md)
 
 ## Szerkezet
 - [Változók](./szerkezet/)

@@ -22,20 +22,25 @@ Ezek a parancsok egyszerűen kiírják a fájl tartalmát a terminálra, vagy an
 - `cat` (`Catenate`)
     - Ez a leggyakoribb és legegyszerűbb parancs egy fájl tartalmának kiírására. Egyszerűen kiírja a teljes fájlt a standard kimenetre.
 - Példa:
-```Bash
+
+```bash
 cat fajlok_listaja.txt
 ```
+
 - Több fájlt is összefűzhetsz vele:
 
-```Bash
+```bash
 cat fajl1.txt fajl2.txt > osszefuzott.txt
 ```
+
 - `less`
     - A `less` egy lapozó program, ami akkor jön jól, ha egy fájl túl nagy ahhoz, hogy a `cat` egyből kiírja az egészet. A `less` nem tölti be az egész fájlt a memóriába, hanem szakaszosan mutatja, így nagyon gyors még óriási fájlok esetén is.
     - Használat:
-```Bash
+
+```bash
 less fajlok_listaja.txt
 ```
+
 - Navigáció a less-ben:
     - `nyílbillentyűk` (`fel`/`le`): Soronként mozgás.
     - `Page Up`/`Page Down`: Oldalanként mozgás.
@@ -49,35 +54,47 @@ less fajlok_listaja.txt
 - `more`
     - Ez egy régebbi lapozó, mint a less. Hasonlóan működik, de kevesebb funkciója van (pl. nem tudsz visszafelé görgetni). A `less` a javasolt, modern alternatíva.
 - Használat:
-```Bash
+
+```bash
 more fajlok_listaja.txt
 ```
+
 - Navigáció a `more`-ban: Csak a `space` (következő oldal) és q (kilépés) a legfontosabb.
 - `head`
     - Ez a parancs egy fájl elejét írja ki. Alapértelmezés szerint az első 10 sort.
 - Példa:
-```Bash
+
+```bash
 head fajlok_listaja.txt
 ```
+
 - Kapcsoló: A `-n` kapcsolóval megadhatod, hány sort szeretnél látni.
-```Bash
+
+```bash
 head -n 5 fajlok_listaja.txt # Az első 5 sor
 ```
+
 - `tail`
     - Ez a parancs egy fájl végét írja ki. Alapértelmezés szerint az utolsó 10 sort. Gyakran használják logfájlok megtekintésére.
 - Példa:
-```Bash
+
+```bash
 tail fajlok_listaja.txt
 ```
+
 - Kapcsoló: A `-n` kapcsolóval megadhatod, hány sort szeretnél látni.
-```Bash
+
+```bash
 tail -n 5 fajlok_listaja.txt # Az utolsó 5 sor
 ```
+
 - `tail -f` (Follow): Ez egy nagyon hasznos kapcsoló. A `tail -f` folyamatosan figyeli a fájl végét, és ahogy új sorok kerülnek bele (pl. egy futó program ír a logba), azokat azonnal kiírja a képernyőre.
 - Példa:
-```Bash
+
+```bash
 tail -f /var/log/syslog # Vagy más logfájl
 ```
+
 (Nyomj `Ctrl+C`-t a kilépéshez.)
 
 ## Interaktív szövegszerkesztők
@@ -85,9 +102,11 @@ Ezekkel a programokkal nemcsak megtekintheted, hanem szerkesztheted is a fájlok
 - `nano` (Egyszerű és kezdőbarát)
     - A `nano` egy felhasználóbarát, egyszerű szövegszerkesztő. Ideális kezdőknek, mert alul megjeleníti a legfontosabb parancsokat.
 - Megnyitás:
-```Bash
+
+```bash
 nano uj_script.sh
 ```
+
 - Használat a `nano`-ban:
     - Írj be szöveget, mintha egy hagyományos szövegszerkesztőben lennél.
     - A parancsok általában `Ctrl` (vagy `^`) plusz egy betűvel működnek.
@@ -104,9 +123,11 @@ nano uj_script.sh
         - Beszúrás mód (`Insert Mode`): Ide `i` (insert) lenyomásával jutsz. Ebben a módban tudsz gépelni és szöveget szerkeszteni. A `Esc` gombbal térhetsz vissza a normál módba.
         - Parancs mód (`Command-line Mode`): Ide `:` (kettőspont) lenyomásával jutsz a normál módból. Itt tudsz fájlt menteni, kilépni, keresni stb.
 - Megnyitás:
-```Bash
+
+```bash
 vim masodik_script.sh
 ```
+
 - Alapvető `vim` parancsok:
     - Normál módban:
         - `i`: Belépés beszúrás módba (insert).

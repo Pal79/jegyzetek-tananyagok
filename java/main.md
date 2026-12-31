@@ -22,7 +22,7 @@
 
 ## Bevezetés
 - [A java programok fordítása](./bevezetes/programok-forditasa.md)
-- [Helló Világ](./bevezetes/)
+- [Helló Világ](./bevezetes/hello-vilag.md)
 - [További fontos tudnivalók](./bevezetes/)
 - [A Java osztálykönyvtár (API)](./bevezetes/)
 - [A csomagok használata](./bevezetes/)

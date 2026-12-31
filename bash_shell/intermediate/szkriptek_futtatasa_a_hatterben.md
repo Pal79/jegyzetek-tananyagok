@@ -21,22 +21,28 @@ Amikor egy parancsot vagy szkriptet futtatsz a terminálban, az alapértelmezett
 Ha egy parancsot vagy szkriptet a háttérben szeretnél futtatni, hogy azonnal visszakapd a terminál irányítását, egyszerűen tegyél egy & (ampersand) jelet a parancs végére.
 
 Példa:
-```Bash
+
+```bash
 ./my_long_script.sh &
 ```
+
 - Azonnal megjelenik egy folyamatazonosító (PID), pl. [1] 12345.
 - A [1] a "job number" (feladat száma), a 12345 a folyamat PID-je.
 - Most már tudsz más parancsokat futtatni a terminálban, miközben a szkript a háttérben dolgozik.
 
 Figyelmeztetés: Ha bezárod a terminál ablakát, a háttérben futó folyamatok alapértelmezetten leállnak! Ahhoz, hogy egy folyamat akkor is fusson, ha bezárod a terminált, a nohup parancsot kell használnod.
-```Bash
+
+```bash
 nohup ./my_long_script.sh &
 ```
+
 - A nohup (no hang up) azt jelenti, hogy a folyamat nem kap SIGHUP jelet (ami a terminál bezárásakor küldődik), így tovább fut.
 - A nohup a kimenetet alapértelmezetten egy nohup.out nevű fájlba írja a jelenlegi könyvtárban. Ezt átirányíthatod máshova is:
-```Bash
+
+```bash
 nohup ./my_long_script.sh > /var/log/my_script_output.log 2>&1 &
 ```
+
 - Folyamatok kezelése:
     - jobs: Kilistázza a jelenlegi shellben futó háttérfolyamatokat.
     - fg [job_number]: Előtérbe hozza a megadott háttérfolyamatot.
@@ -44,7 +50,7 @@ nohup ./my_long_script.sh > /var/log/my_script_output.log 2>&1 &
     - kill [PID]: Leállít (küld egy SIGTERM jelet) egy folyamatot a PID-je alapján.
     - kill -9 [PID]: Kényszerítetten leállít (küld egy SIGKILL jelet) egy folyamatot. Ezt csak végső esetben használd, mert nem ad lehetőséget a folyamatnak a tisztításra.
 
-## Ütemezett Feladatok a ```cron``` segítségével
+## Ütemezett Feladatok a `cron` segítségével
 
 A cron egy démon (háttérben futó szolgáltatás) a Unix-szerű rendszereken, ami arra szolgál, hogy ütemezetten futtasson parancsokat vagy szkripteket meghatározott időközönként. Ez a kulcs az automatizáláshoz!
 
@@ -52,12 +58,14 @@ A cron feladatokat a crontab fájlban tároljuk. Minden felhasználónak van saj
 
 ## A Crontab Szerkesztése
 ### Crontab szerkesztése:
-```Bash
+
+```bash
 crontab -e
 ```
+
 - Ez megnyitja a felhasználó crontab fájlját a kedvenc szövegszerkesztődben (általában nano vagy vim).
 - Crontab bejegyzés formátuma:
-- Minden sor a crontabban egy új ütemezett feladatot (cron job) definiál. A formátum a következő: ```perc óra nap_hónap_ban hónap nap_hét_ben parancs```
+- Minden sor a crontabban egy új ütemezett feladatot (cron job) definiál. A formátum a következő: `perc óra nap_hónap_ban hónap nap_hét_ben parancs`
     - Perc (0-59)
     - Óra (0-23)
     - Hónap_napja (1-31)
@@ -65,42 +73,47 @@ crontab -e
     - Hét_napja (0-7, 0 és 7 is vasárnap, 1 hétfő)
     - Parancs: Az a parancs vagy szkript, amit futtatni szeretnél.
 - Speciális karakterek:
-    - ```*```: Bármilyen értéket jelent. (Pl. * a perc helyén azt jelenti: minden percben.)
-    - ```,```: Felsorolás. (Pl. 10,20,30 perc a 10., 20. és 30. percet jelenti.)
-    - ```-```: Tartomány. (Pl. 9-17 óra 9 és 17 óra között.)
-    - ```/```: Lépésköz. (Pl. */15 perc minden 15. percet jelenti.)
+    - `*`: Bármilyen értéket jelent. (Pl. * a perc helyén azt jelenti: minden percben.)
+    - `,`: Felsorolás. (Pl. 10,20,30 perc a 10., 20. és 30. percet jelenti.)
+    - `-`: Tartomány. (Pl. 9-17 óra 9 és 17 óra között.)
+    - `/`: Lépésköz. (Pl. */15 perc minden 15. percet jelenti.)
 
 ### Példák Crontab Bejegyzésekre
-- Minden reggel 7:30-kor: ```30 7 * * * /home/felhasznalo/scripts/napi_backup.sh```
-- Minden órában, az óra 0. és 30. percében: ```0,30 * * * * /home/felhasznalo/scripts/ellenorzo.sh```
-- Minden hétfőn 20:00-kor: ```0 20 * * 1 /home/felhasznalo/scripts/heti_jelentes.sh```
-- Minden 5. percben: ```*/5 * * * * /home/felhasznalo/scripts/log_rotate.sh```
+- Minden reggel 7:30-kor: `30 7 * * * /home/felhasznalo/scripts/napi_backup.sh`
+- Minden órában, az óra 0. és 30. percében: `0,30 * * * * /home/felhasznalo/scripts/ellenorzo.sh`
+- Minden hétfőn 20:00-kor: `0 20 * * 1 /home/felhasznalo/scripts/heti_jelentes.sh`
+- Minden 5. percben: `*/5 * * * * /home/felhasznalo/scripts/log_rotate.sh`
 
 ### Fontos szempontok Cron feladatoknál:
 - Teljes elérési utak: Mindig teljes elérési utat használj a parancsokhoz és a szkriptekhez a crontabban! A cron környezetben a PATH környezeti változó sokkal szűkebb lehet, mint a terminálban. Tehát ne csak my_script.sh-t írj, hanem /home/felhasznalo/scripts/my_script.sh-t. Ugyanez vonatkozik a szkripten belüli parancsokra is (pl. /usr/bin/cp a cp helyett).
 - Kimenet kezelése: A cron jobok alapértelmezetten megpróbálják e-mailben elküldeni a kimenetüket (stdout és stderr) a felhasználónak. Ez gyakran nem kívánatos.
-    - Kimenet eldobása (ha nem érdekel): ```0 7 * * * /path/to/my_script.sh > /dev/null 2>&1```
-        - ```> /dev/null```: A standard kimenetet a "fekete lyukba" irányítja, azaz eldobja.
-        - ```2>&1```: A standard hibakimenetet is a standard kimenetre irányítja (ami aztán szintén a /dev/null-ba megy).
-    - Kimenet fájlba írása (ha naplózni szeretnéd): ```0 7 * * * /path/to/my_script.sh >> /var/log/my_script_cron.log 2>&1```
+    - Kimenet eldobása (ha nem érdekel): `0 7 * * * /path/to/my_script.sh > /dev/null 2>&1`
+        - `> /dev/null`: A standard kimenetet a "fekete lyukba" irányítja, azaz eldobja.
+        - `2>&1`: A standard hibakimenetet is a standard kimenetre irányítja (ami aztán szintén a /dev/null-ba megy).
+    - Kimenet fájlba írása (ha naplózni szeretnéd): `0 7 * * * /path/to/my_script.sh >> /var/log/my_script_cron.log 2>&1`
 - Környezeti változók: A cron környezet minimalista. Ha a szkripted speciális környezeti változókat igényel, azokat állítsd be a szkript elején, vagy a crontab fájl tetején.
-```Bash
+
+```bash
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 MAILTO="" # Nem küld e-mailt
 ```
+
 - Szkript jogai: Győződj meg róla, hogy a szkripted futtatási engedéllyel rendelkezik (chmod +x).
 
 ### Crontab megtekintése és törlése
 
-    Crontab tartalmának megjelenítése:
-```Bash
+Crontab tartalmának megjelenítése:
+
+```bash
 crontab -l
 ```
 
 Crontab törlése (minden ütemezett feladat törlése!):
-```Bash
+
+```bash
 crontab -r
 ```
+
 Légy rendkívül óvatos ezzel a paranccsal!
 
 
@@ -113,7 +126,8 @@ Légy rendkívül óvatos ezzel a paranccsal!
     - Futtasd ezt a szkriptet a háttérben (&), és figyeld meg, hogy azonnal visszakapod az irányítást.
     - Futtasd a jobs parancsot.
     - Futtasd a szkriptet a háttérben nohup paranccsal, és irányítsd a kimenetet egy nohup_output.log fájlba.
-```Bash
+
+```bash
 nohup ./long_running_task.sh > nohup_output.log 2>&1 &
 ```
 Zárd be a terminált, majd nyisd meg újra, és ellenőrizd a nohup_output.log fájlt.
@@ -133,6 +147,7 @@ Zárd be a terminált, majd nyisd meg újra, és ellenőrizd a nohup_output.log 
 ## További Hasznos Eszközök és Tippek Bash Szkriptekhez
 
 Ez a rész nem egy új témakört vezet be, hanem kiegészíti az eddigieket, és segít a mindennapi munkában, valamint a szkriptek finomhangolásában.
+
 ### Bemenet Olvasása: a read Parancs
 - Bár korábban már találkoztunk vele, érdemes részletesebben is megnézni a read parancsot, amivel a felhasználótól tudsz bemenetet kérni.
     - read VALTOZO: Beolvassa a felhasználó által begépelt sort egy változóba.
@@ -141,7 +156,8 @@ Ez a rész nem egy új témakört vezet be, hanem kiegészíti az eddigieket, é
     - read -t IDO_MASODPERCBEN VALTOZO: A -t (timeout) kapcsolóval időkorlátot állíthatsz be a bemenet olvasására. Ha letelik az idő, és a felhasználó nem írt be semmit, a read parancs hibakóddal tér vissza.
 
 Példa:
-```Bash
+
+```bash
 #!/bin/bash
 
 read -p "Kérem a neved: " NEV
@@ -164,7 +180,8 @@ fi
 
 ### Számítások (Aritmetikai Kifejezések)
 A bash képes egyszerű matematikai műveleteket is végezni. Ezt a (( ... )) szintaxissal teheted meg.
-```Bash
+
+```bash
 #!/bin/bash
 
 a=10
@@ -196,8 +213,10 @@ echo "B csökkentve: $b"
 eredmeny=$(( (a + b) * 2 ))
 echo "Összetett eredmény: $eredmeny"
 ```
+
 Fontos: Ez csak egész számokkal működik. Ha lebegőpontos számításokra van szükséged, akkor külső parancsokra, például a bc (basic calculator) programra lesz szükséged.
-```Bash
+
+```bash
 #!/bin/bash
 # Lebegőpontos számítás
 echo "scale=2; 10 / 3" | bc # Kimenet: 3.33
@@ -205,17 +224,18 @@ echo "scale=2; 10 / 3" | bc # Kimenet: 3.33
 
 ### Dátum és Idő Formázása
 A date parancs rendkívül rugalmas a dátum és idő formázásában. A + jellel adhatod meg a formátumot.
-- ```%Y```: Év (négy számjegy)
-- ```%m```: Hónap (01-12)
-- ```%d```: Hónap napja (01-31)
-- ```%H```: Óra (24 órás formátum, 00-23)
-- ```%M```: Perc (00-59)
-- ```%S```: Másodperc (00-59)
-- ```%F```: Teljes dátum (YYYY-MM-DD)
-- ```%T```: Teljes idő (HH:MM:SS)
+- `%Y`: Év (négy számjegy)
+- `%m`: Hónap (01-12)
+- `%d`: Hónap napja (01-31)
+- `%H`: Óra (24 órás formátum, 00-23)
+- `%M`: Perc (00-59)
+- `%S`: Másodperc (00-59)
+- `%F`: Teljes dátum (YYYY-MM-DD)
+- `%T`: Teljes idő (HH:MM:SS)
 
 Példa:
-```Bash
+
+```bash
 #!/bin/bash
 
 mai_datum=$(date +%Y-%m-%d)
@@ -231,18 +251,20 @@ echo "Teljes időbélyeg: $teljes_timestamp"
 het_napja=$(date +%A)
 echo "A hét napja: $het_napja"
 ```
+
 Ezt gyakran használják naplófájlok vagy biztonsági mentések elnevezéséhez, hogy egyediek legyenek.
 
 ### Fájlmanipuláció: find, xargs
 Ezek a parancsok rendkívül erőteljesek a fájlok keresésére és manipulálására.
-- ```find```: Fájlok és könyvtárak keresése a fájlrendszerben számos kritérium alapján.
-    - ```find . -name "*.txt"```: Keresi az összes .txt fájlt a jelenlegi könyvtárban és alkönyvtáraiban.
-    - ```find /var/log -type f -mtime +7```: Keresi az összes normál fájlt a /var/log könyvtárban, amelyek módosítva lettek több mint 7 napja.
-    - ```find . -size +10M```: Keresi a 10MB-nál nagyobb fájlokat.
-- ```xargs```: Parancsok futtatása a standard bemenetként kapott elemekkel. Nagyon gyakran használják a find kimenetével.
+- `find`: Fájlok és könyvtárak keresése a fájlrendszerben számos kritérium alapján.
+    - `find . -name "*.txt"`: Keresi az összes .txt fájlt a jelenlegi könyvtárban és alkönyvtáraiban.
+    - `find /var/log -type f -mtime +7`: Keresi az összes normál fájlt a /var/log könyvtárban, amelyek módosítva lettek több mint 7 napja.
+    - `find . -size +10M`: Keresi a 10MB-nál nagyobb fájlokat.
+- `xargs`: Parancsok futtatása a standard bemenetként kapott elemekkel. Nagyon gyakran használják a find kimenetével.
 
 Példa:
-```Bash
+
+```bash
 #!/bin/bash
 
 # Keresd meg az összes .log fájlt, ami nagyobb, mint 1MB, és írd ki a nevüket
@@ -256,12 +278,14 @@ find . -name "*.log" -size +1M
 # mkdir -p backup_txt_files
 # find . -name "*.txt" -print0 | xargs -0 cp -t backup_txt_files/
 ```
-- ```find ... -print0```: Null karakterrel (\0) választja el a kimenet elemeit, így a fájlnevekben lévő szóközök nem okoznak problémát.
-- ```xargs -0```: A null karakterrel elválasztott bemenetet dolgozza fel. Ez a legbiztonságosabb módja a find és xargs kombinálásának.
+
+- `find ... -print0`: Null karakterrel (\0) választja el a kimenet elemeit, így a fájlnevekben lévő szóközök nem okoznak problémát.
+- `xargs -0`: A null karakterrel elválasztott bemenetet dolgozza fel. Ez a legbiztonságosabb módja a find és xargs kombinálásának.
 
 ### trap - Tisztítás (Cleanup)
 Bár már beszéltünk róla a hibakezelésnél, érdemes megismételni, hogy a trap parancs milyen hasznos a szkriptekben lévő ideiglenes fájlok vagy könyvtárak automatikus törlésére, még akkor is, ha a szkript hibával lép ki, vagy a felhasználó megszakítja (Ctrl+C).
-```Bash
+
+```bash
 #!/bin/bash
 set -euo pipefail
 
@@ -288,6 +312,7 @@ sleep 5 # Szimulálunk valamilyen munkát
 
 echo "Szkript normálisan befejeződött."
 ```
+
 Próbáld ki ezt a szkriptet úgy, hogy normálisan lefut, és úgy is, hogy Ctrl+C-vel megszakítod. Látni fogod, hogy a cleanup függvény mindkét esetben lefut.
 
 ## Gyakorlati Feladatok

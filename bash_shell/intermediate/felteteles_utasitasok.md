@@ -216,11 +216,13 @@ fi
         - Ha létezik és végrehajtható (`-x`).
     - Írj ki megfelelő üzeneteket minden egyes ellenőrzés után.
     - Példa kimenet:
-```Bash
+
+```bash
 A fajl.txt letezik.
 A fajl.txt olvashato.
 A fajl.txt NEM vegrehajthato.
 ```
+
 - Módosítsd a `welcome_user.sh` szkriptet az előző leckéből.
     - Ha a felhasználó nem ad meg parancssori argumentumot (azaz `$#` nulla), akkor kérje be a nevét a `read` paranccsal.
     - Ha megadja a nevét parancssori argumentumként, akkor használja azt.

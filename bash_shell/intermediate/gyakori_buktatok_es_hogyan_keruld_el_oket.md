@@ -16,28 +16,28 @@
 
 # Gyakori Buktatók és Hogyan Kerüld El Őket
 - Szóközök a változó deklarálásnál:
-    - Hibás: VALTOZO = "érték"
-    - Helyes: VALTOZO="érték"
-    - Magyarázat: A bash a VALTOZO = "érték"-et úgy értelmezi, hogy a VALTOZO nevű programot próbálod futtatni, ="érték" argumentummal, ami szinte biztosan hibához vezet.
+    - Hibás: `VALTOZO = "érték"`
+    - Helyes: `VALTOZO="érték"`
+    - Magyarázat: A bash a `VALTOZO = "érték"`-et úgy értelmezi, hogy a `VALTOZO` nevű programot próbálod futtatni, `="érték"` argumentummal, ami szinte biztosan hibához vezet.
 - Változók hivatkozása idézőjelek nélkül:
-    - Hibás: echo $VALTOZO (ha a VALTOZO értéke szóközt tartalmaz, pl. "hello world")
-    - Helyes: echo "$VALTOZO"
-    - Magyarázat: Ha egy változó tartalmaz szóközt, és idézőjelek nélkül hivatkozol rá, a bash több különálló szóként értelmezi azt (word splitting). Az idézőjelek egyetlen stringként tartják egyben az értéket. Mindig használd a dupla idézőjeleket, amikor változóra hivatkozol, kivéve, ha tudatosan szeretnéd a word splitting-et.
-- Feltételek [ és ] között szóköz nélkül:
-    - Hibás: if [x = y]; then
-    - Helyes: if [ x = y ]; then
-    - Magyarázat: A [ valójában egy parancs (aliasa a test parancsnak). A parancsok és argumentumaik közé szóközt kell tenni. Ugyanez vonatkozik a [[ és ]] használatára is.
-- grep, sed, awk hibás idézése:
+    - Hibás: `echo $VALTOZO` (ha a `VALTOZO` értéke szóközt tartalmaz, pl. `"hello world"`)
+    - Helyes: `echo "$VALTOZO"`
+    - Magyarázat: Ha egy változó tartalmaz szóközt, és idézőjelek nélkül hivatkozol rá, a bash több különálló szóként értelmezi azt (`word splitting`). Az idézőjelek egyetlen stringként tartják egyben az értéket. Mindig használd a dupla idézőjeleket, amikor változóra hivatkozol, kivéve, ha tudatosan szeretnéd a word splitting-et.
+- Feltételek `[` és `]` között szóköz nélkül:
+    - Hibás: `if [x = y]; then`
+    - Helyes: `if [ x = y ]; then`
+    - Magyarázat: A `[` valójában egy parancs (aliasa a test parancsnak). A parancsok és argumentumaik közé szóközt kell tenni. Ugyanez vonatkozik a `[[` és `]]` használatára is.
+- `grep`, `sed`, `awk` hibás idézése:
     - Sokszor problémát okoz az egyszeres és dupla idézőjelek használata a regexekkel.
-    - Tipp: Használj egyszeres idézőjeleket a grep, sed, awk mintáinál, hacsak nem akarsz bash változókat beleépíteni a mintába. Az egyszeres idézőjelek megakadályozzák a shellt abban, hogy a speciális karaktereket értelmezze.
-- A set -e figyelmen kívül hagyása:
+    - Tipp: Használj egyszeres idézőjeleket a `grep`, `sed`, `awk` mintáinál, hacsak nem akarsz bash változókat beleépíteni a mintába. Az egyszeres idézőjelek megakadályozzák a shellt abban, hogy a speciális karaktereket értelmezze.
+- A `set -e` figyelmen kívül hagyása:
     - Sokan elfelejtik használni a szkriptek elején. Emiatt a szkript tovább futhat egy hiba után, ami váratlan és romboló következményekkel járhat.
-    - Megoldás: Mindig kezdd a szkriptjeidet set -euo pipefail-lel (vagy legalább set -e-vel).
-- rm -rf gondatlan használata:
-    - Az rm -rf (rekurzívan és erőltetetten töröl) rendkívül veszélyes, mert azonnal törli a megadott fájlokat/könyvtárakat, figyelmeztetés nélkül. Ha rossz útvonalat adsz meg, adatvesztés lehet a vége.
-    - Tipp: Mindig teszteld a törlést más paranccsal (pl. ls vagy echo), mielőtt rm -rf-et használsz. Készíts biztonsági mentést!
-- root jogok szükségtelen használata:
-    - Ne futtass szkriptet sudo-val, ha nincs feltétlenül szükség root jogosultságokra. Futtass a legkevesebb szükséges jogosultsággal.
+    - Megoldás: Mindig kezdd a szkriptjeidet `set -euo` pipefail-lel (vagy legalább `set -e`-vel).
+- `rm -rf` gondatlan használata:
+    - Az `rm -rf` (rekurzívan és erőltetetten töröl) rendkívül veszélyes, mert azonnal törli a megadott fájlokat/könyvtárakat, figyelmeztetés nélkül. Ha rossz útvonalat adsz meg, adatvesztés lehet a vége.
+    - Tipp: Mindig teszteld a törlést más paranccsal (pl. `ls` vagy `echo`), mielőtt `rm -rf`-et használsz. Készíts biztonsági mentést!
+- `root` jogok szükségtelen használata:
+    - Ne futtass szkriptet `sudo`-val, ha nincs feltétlenül szükség `root` jogosultságokra. Futtass a legkevesebb szükséges jogosultsággal.
 
 ## Bevált Gyakorlatok (Best Practices)
 - Shebang: Mindig tedd a #!/bin/bash sort a szkript elejére.

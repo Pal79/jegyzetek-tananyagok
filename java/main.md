@@ -51,19 +51,19 @@
 - [Az objektumok változói és metódusai](./objektumok/objektum-valtozoi-metodusai.md)
 
 ## Változók
-- [Szövegek](./valtozok/)
-- [Character osztály](./valtozok/)
-- [A karakterláncokat megvalósító osztályok](./valtozok/)
-- [Munka a karakterláncokkal](./valtozok/)
-- [Karakterláncok összehasonlítása](./valtozok/)
-- [String "változók" módosítása](./valtozok/)
-- [StringBuilder és StringBuffer változók módosítása](./valtozok/)
-- [Pár gondolat még a karakterláncokkal kapcsolatban](./valtozok/)
-- [Csomagoló osztályok](./valtozok/)
-- [Szövegből számmá vagy számból szöveggé konvertálás](./valtozok/)
-- [Műveletek számokkal, aritmetika](./valtozok/)
-- [Tömbök](./valtozok/)
-- [Melléklet](./valtozok/)
+- [Szövegek](./valtozok/szovegek.md)
+- [Character osztály](./valtozok/character-osztaly.md)
+- [A karakterláncokat megvalósító osztályok](./valtozok/karakterlancokat-megvalosito-osztalyok.md)
+- [Munka a karakterláncokkal](./valtozok/munka-a-karakterlancokkal.md)
+- [Karakterláncok összehasonlítása](./valtozok/karakterlancok-osszehasonlitasa.md)
+- [String "változók" módosítása](./valtozok/string-valtozok-modositasa.md)
+- [StringBuilder és StringBuffer változók módosítása](./valtozok/stringbuilder-es-stringbuffer-valtozok-modositasa.md)
+- [Pár gondolat még a karakterláncokkal kapcsolatban](./valtozok/par-gondolat-meg-a-karakterlancokkal-kapcsolatban.md)
+- [Csomagoló osztályok](./valtozok/csomagolo-osztalyok.md)
+- [Szövegből számmá vagy számból szöveggé konvertálás](./valtozok/szovegbol-szamma-vagy-szambol-szovegge-konvertalas.md)
+- [Műveletek számokkal, aritmetika](./valtozok/muveletek-szamokkal-aritmetika.md)
+- [Tömbök](./valtozok/tombok.md)
+- [Melléklet](./valtozok/melleklet.md)
 
 ---
 

@@ -48,27 +48,27 @@ done
 
 - Magyarázat:
     - opciókarakterlánc (Option String): Ez a legfontosabb része.
-        - Egy listát tartalmaz az összes lehetséges rövid opciókarakterből (pl. a, b, o).
-        - Ha egy opcióhoz érték is tartozik, akkor az opció karakterét kettősponttal kell követni (pl. o:).
-        - Példa: "ab:c" azt jelenti, hogy -a, -b (amelyhez érték tartozik), és -c opciók megengedettek.
+        - Egy listát tartalmaz az összes lehetséges rövid opciókarakterből (pl. `a`, `b`, `o`).
+        - Ha egy opcióhoz érték is tartozik, akkor az opció karakterét kettősponttal kell követni (pl. `o:`).
+        - Példa: `"ab:c"` azt jelenti, hogy `-a`, `-b` (amelyhez érték tartozik), és `-c` opciók megengedettek.
 
-    - VALTOZO: Ez egy változó, amibe a getopts beírja az aktuálisan feldolgozott opció karakterét (pl. a, b, o).
+    - `VALTOZO`: Ez egy változó, amibe a `getopts` beírja az aktuálisan feldolgozott opció karakterét (pl. `a`, `b`, `o`).
 
-    - $OPTARG: Ha egy opcióhoz érték tartozik (pl. -o valami.txt), akkor ez az érték a speciális $OPTARG változóban lesz elérhető.
+    - `$OPTARG`: Ha egy opcióhoz érték tartozik (pl. `-o valami.txt`), akkor ez az érték a speciális `$OPTARG` változóban lesz elérhető.
 
-    - $OPTIND: Ez egy speciális változó, ami a következő feldolgozandó parancssori argumentum indexét tárolja. Amikor a getopts befejezte az összes opció feldolgozását, az OPTIND értéke a nem-opciós argumentumok (pl. fájlnevek) kezdetét mutatja. Ez segít az opciók utáni argumentumok elérésében.
+    - `$OPTIND`: Ez egy speciális változó, ami a következő feldolgozandó parancssori argumentum indexét tárolja. Amikor a `getopts` befejezte az összes opció feldolgozását, az `OPTIND` értéke a nem-opciós argumentumok (pl. fájlnevek) kezdetét mutatja. Ez segít az opciók utáni argumentumok elérésében.
 
     - case utasítás: Gyakran használjuk a case utasítást a getopts ciklusban az opciók egyszerű feldolgozására.
-        - ```a), b), o)```: Ezek a feltételek, amelyek az aktuális opció karakterét ellenőrzik.
-        - ```\?)```: Ez az ág akkor fut le, ha a getopts ismeretlen opciót talál. Fontos a \ escape karakter a ? előtt, mert a ? speciális karakter a bashben.
-        - ```>&2```: Ezzel a hibaüzeneteket a standard hiba kimenetre irányítjuk, nem a normál kimenetre. Ez jó gyakorlat, hogy a hibaüzenetek ne keveredjenek a szkript normál kimenetével.
+        - `a)`, `b)`, `o)`: Ezek a feltételek, amelyek az aktuális opció karakterét ellenőrzik.
+        - `\?)`: Ez az ág akkor fut le, ha a `getopts` ismeretlen opciót talál. Fontos a `\` escape karakter a `?` előtt, mert a `?` speciális karakter a bashben.
+        - `>&2`: Ezzel a hibaüzeneteket a standard hiba kimenetre irányítjuk, nem a normál kimenetre. Ez jó gyakorlat, hogy a hibaüzenetek ne keveredjenek a szkript normál kimenetével.
 
 Példa getopts használatára
 
 Írjunk egy szkriptet, ami feldolgoz néhány opciót:
-- -v: Részletes (verbose) mód
-- -o <fájlnév>: Kimeneti fájl megadása
-- -h: Súgó megjelenítése
+- `-v`: Részletes (verbose) mód
+- `-o`: `<fájlnév>`: Kimeneti fájl megadása
+- `-h`: Súgó megjelenítése
 
 ```bash
 #!/bin/bash

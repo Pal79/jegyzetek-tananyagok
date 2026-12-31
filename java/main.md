@@ -15,7 +15,7 @@
 ---
 
 <h1 align="center">
-	<img src="../pictures/java/Duke.png" alt="Duke" width="128" />
+	<img src="../pictures/java/Duke.png" alt="Duke" width="64" />
 </h1>
 
 # Java

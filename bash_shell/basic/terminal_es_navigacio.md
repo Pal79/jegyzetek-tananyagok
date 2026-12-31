@@ -30,7 +30,7 @@ A terminál az az alkalmazás, amiben a shellt használod. Ez egy grafikus felü
 
 Amikor megnyitsz egy terminált, látsz egy parancssort (prompt), ami valahogy így néz ki:
 
-```Bash
+```bash
 user@hostname:~$
 ```
 
@@ -63,17 +63,20 @@ Most, hogy tudjuk, mi a `shell` és a `terminál`, nézzünk meg néhány alapve
 ### `cd` (`Change Directory`)
 - Ezzel a paranccsal tudsz mozogni a könyvtárak között.
 - Abszolút útvonal: Az útvonal a gyökérkönyvtárból (`/`) indul.
-```Bash
+
+```bash
 cd /usr/local/bin
 pwd
 ```
+
 - Relatív útvonal: Az útvonal a jelenlegi könyvtáradhoz képest van megadva.
 
-```Bash
+```bash
 cd Dokumentumok/
 # Vagy:
 cd ~/Dokumentumok
 ```
+
 - Fontos rövidítések a cd-hez:
     - **cd ..**: Egy szinttel feljebb lép a könyvtárhierarchiában (szülőkönyvtárba).
     - **cd .**: Marad a jelenlegi könyvtárban (nem csinál semmit, de néha hasznos lehet).

@@ -59,6 +59,7 @@
 Példa Egy Valós Szkriptre (Advanced Backup Script Vázlat)
 
 Ez a szkript vázlat egy összetettebb példa arra, hogyan kombinálhatod az eddig tanultakat egy funkcionális eszközzé. Nem futtatható azonnal, de megmutatja a felépítést és a gyakorlati alkalmazást.
+
 ```Bash
 #!/bin/bash
 # backup_tool.sh - Egy egyszerű biztonsági mentő szkript
@@ -210,6 +211,7 @@ log_info "Minden mentési feladat befejezve."
 # A szkript sikeresen befejeződött, a trap gondoskodik a cleanup-ról
 exit 0
 ```
+
 Ami új/fontos ebben a példában:
 - Kommentek, Shebang, set -euo pipefail: Azonnal a szkript elején.
 - readonly változók: Olyan változókhoz, amiknek az értéke nem változik futás közben (pl. szkript neve, dátum formátum).
@@ -218,8 +220,8 @@ Ami új/fontos ebben a példában:
 - return parancsok a függvényekben: Kilépési státuszt adnak vissza, amit a hívó fél ellenőrizhet.
 - getopts és shift: Professzionális opciókezelés.
 - Fájl/könyvtár ellenőrzések: Mielőtt bármilyen műveletet végeznél, ellenőrzöd, hogy a fájlok/könyvtárak léteznek-e és megfelelő jogokkal rendelkeznek-e.
-- ```$((OPTIND - 1))```: A shift argumentuma a getopts után.
-- Tömbök ```(SOURCE_PATHS=("$@"), for item in "${SOURCE_PATHS[@]}")```: Bár nem téma volt, a "$@" tömbbe pakolása biztonságosabbá teszi a fájlnevek kezelését (különösen, ha szóköz van bennük).
+- `$((OPTIND - 1))`: A shift argumentuma a getopts után.
+- Tömbök `(SOURCE_PATHS=("$@"), for item in "${SOURCE_PATHS[@]}")`: Bár nem téma volt, a "$@" tömbbe pakolása biztonságosabbá teszi a fájlnevek kezelését (különösen, ha szóköz van bennük).
 
 ## Még Néhány Tipp a További Tanuláshoz
 - Olvasd el mások szkriptjeit: A legjobb módja a tanulásnak, ha megnézed, hogyan csinálják mások. Nézz körül a GitHubon, keress egyszerű automatizálási szkripteket.

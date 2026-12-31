@@ -40,21 +40,21 @@
     - Ne futtass szkriptet `sudo`-val, ha nincs feltétlenül szükség `root` jogosultságokra. Futtass a legkevesebb szükséges jogosultsággal.
 
 ## Bevált Gyakorlatok (Best Practices)
-- Shebang: Mindig tedd a #!/bin/bash sort a szkript elejére.
+- `Shebang`: Mindig tedd a `#!/bin/bash` sort a szkript elejére.
     - Rendezett kód:
         - Használj üres sorokat a kódblokkok elkülönítésére.
         - Következetes behúzást (indentation) használj (pl. 4 szóköz).
-    - Megjegyzések (#):
+    - Megjegyzések (`#`):
         - Kommenteld a kódodat! Magyarázd el a komplex részeket, a függvények célját, a változók szerepét. Később hálás leszel magadnak, és mások is könnyebben megértik a kódodat.
     - Függvények: Bővítsd ki a szkriptjeidet függvényekkel a kód modularitása és újrahasznosíthatósága érdekében.
-    - Lokális változók: Használj local kulcsszót a függvényeken belüli változókhoz, hogy elkerüld a névütközéseket.
+    - Lokális változók: Használj `local` kulcsszót a függvényeken belüli változókhoz, hogy elkerüld a névütközéseket.
     - Robusztus szkriptek:
-        - Kezeld a hibákat (ellenőrizd a $? értékét, használd a set -e).
-        - Használj trap parancsot a takarításhoz.
-        - A szkript mindig lépjen ki exit 0-val siker esetén, és exit N-nel hiba esetén.
-    - Kimenet irányítása: Irányítsd a szkript kimenetét naplófájlokba, és a hibaüzeneteket a >&2-re.
-    - Változók nevei: Használj leíró, angol nyelvű változóneveket, és maradj következetes a kis- és nagybetűkkel (pl. UPPER_CASE_FOR_GLOBALS, snake_case_for_locals).
-    - Súgó és Usage üzenet: Készíts egy display_help függvényt, ami elmagyarázza a szkript használatát és a fogadott opciókat.
+        - Kezeld a hibákat (ellenőrizd a `$?` értékét, használd a `set -e`-t).
+        - Használj `trap` parancsot a takarításhoz.
+        - A szkript mindig lépjen ki `exit 0`-val siker esetén, és `exit N`-nel hiba esetén.
+    - Kimenet irányítása: Irányítsd a szkript kimenetét naplófájlokba, és a hibaüzeneteket a `>&2`-re.
+    - Változók nevei: Használj leíró, angol nyelvű változóneveket, és maradj következetes a kis- és nagybetűkkel (pl. `UPPER_CASE_FOR_GLOBALS`, `snake_case_for_locals`).
+    - Súgó és Usage üzenet: Készíts egy `display_help` függvényt, ami elmagyarázza a szkript használatát és a fogadott opciókat.
 
 Példa Egy Valós Szkriptre (Advanced Backup Script Vázlat)
 
@@ -213,9 +213,9 @@ exit 0
 ```
 
 Ami új/fontos ebben a példában:
-- Kommentek, Shebang, set -euo pipefail: Azonnal a szkript elején.
+- Kommentek, Shebang, `set -euo` pipefail: Azonnal a szkript elején.
 - readonly változók: Olyan változókhoz, amiknek az értéke nem változik futás közben (pl. szkript neve, dátum formátum).
-- log_message, log_info, log_error, log_verbose függvények: Egy professzionális szkript naplózási funkcióval rendelkezik, ami konzisztens kimenetet biztosít, és könnyebbé teszi a hibakeresést. A verbose mód egy egyszerű logikai kapcsolóval vezérelhető.
+- `log_message`, `log_info`, `log_error`, `log_verbose` függvények: Egy professzionális szkript naplózási funkcióval rendelkezik, ami konzisztens kimenetet biztosít, és könnyebbé teszi a hibakeresést. A verbose mód egy egyszerű logikai kapcsolóval vezérelhető.
 - trap cleanup EXIT INT: Biztosítja, hogy a takarítás minden esetben megtörténjen.
 - return parancsok a függvényekben: Kilépési státuszt adnak vissza, amit a hívó fél ellenőrizhet.
 - getopts és shift: Professzionális opciókezelés.

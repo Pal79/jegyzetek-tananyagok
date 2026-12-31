@@ -137,27 +137,25 @@ echo "--- Szkript vége ---"
 ```
 
 ## A shift parancs
-
 A shift parancs rendkívül hasznos a getopts után.
-- shift N: Eltolja a parancssori argumentumokat $N pozícióval balra.
-- Például, ha a szkripted arg1 arg2 arg3 argumentumokkal indul, akkor a shift 1 után az arg2 lesz az $1, az arg3 lesz a $2, és arg1 eltűnik.
-- A shift "$((OPTIND - 1))" parancs pontosan annyi argumentumot tol el, amennyit a getopts már feldolgozott (az opciókat), így a $1, $2 stb. változók már a nem-opciós, "normál" argumentumokra fognak mutatni.
+- `shift N`: Eltolja a parancssori argumentumokat `$N` pozícióval balra.
+- Például, ha a szkripted `arg1` `arg2` `arg3` argumentumokkal indul, akkor a `shift 1` után az `arg2` lesz az `$1`, az `arg3` lesz a `$2`, és `arg1` eltűnik.
+- A `shift "$((OPTIND - 1))"` parancs pontosan annyi argumentumot tol el, amennyit a getopts már feldolgozott (az opciókat), így a `$1`, `$2` stb. változók már a nem-opciós, "normál" argumentumokra fognak mutatni.
 
 ## Mi van a Hosszú Opciókkal (--option)?
-
-A getopts csak a rövid opciókat (-o) tudja közvetlenül kezelni. Ha hosszú opciókra (--output-file) is szükséged van, akkor bonyolultabb manuális feldolgozásra van szükség, vagy külső segédprogramokra, mint a getopt (ami nem azonos a getopts-szel!).
+A getopts csak a rövid opciókat (`-o`) tudja közvetlenül kezelni. Ha hosszú opciókra (`--output-file`) is szükséged van, akkor bonyolultabb manuális feldolgozásra van szükség, vagy külső segédprogramokra, mint a getopt (ami nem azonos a getopts-szel!).
 - A getopt egy különálló program, ami rugalmasabb, de használata sokkal összetettebb. Kezdő szinten a getopts bőven elegendő.
 - Haladóbb szinten érdemes megvizsgálni a getopt (nem getopts) használatát, de egyelőre maradjunk a getopts-nél.
 
 ## Gyakorlati Feladatok
-- backup_script.sh:
-    - Készíts egy szkriptet, ami biztonsági mentést készít fájlokról/könyvtárakról.
+- `backup_script.sh`:
+    - Készíts egy szkriptet, ami biztonsági mentést készít `fájlokról/könyvtárakról`.
     - A szkript fogadjon el a getopts segítségével a következő opciókat:
-        - -d <cél_könyvtár>: Kötelező opció, megadja a biztonsági mentés célkönyvtárát. Ha nincs megadva, vagy a könyvtár nem létezik/nem írható, írjon ki hibaüzenetet és lépjen ki.
-        - -v: Részletes (verbose) mód. Ha be van kapcsolva, írja ki, melyik fájlt hova másolja.
-        - -h: Súgó megjelenítése, majd kilépés.
-    - A szkript fő része a megmaradó, nem-opciós argumentumokat ($@ a shift után) vegye figyelembe mint a biztonsági mentendő fájlokat vagy könyvtárakat.
-    - Iteráljon végig a mentendő elemeken, és másolja őket a célkönyvtárba. Használd a cp -r parancsot. Ha a -v opció be van kapcsolva, akkor a cp -v -r parancsot használd.
+        - `-d <cél_könyvtár>`: Kötelező opció, megadja a biztonsági mentés célkönyvtárát. Ha nincs megadva, vagy a könyvtár nem létezik/nem írható, írjon ki hibaüzenetet és lépjen ki.
+        - `-v`: Részletes (verbose) mód. Ha be van kapcsolva, írja ki, melyik fájlt hova másolja.
+        - `-h`: Súgó megjelenítése, majd kilépés.
+    - A szkript fő része a megmaradó, nem-opciós argumentumokat (`$@` a shift után) vegye figyelembe mint a biztonsági mentendő fájlokat vagy könyvtárakat.
+    - Iteráljon végig a mentendő elemeken, és másolja őket a célkönyvtárba. Használd a `cp -r` parancsot. Ha a `-v` opció be van kapcsolva, akkor a `cp -v -r` parancsot használd.
 - Példa futtatás:
 
 ```bash

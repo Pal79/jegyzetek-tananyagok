@@ -35,49 +35,26 @@ normál formában legyen, a következő kritériumoknak kell megfelelni:
 - Minden oszlop csak meghatározott értéket vehet fel az attribútum értéktartományából. Például valakinek a neve Kiss Béla lehet, de MZ/X nem. Egy egész szám nem lehet 7.5, stb.
 - Minden attribútum csak egyetlen értéket vehet fel a megengedett tartományból. Egy ellenpélda többértékű tulajdonságokkal:
 
-$$
-\begin{array}{|l|l|l|}
-\hline
-\textbf{Név} & \textbf{Szakma} & \textbf{Hobbi} \\
-\hline
-\text{Kiss István} & \text{lakatos} & \text{számítógép, telefonálás} \\
-\hline
-\text{Nagy Gábor} & \text{kovács, asztalos, kőműves} & \text{angol nyelv, olvasás} \\
-\hline
-\end{array}
-$$
+| Név | Szakma | Hobbi |
+| :-: | :-: | :-: |
+| Kiss István | lakatos | számítógép<br>telefonálás |
+| Nagy Gábor | kovács<br>asztalos<br>kőműves | angol nyelv<br>olvasás |
 
 - Minden sorhoz egy egyedi kulcs tartozik, amitől az összes többi attribútum funkcionálisan függ (nincs két egyforma sor). Egy ellenpélda:
 
-$$
-\begin{array}{|l|l|l|}
-\hline
-\text{Név} & \text{Város} & \text{Foglalkozás} \\
-\hline
-\text{Arany I.} & \text{Veszprém} & \text{nyelvtanár} \\
-\hline
-\text{Arany I.} & \text{Veszprém} & \text{nyelvtanár} \\
-\hline
-\text{Hálós T.} & \text{Veszprém} & \text{kémikus} \\
-\hline
-\end{array}
-$$
+| Név | Város | Foglalkozás |
+| :-: | :-: | :-: |
+| Arany I. | Veszprém | nyelvtanár |
+| Arany I. | Veszprém | nyelvtanár |
+| Hálós T. | Veszprém | kémikus |
 
 Személyi számmal (kulcs) kiegészítve, a kritérium teljesül:
-$$
-\begin{array}{|l|l|l|l|}
-\hline
-\textbf{Személyiszám} & \text{Név} & \text{Város} & \text{Foglalkozás} \\
-\hline
-\text{17504084569} & \text{Arany I.} & \text{Veszprém} & \text{nyelvtanár} \\
-\hline
-\text{28111234567} & \text{Arany I.} & \text{Veszprém} & \text{nyelvtanár} \\
-\hline
-\text{27710241273} & \text{Hálós T.} & \text{Veszprém} & \text{kémikus} \\
-\hline
-\end{array}
-$$
 
+| Személyiszám | Név | Város | Foglalkozás |
+| :-: | :-: | :-: | :-: |
+| 17504084569 | Arany I. | Veszprém | nyelvtanár |
+| 28111234567 | Arany I. | Veszprém | nyelvtanár |
+| 27710241273 | Hálós T. | Veszprém | kémikus |
 
 Ha egy táblázat megfelel a felsorolt feltételeknek, akkor már relációnak nevezhető, éspedig olyan relációnak, amelyik legalább első normál formában (1NF) van. Minden relációs adatbázis-kezelő rendszer előírja az 1NF kritériumot. A normalizálás első lépése (ha erre szükség van) 1NF táblázat(ok) létrehozása. Ezt követi a 2NF, majd a 3NF elérése. Esetleg szükség lehet negyedik normál formára (4NF) is.
 

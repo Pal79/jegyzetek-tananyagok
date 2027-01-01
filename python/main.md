@@ -131,10 +131,10 @@
 ---
 
 ## Egyéb
-1. [Követelményfájlok - requrements](python/python-requirements.md)
-1. [WTForms](python/WTForms.md)
-1. [Validators (Érvényesítők)](python/validators.md)
-1. [Flask](python/flask.md)
+1. [Követelményfájlok - requrements](./python-requirements.md)
+1. [WTForms](./WTForms.md)
+1. [Validators (Érvényesítők)](./validators.md)
+1. [Flask](./flask.md)
 
 ---
 

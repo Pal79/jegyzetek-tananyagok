@@ -63,8 +63,8 @@
 
 #### Színszabályozás(Color control)
 1. [color()](./turtle/turtleMethods/penControl/colorControl/color.md)
-1. [pencolor()](./turtleMethods/penControl/colorControl/pencolor.md)
-1. [fillcolor()](./turtleMethods/penControl/colorControl/fillcolor.md)
+1. [pencolor()](./turtle/turtleMethods/Methods/penControl/colorControl/pencolor.md)
+1. [fillcolor()](./turtle//turtleMethods/penControl/colorControl/fillcolor.md)
 
 #### Kitöltés(Filling)
 1. [filling()](./turtle/turtleMethods/penControl/filling/filling.md)

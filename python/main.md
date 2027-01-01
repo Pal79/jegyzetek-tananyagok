@@ -20,7 +20,12 @@
 
 # Python
 
+---
+---
+
 ## Turtle metódusok
+
+---
 
 ### Turtle motion (Teknős mozgás)
 1. [Forward() \| fd()](./turtle/turtleMethods/turtleMotion/moveAndDraw/forward.md)
@@ -52,6 +57,8 @@
 1. [degrees()](./turtle/turtleMethods/turtleMotion/settingAndMeasurement/degrees.md)
 1. [radians()](./turtle/turtleMethods/turtleMotion/settingAndMeasurement/radians.md)
 
+---
+
 ### Pen control (Tollvezérlés)
 
 #### Rajz állapot(Drawing state)
@@ -76,6 +83,8 @@
 1. [clear()](./turtle/turtleMethods/penControl/moreDrawingControl/clear.md)
 1. [write()](./turtle/turtleMethods/penControl/moreDrawingControl/write.md)
 
+---
+
 ### Turtle state
 
 #### Láthatóság(Visibility)
@@ -94,16 +103,16 @@
 1. [shapetransform()](./turtle/turtleMethods/turtleState/appearance/shapetransform.md)
 1. [get_shapepoly()](./turtle/turtleMethods/turtleState/appearance/getshapepoly.md)
 
-### Using events (események felhasználása)
+---
 
-#### Using events (események felhasználása)
+### Using events (események felhasználása)
 1. [onclick()](./turtle/turtleMethods/usingEvents/onclick.md)
 1. [onrelease()](./turtle/turtleMethods/usingEvents/onrelease.md)
 1. [ondrag()](./turtle/turtleMethods/usingEvents/ondrag.md)
 
-### Special Turtle methods (speciális teknős metódusok)
+---
 
-#### Special Turtle methods (speciális teknős metódusok)
+### Special Turtle methods (speciális teknős metódusok)
 1. [begin_poly()](./turtle/turtleMethods/specialTurtleMethods/beginpoly.md)
 1. [end_poly()](./turtle/turtleMethods/specialTurtleMethods/endpoly.md)
 1. [get_poly()](./turtle/turtleMethods/specialTurtleMethods/getpoly.md)
@@ -113,8 +122,13 @@
 1. [setundobuffer()](./turtle/turtleMethods/specialTurtleMethods/setundobuffer.md)
 1. [undobufferentries()](./turtle/turtleMethods/specialTurtleMethods/undobufferentries.md)
 
+---
+
 ### Compound shapes (összetett formák)
 1. [Compound shapes](./turtle/turtleMethods/compoundShapes/compoundshapes.md)
+
+---
+---
 
 ## Egyéb
 1. [Követelményfájlok - requrements](python/python-requirements.md)

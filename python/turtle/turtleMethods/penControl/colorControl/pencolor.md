@@ -1,24 +1,39 @@
-### turtle.pencolor(*args)
 
-> Vissza állítja vagy beállítja a tollszínt.
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-> Négy beviteli formátum engedélyezett:
+---
 
-> *pencolor*()
-   > Az aktuális tollszínt adja vissza színspecifikációs karakterláncként vagy sorként (lásd a példát). color/pencolor/fillcolor hívás bemeneteként használható.
+[Vissza](../../../../main.md)
 
-> *pencolor*(colorstring)
-   > Állítsa a tollszínt colorstring-re, amely egy Tk színspecifikációs karakterlánc, például "red", "yellow" vagy "#33cc8c".
+---
 
-> *pencolor*((r, g, b))
-   > Állítsa a tollszínt az RGB színre, amelyet az r, g és b sora képvisel. Az r, g és b mindegyikének a 0..colormode tartományban kell lennie, ahol a colormode értéke 1,0 vagy 255 (lásd colormode()).
+# turtle.pencolor(*args)
+Vissza állítja vagy beállítja a tollszínt.
 
-> *pencolor*(r, g, b)
-   > Állítsa a tollszínt az r, g és b által képviselt RGB színre. r, g és b mindegyikének a 0..colormode tartományban kell lennie.
+Négy beviteli formátum engedélyezett:
 
-> Ha a teknős alakja sokszög, a sokszög körvonala az újonnan beállított tollszínnel rajzolódik meg.
+*pencolor*()
+- Az aktuális tollszínt adja vissza színspecifikációs karakterláncként vagy sorként (lásd a példát). color/pencolor/fillcolor hívás bemeneteként használható.
 
-```
+*pencolor*(colorstring)
+- Állítsa a tollszínt colorstring-re, amely egy Tk színspecifikációs karakterlánc, például "red", "yellow" vagy "#33cc8c".
+
+*pencolor*((r, g, b))
+- Állítsa a tollszínt az RGB színre, amelyet az r, g és b sora képvisel. Az r, g és b mindegyikének a 0..colormode tartományban kell lennie, ahol a colormode értéke 1,0 vagy 255 (lásd colormode()).
+
+*pencolor*(r, g, b)
+- Állítsa a tollszínt az r, g és b által képviselt RGB színre. r, g és b mindegyikének a 0..colormode tartományban kell lennie.
+
+Ha a teknős alakja sokszög, a sokszög körvonala az újonnan beállított tollszínnel rajzolódik meg.
+
+```python
 >>> colormode()
 1.0
 >>> turtle.pencolor()
@@ -40,5 +55,6 @@
 
 ---
 
-- [Python menü](../../../../../python.md)
-- [Főmenü](../../../../../../README.md)
+[Vissza](../../../../main.md)
+
+---

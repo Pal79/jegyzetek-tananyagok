@@ -24,7 +24,7 @@
 
 ### Turtle motion (Teknős mozgás)
 1. [Forward() \| fd()](./turtle/turtleMethods/turtleMotion/moveAndDraw/forward.md)
-1. [Backward() \| back() | bk()](./turtle/turtleMethods/turtleMotion/moveAndDraw/backward.md)
+1. [Backward() \| back() \| bk()](./turtle/turtleMethods/turtleMotion/moveAndDraw/backward.md)
 1. [right() \| rt()](./turtle/turtleMethods/turtleMotion/moveAndDraw/right.md)
 1. [left() \| lt()](./turtle/turtleMethods/turtleMotion/moveAndDraw/left.md)
 1. [goto() \| setpos() \| setposition()](./turtle/turtleMethods/turtleMotion/moveAndDraw/goto.md)
@@ -114,8 +114,6 @@
 1. [undobufferentries()](./turtle/turtleMethods/specialTurtleMethods/undobufferentries.md)
 
 ### Compound shapes (összetett formák)
-
-#### Compound shapes (összetett formák)
 1. [Compound shapes](./turtle/turtleMethods/compoundShapes/compoundshapes.md)
 
 ## Egyéb

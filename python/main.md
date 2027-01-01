@@ -14,9 +14,9 @@
 
 ---
 
-<!--h1 align="center">
-	<img src="../pictures/python/" alt="python" width="64" />
-</h1-->
+<h1 align="center">
+	<img src="../pictures/python/python-logo.png" alt="python" width="64" />
+</h1>
 
 # Python
 
